@@ -1,0 +1,76 @@
+# Winslow — Cloudflare Worker config.
+# A self-hosted tracker for your Tesla, via the Tesla Fleet API.
+# Replace the placeholders, then: npx wrangler deploy
+
+name = "winslow"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Cron ticks every 15 minutes. The Worker only actually polls when your
+# configured interval has passed (default: every 6 hours, 4x/day — change
+# it in the dashboard Settings). If the car was online within the last
+# 2 hours it polls every 30 minutes to catch a drive or charge, then
+# backs off when the car sleeps. So a 15-minute tick is cheap and correct:
+# most ticks do nothing but a fast state check.
+[triggers]
+crons = ["*/15 * * * *"]
+
+# No database_id on purpose: the Deploy to Cloudflare button (and
+# `wrangler deploy`) creates the "winslow" D1 database for you and binds
+# it. ./setup.sh writes the id in after creating it. The Worker creates
+# its own tables on first use, so there is no separate schema step.
+[[d1_databases]]
+binding = "DB"
+database_name = "winslow"
+
+# Secrets (never put these in this file):
+#   npx wrangler secret put TESLA_CLIENT_ID
+#   npx wrangler secret put TESLA_CLIENT_SECRET
+#   npx wrangler secret put DASHBOARD_SECRET
+#   npx wrangler secret put TESLA_PUBLIC_KEY_PEM   (optional: or generate +
+#                                                  save it from the Setup card)
+#
+# DASHBOARD_SECRET is a password you make up (long, random) — it locks
+# the dashboard API and the MCP server. TESLA_PUBLIC_KEY_PEM is your
+# Tesla app's public key; the Worker serves it at
+# /.well-known/appspecific/com.tesla.3p.public-key.pem
+#
+# Optional variable (not a secret) — only if you want your AI to trigger
+# polls or change settings over MCP. Leave it unset for read-only:
+#   MCP_WRITE_ENABLED=1
+#
+# Optional variable: let Cloudflare Access replace the dashboard
+# password. Only requests that Access really verified count: the Worker
+# checks ctx.access, which Cloudflare sets itself. A forged
+# Cf-Access-Authenticated-User-Email header on a path Access doesn't
+# cover is ignored. Default is OFF: you sign in to Access (if you use
+# it) and type the dashboard password.
+#   TRUST_ACCESS_HEADER=1
+#
+# Optional variable — Tesla region. Leave unset for North America /
+# Asia-Pacific accounts. Europe / Middle East / Africa accounts set:
+#   TESLA_REGION=eu
+#
+# Optional variable — vehicle commands (lock/unlock, climate, charging).
+# OFF by default: the dashboard is read-only unless you opt in. Set it
+# to "1" AND add the vehicle_cmds scope to your Tesla app AND
+# re-authorize — all three, or commands stay off. See COMMANDS.md for
+# the full write-up, the command list, and the risks. Never enable this
+# on a deployment you do not fully control.
+#   COMMANDS_ENABLED=1
+#
+# Routes (set in the Cloudflare dashboard under Workers & Pages > your
+# worker > Settings > Domains & Routes, or with wrangler).
+# One route covers everything, since the Worker serves every path itself:
+#   YOUR-DOMAIN/*        -> this worker
+#
+# If you add routes individually instead, these are the ones that matter:
+#   YOUR-DOMAIN/api/*        -> this worker
+#   YOUR-DOMAIN/auth/*       -> this worker (wildcard! an exact route for
+#                               /auth/callback does not match Tesla's
+#                               redirect URL because it has a query string)
+#   YOUR-DOMAIN/dashboard*   -> this worker
+#   YOUR-DOMAIN/.well-known/* -> this worker (Tesla public key check)
+#
+# No domain? Skip routes entirely — the Worker gets a *.workers.dev URL
+# and everything works there. See DOMAIN.md.

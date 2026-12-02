@@ -1,0 +1,5 @@
+# The only secret the Deploy to Cloudflare button asks for. Everything
+# else (your Tesla app's Client ID/Secret, the Tesla public key) is pasted
+# into the dashboard's Setup card after deploying.
+# For local `wrangler dev`, copy this file to .dev.vars.
+DASHBOARD_SECRET=make-up-a-long-random-password # 16+ characters — this is your dashboard password; save it in a password manager

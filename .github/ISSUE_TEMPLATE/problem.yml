@@ -1,0 +1,55 @@
+name: Something isn't working
+description: Setup trouble or a bug. No technical knowledge needed.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry it's giving you trouble. First, two quick things that fix most problems:
+        - In your dashboard, open the Setup card and tap **Check my setup**. Anything red has a fix button.
+        - The [Troubleshooting table](https://github.com/jakeantelis/winslow#troubleshooting) lists common problems.
+
+        **Never paste** your dashboard password, Tesla Client Secret, tokens, VIN, home address or email here. This page may be public.
+  - type: dropdown
+    id: path
+    attributes:
+      label: How are you setting it up?
+      options:
+        - With an AI that uses my browser
+        - With a chat AI talking me through it
+        - On my own, following EASY_START
+        - From the terminal (setup.sh / wrangler)
+        - With an AI coding agent
+        - It was already set up and working
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Exact error text helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What does Check my setup show?
+      description: Copy the lines with ✗, or say if you can't open the dashboard.
+  - type: input
+    id: version
+    attributes:
+      label: Winslow version
+      description: The number on YOUR-ADDRESS/api/health, if you can open it.
+      placeholder: "for example 72"
+  - type: textarea
+    id: log
+    attributes:
+      label: Build log (only if Cloudflare's deploy failed)
+      description: The last 30 or so lines. Remove anything that looks like a password or key.
+      render: text
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked that nothing above contains a password, secret, token, VIN or address.
+          required: true

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">What Winslow shows you</title><desc id="d">Battery and range, every trip, charging cost, true cost per mile, lease pacing, battery health, tires and alerts, location and weather, and a built-in chat plus MCP for your AI.</desc>
+<rect width="960" height="470" fill="#0b0d0e"/>
+<text x="40" y="52" fill="#f2f4f5" font-size="26" font-weight="800">What Winslow shows you</text>
+<text x="40" y="80" fill="#9aa4ad" font-size="15">The history and money math the Tesla app doesn’t keep — read-only, never wakes the car.</text>
+<rect x="40" y="106" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="58" y="128" width="56" height="56" rx="14" fill="#3fb950" fill-opacity="0.15"/>
+<g transform="translate(72,142) scale(1.1666666666666667)" fill="none" stroke="#3fb950" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h15a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm18 3v2M5 11v2M8 11v2M11 11v2"/></g>
+<text x="132" y="154" fill="#f2f4f5" font-size="17" font-weight="700">Battery &amp; range</text>
+<text x="132" y="177" fill="#9aa4ad" font-size="13.5">Live %, range, charging</text>
+<rect x="340" y="106" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="358" y="128" width="56" height="56" rx="14" fill="#4c9aff" fill-opacity="0.15"/>
+<g transform="translate(372,142) scale(1.1666666666666667)" fill="none" stroke="#4c9aff" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 15V9a3 3 0 0 1 3-3h4M18 9v6a3 3 0 0 1-3 3h-4"/></g>
+<text x="432" y="154" fill="#f2f4f5" font-size="17" font-weight="700">Every trip</text>
+<text x="432" y="177" fill="#9aa4ad" font-size="13.5">Auto-detected, taggable</text>
+<rect x="640" y="106" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="658" y="128" width="56" height="56" rx="14" fill="#f6c343" fill-opacity="0.15"/>
+<g transform="translate(672,142) scale(1.1666666666666667)" fill="none" stroke="#f6c343" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></g>
+<text x="732" y="154" fill="#f2f4f5" font-size="17" font-weight="700">Charging cost</text>
+<text x="732" y="177" fill="#9aa4ad" font-size="13.5">Home vs Supercharger</text>
+<rect x="40" y="226" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="58" y="248" width="56" height="56" rx="14" fill="#e82127" fill-opacity="0.15"/>
+<g transform="translate(72,262) scale(1.1666666666666667)" fill="none" stroke="#e82127" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.8 0-4.5 1.4-4.5 3.3 0 4.4 9 2.5 9 7 0 1.9-1.9 3.7-4.5 3.7-2.4 0-4.2-1.1-4.8-2.8"/></g>
+<text x="132" y="274" fill="#f2f4f5" font-size="17" font-weight="700">True cost per mile</text>
+<text x="132" y="297" fill="#9aa4ad" font-size="13.5">Payment, insurance, power</text>
+<rect x="340" y="226" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="358" y="248" width="56" height="56" rx="14" fill="#a371f7" fill-opacity="0.15"/>
+<g transform="translate(372,262) scale(1.1666666666666667)" fill="none" stroke="#a371f7" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3"/></g>
+<text x="432" y="274" fill="#f2f4f5" font-size="17" font-weight="700">Lease pacing</text>
+<text x="432" y="297" fill="#9aa4ad" font-size="13.5">On pace? Projected overage</text>
+<rect x="640" y="226" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="658" y="248" width="56" height="56" rx="14" fill="#f778ba" fill-opacity="0.15"/>
+<g transform="translate(672,262) scale(1.1666666666666667)" fill="none" stroke="#f778ba" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></g>
+<text x="732" y="274" fill="#f2f4f5" font-size="17" font-weight="700">Battery health</text>
+<text x="732" y="297" fill="#9aa4ad" font-size="13.5">Degradation &amp; range trend</text>
+<rect x="40" y="346" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="58" y="368" width="56" height="56" rx="14" fill="#f6821f" fill-opacity="0.15"/>
+<g transform="translate(72,382) scale(1.1666666666666667)" fill="none" stroke="#f6821f" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0M12 15l4-5M7 15h.01M17 15h.01"/></g>
+<text x="132" y="394" fill="#f2f4f5" font-size="17" font-weight="700">Tires &amp; alerts</text>
+<text x="132" y="417" fill="#9aa4ad" font-size="13.5">Low tire, battery, Sentry</text>
+<rect x="340" y="346" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="358" y="368" width="56" height="56" rx="14" fill="#39c5cf" fill-opacity="0.15"/>
+<g transform="translate(372,382) scale(1.1666666666666667)" fill="none" stroke="#39c5cf" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11Zm0-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></g>
+<text x="432" y="394" fill="#f2f4f5" font-size="17" font-weight="700">Location &amp; weather</text>
+<text x="432" y="417" fill="#9aa4ad" font-size="13.5">Where it&#x27;s parked + weather</text>
+<rect x="640" y="346" width="280" height="104" rx="16" fill="#15181b" stroke="#262b30"/>
+<rect x="658" y="368" width="56" height="56" rx="14" fill="#7ee787" fill-opacity="0.15"/>
+<g transform="translate(672,382) scale(1.1666666666666667)" fill="none" stroke="#7ee787" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Zm4 5h8M8 13h5"/></g>
+<text x="732" y="394" fill="#f2f4f5" font-size="17" font-weight="700">Ask your car</text>
+<text x="732" y="417" fill="#9aa4ad" font-size="13.5">Chat here + your AI via MCP</text>
+</svg>

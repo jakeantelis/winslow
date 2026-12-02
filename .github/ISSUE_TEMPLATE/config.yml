@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Step-by-step setup guide
+    url: https://github.com/jakeantelis/winslow/blob/main/EASY_START.md
+    about: Click-by-click setup, about 30 minutes.
+  - name: Let an AI walk you through it
+    url: https://github.com/jakeantelis/winslow/blob/main/AI-PROMPT.md
+    about: Paste this into Claude, ChatGPT or Gemini and it guides you one step at a time.

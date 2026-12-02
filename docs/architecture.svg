@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">How Winslow works</title>
+  <desc id="d">Your Tesla reports to Tesla's Fleet API. A Cloudflare Worker on a 15-minute Cron Trigger reads it without waking the car, stores snapshots in Cloudflare D1, and serves your dashboard behind Cloudflare Access. Everything runs in your own free Cloudflare account.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker>
+    <linearGradient id="cf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6821f"/><stop offset="1" stop-color="#fbad41"/></linearGradient>
+  </defs>
+  <rect width="960" height="440" fill="#0b0d0e"/>
+  <!-- Your Cloudflare account -->
+  <rect x="300" y="40" width="420" height="360" rx="18" fill="#121518" stroke="url(#cf)" stroke-width="2"/>
+  <text x="322" y="72" fill="#fbad41" font-size="14" font-weight="700" letter-spacing="1.5">YOUR CLOUDFLARE ACCOUNT · FREE TIER</text>
+  <!-- Worker -->
+  <rect x="330" y="96" width="360" height="92" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="350" y="126" fill="#f0f0f0" font-size="18" font-weight="700">Worker</text>
+  <text x="350" y="150" fill="#9aa4ad" font-size="13">Polls every 15 min · never wakes the car</text>
+  <text x="350" y="170" fill="#9aa4ad" font-size="13">Trips, charging cost, alerts, lease math</text>
+  <rect x="604" y="108" width="72" height="24" rx="12" fill="#2b1d10" stroke="#f6821f"/>
+  <text x="640" y="125" fill="#fbad41" font-size="12" font-weight="600" text-anchor="middle">Cron</text>
+  <!-- D1 -->
+  <rect x="330" y="216" width="170" height="80" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="350" y="246" fill="#f0f0f0" font-size="18" font-weight="700">D1</text>
+  <text x="350" y="270" fill="#9aa4ad" font-size="13">Your data, your</text>
+  <text x="350" y="286" fill="#9aa4ad" font-size="13">database</text>
+  <!-- Access -->
+  <rect x="520" y="216" width="170" height="80" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="540" y="246" fill="#f0f0f0" font-size="18" font-weight="700">Access</text>
+  <text x="540" y="270" fill="#9aa4ad" font-size="13">Password or sign-in</text>
+  <text x="540" y="286" fill="#9aa4ad" font-size="13">with two-factor</text>
+  <line x1="415" y1="190" x2="415" y2="214" stroke="#8b949e" stroke-width="2"/>
+  <line x1="605" y1="190" x2="605" y2="214" stroke="#8b949e" stroke-width="2"/>
+  <text x="510" y="330" fill="#9aa4ad" font-size="13" text-anchor="middle">$0/month: Workers + D1 + Cron Triggers + Access</text>
+  <text x="510" y="350" fill="#9aa4ad" font-size="13" text-anchor="middle">Access is free for up to 50 users</text>
+  <text x="510" y="372" fill="#9aa4ad" font-size="13" text-anchor="middle">Nobody else — not even the author — can see your car</text>
+  <!-- Tesla side -->
+  <rect x="40" y="96" width="210" height="92" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="60" y="126" fill="#f0f0f0" font-size="18" font-weight="700">Tesla Fleet API</text>
+  <text x="60" y="150" fill="#9aa4ad" font-size="13">Official, read-only</text>
+  <text x="60" y="170" fill="#9aa4ad" font-size="13">$10/mo free credit</text>
+  <rect x="40" y="236" width="210" height="60" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <circle cx="68" cy="266" r="8" fill="#e82127"/>
+  <text x="86" y="271" fill="#f0f0f0" font-size="16" font-weight="600">Your Tesla</text>
+  <line x1="145" y1="236" x2="145" y2="190" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="252" y1="142" x2="328" y2="142" stroke="#8b949e" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <!-- You -->
+  <rect x="770" y="96" width="150" height="92" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="790" y="126" fill="#f0f0f0" font-size="18" font-weight="700">Your AI</text>
+  <text x="790" y="150" fill="#9aa4ad" font-size="13">Claude, ChatGPT…</text>
+  <text x="790" y="170" fill="#9aa4ad" font-size="13">via MCP (optional)</text>
+  <rect x="770" y="216" width="150" height="80" rx="12" fill="#1a1e22" stroke="#2a2f35"/>
+  <text x="790" y="246" fill="#f0f0f0" font-size="18" font-weight="700">You</text>
+  <text x="790" y="270" fill="#9aa4ad" font-size="13">Phone or laptop</text>
+  <text x="790" y="286" fill="#9aa4ad" font-size="13">Home-screen app</text>
+  <line x1="692" y1="142" x2="768" y2="142" stroke="#8b949e" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="692" y1="256" x2="768" y2="256" stroke="#8b949e" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>

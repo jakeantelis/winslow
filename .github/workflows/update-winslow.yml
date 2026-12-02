@@ -1,0 +1,47 @@
+name: Update Winslow
+
+# One click to get the newest Winslow: GitHub → your copy → Actions →
+# "Update Winslow" → Run workflow. It copies in the newest files from the
+# original repo and commits them here; Cloudflare then redeploys your
+# Worker on its own (Workers Builds watches this repo).
+#
+# It keeps YOUR wrangler.toml (it holds your database ID) and your
+# .github/workflows folder. Your database and settings are untouched;
+# new tables are created automatically on the next run.
+#
+# Want it automatic? Remove the # in front of the two "schedule" lines.
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 9 * * 1"   # every Monday
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    # Never runs in the original repo (or its private dev repo), only in copies of it.
+    if: ${{ github.repository != 'jakeantelis/winslow' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Copy in the newest Winslow files
+        run: |
+          git remote add upstream https://github.com/jakeantelis/winslow.git
+          git fetch --depth 1 upstream main
+          git checkout upstream/main -- . ':(exclude)wrangler.toml' ':(exclude).github/workflows'
+      - name: Commit if anything changed
+        run: |
+          if git diff --cached --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          NEW=$(grep -m1 -oE '^## v[0-9]+' CHANGELOG.md | sed 's/## //')
+          git config user.name "Winslow updater"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Update Winslow to ${NEW:-latest}"
+          git push
+          echo "Updated to ${NEW:-latest}. Cloudflare redeploys in a minute or two."
