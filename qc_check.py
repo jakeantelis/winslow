@@ -365,6 +365,13 @@ _css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", _dash_raw, re.S))
 for _cls in ("mileage-item", "service-item", "charger-item"):
     check(f"list rows .{_cls} have a style", re.search(r"\." + _cls + r"(?![\w-])", _css) is not None)
 
+# The default car picture is generic: no Tesla car, logo or name. The old
+# one was a Model Y with Tesla logos on the wheels (shipped until v79).
+_hero = re.search(r'<header class="hero"[^>]*>\s*<img([^>]*)>', _dash_raw)
+check("dashboard hero picture exists", _hero is not None)
+check("hero picture is not the old Model Y image", "UklGRqzgAABXRUJQVlA4IKDgAAAQXgadASrwCFAE" not in _dash_raw)
+check("hero picture's alt text names no Tesla model", _hero is not None and not re.search(r"tesla|model [3sxy]", re.sub(r'src="[^"]*"', "", _hero.group(1)), re.I))
+
 print()
 print("FAILURES:", len(fails))
 for f in fails:

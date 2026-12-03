@@ -1,5 +1,8 @@
 # Changelog
 
+## v80
+- **A new default car picture.** The dashboard now shows an original, unbranded electric car instead of a Tesla Model Y, so the template ships no Tesla artwork or logos. Want your own car there? Settings → **Upload a photo of your car**.
+
 ## v79
 - **A new icon.** Winslow has a new mark: an outlined W with a lightning bolt and a car roofline, in cyan and green. It shows on your home screen, in the browser tab and on notifications. A phone that already added Winslow to its home screen may keep the old icon until you remove it and add it again.
 
