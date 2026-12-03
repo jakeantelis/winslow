@@ -1,5 +1,8 @@
 # Changelog
 
+## v83
+- **Credits for the data.** The dashboard footer now credits Open-Meteo for the weather (its free data is CC BY 4.0) and OpenStreetMap for the map and town names. The README lists the data credits too.
+
 ## v82
 - **Your car, in your color.** The default car is now a clean flat drawing, painted to match the color Tesla reports for your car: Pearl White, Deep Blue, Ultra Red, Midnight Silver and more. A photo of your own car still replaces it, and it's still what we recommend.
 

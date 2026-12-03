@@ -371,6 +371,9 @@ _hero = re.search(r'<header class="hero"[^>]*>\s*<img([^>]*)>', _dash_raw)
 check("dashboard hero picture exists", _hero is not None)
 check("hero picture is not the old Model Y image", "UklGRqzgAABXRUJQVlA4IKDgAAAQXgadASrwCFAE" not in _dash_raw)
 check("hero picture's alt text names no Tesla model", _hero is not None and not re.search(r"tesla|model [3sxy]", re.sub(r'src="[^"]*"', "", _hero.group(1)), re.I))
+# Open-Meteo's free API is CC BY 4.0 and asks for a credit link; the map tiles need the OSM credit.
+check("dashboard credits Open-Meteo for weather (CC BY 4.0)", 'href="https://open-meteo.com/"' in _dash_raw)
+check("dashboard credits OpenStreetMap for the map", "OpenStreetMap contributors" in _dash_raw)
 
 print()
 print("FAILURES:", len(fails))

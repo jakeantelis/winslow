@@ -5,14 +5,14 @@ c519482a6c06edc41a4c4b9a159659c1d7a5231f  .github/ISSUE_TEMPLATE/config.yml
 9bd36a316e9cffd8c1021cd2f22640933e471c8c  .gitignore
 c52d4b49d5887f6c2d563bc7ffee68169a92ea92  AGENTS.md
 b682496e3203117a95e2c811bf14f4928387a702  AI-PROMPT.md
-787e86f928ed750d387e16b6fd621ce255c8512c  CHANGELOG.md
+bd8f09085b0afb6a99476e6524944e2608cb246b  CHANGELOG.md
 69ce4c4f17110c8d74de4986aa133847818b86df  COMMANDS.md
 4796aa693b7554cbb098f0a7239200f6b28114e1  DOMAIN.md
 bd32d484bf13f84753892870937ecbbc365eb003  EASY_START.md
 fa7f441ca0735ceec6311babe892b88272bfcd4a  LICENSE
 d069744dcf5d976afcbd9992a4fcd16c53923102  MAINTAINER_NOTES.md
 1bbf9a1d3613dfdf7791955b128e9655c5a9679c  MULTI_CAR.md
-da2fb1beaf1ddca872a9826580cd4e0f817625e3  README.md
+4552711f59b5e16df14f6effd0b556a5ccefbd06  README.md
 e64f398d6310f34374ae931199c07b03bca04b88  SETUP.md
 0f54a63a585585c0ddd74ac735929f5dec0c257d  backgrounds/aurora.webp
 da92938b32e1ed0b11f8ce66424d36ac4454d72f  backgrounds/chargers.webp
@@ -30,7 +30,7 @@ d2d8db3ab16a06da25e718647bb52f10ede4d06c  backgrounds/cliffs.webp
 fd6146d5a3bdc1462db68996118a2ee692f75e8b  badge.png
 85e758fffcdd4f0fdfcce0054a29688734a9c8ab  badge.svg
 cf8404002f749a36c9d44ca801e5890d7043f4e6  build.py
-f11cb9eb2853ff1efedcda588b33907e46ade439  dashboard.html
+d1d53066228b62379a242620f3562a47104567ca  dashboard.html
 739d120178f6d65fb294ea18cd29337d12d873a1  demo/build.mjs
 009b1a0d4580196c1dc3341f39120efc4343c9a2  demo/shim.js
 e9e4b34f1718319c1b97a895a8ce01fc28d3630d  docs/architecture.svg
@@ -48,7 +48,7 @@ a91fefe0456f1dc13bbfd657512289bfc92d4b89  icon-maskable.png
 a91fefe0456f1dc13bbfd657512289bfc92d4b89  icon.png
 5136f2b760f8e44148536877f01e447a51523a15  icon.svg
 19d4b1e4ffc1030e0fe797a8eb98eca5d4722623  package.json
-d98503154a37a6da987cf5fc9052ebd75cf23294  qc_check.py
+c339bf137c5434c71401c53b32736fac7c4073df  qc_check.py
 cc4b1f8c5bf2501ee073dde073a417c99cede5d6  schema.sql
 ef330ef823ec2a93fc30799fce31538bcd791520  scripts/manifest.py
 654198e91d33b2ac73b280a76e53958429963475  scripts/update.sh
@@ -57,4 +57,4 @@ ef330ef823ec2a93fc30799fce31538bcd791520  scripts/manifest.py
 ba9a52878b5c294ba71d95b987d8288bf61c24af  test_runtime_auth.mjs
 6685a8761376054c8f248432aba377b849c28e58  test_security.sh
 fbe9e44d7abe1d5f71422340687cc2ea355d5d04  test_update.sh
-6da48d977c7ef5940cebc4f2bb1b66ddbd806e8f  worker.js
+53c2f4710e469a00749dc53211e2807585b6520c  worker.js
