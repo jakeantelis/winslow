@@ -20,7 +20,7 @@ Winslow is a self-hosted, read-only Tesla tracker. It's one Cloudflare Worker (`
 1. Work on a branch, not `main`, and open a pull request.
 2. Prove it red first: write the test, run it on the old code, and see it fail.
 3. Keep `npm test` green.
-4. User-visible change? Bump `WINSLOW_VERSION` in `worker.js` (it drives `/api/health` and the update notice) and add a `## vNN` entry at the top of `CHANGELOG.md`. The update check reads the newest such heading.
+4. User-visible change? Raise the build number `WINSLOW_VERSION` in `worker.js` and the hidden `## vNN` line in the comment at the top of `CHANGELOG.md` together: the update check compares those. Add your notes under the newest release heading (`## 1.0`, `## 1.1`…); for a new release, add a new heading and set `WINSLOW_RELEASE` in `worker.js` to match. Users see the release number, not the build.
 5. Adding a database table or index? Add it to `SCHEMA_SQL` in `worker.js` and to `schema.sql`, with `CREATE … IF NOT EXISTS`: existing users get it on their next run with no migration step, and `qc_check.py` checks both list the same tables. **A new column on an existing table won't reach existing users this way:** `CREATE TABLE IF NOT EXISTS` never adds columns, and there is no column migration yet. Prefer a new table (as `trip_tags` does). If you must add a column, write a migration that checks `PRAGMA table_info` first, outside the `SCHEMA_SQL` batch (one failing statement there stops the whole batch).
 6. Adding a setting? Add it to `SETTINGS_DEFAULTS`, and to the POST `/api/settings` handler if users can change it.
 

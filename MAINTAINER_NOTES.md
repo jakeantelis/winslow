@@ -161,8 +161,10 @@ output is shown, call out explicitly anything you could not verify.
 - Charges are priced when they're recorded; changing `home_rate` later
   doesn't reprice old sessions. A failed poll doesn't write
   `last_poll_ts`, so the cron retries every 15 minutes until it works.
-- Updates: `WINSLOW_VERSION` in worker.js must match the top `## vNN` in
-  CHANGELOG.md (copies compare the two). The Update Winslow workflow keeps
+- Updates: `WINSLOW_VERSION` (the build) in worker.js must match the hidden
+  `## vNN` line in the comment at the top of CHANGELOG.md (copies compare the
+  two). `WINSLOW_RELEASE` must match the newest `## 1.x` heading; that's the
+  number people see. Older copies read only the hidden build line. The Update Winslow workflow keeps
   the copy's wrangler.toml and .github/workflows, so changes to those reach
   existing users only if the changelog tells them.
 - MCP CORS is `Access-Control-Allow-Origin: *` (assessed low risk — the

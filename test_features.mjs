@@ -104,6 +104,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.includes('/release_notes')) return teslaDown.notes ? json({ error: 'vehicle unavailable' }, 408) : json({ response: { release_notes: [{ title: 'New' }], version: '2026.1' } });
   if (url.includes('raw.githubusercontent.com')) {
     if (upstream.down) return new Response('nope', { status: 500 });
+    if (upstream.label) return new Response('# Changelog\n\n<!-- Update check: newest build.\n## v' + upstream.version + '\n-->\n\n## ' + upstream.label + '\n- stuff\n\n## Before 1.0\n### Build 1\n', { status: 200 });
     return new Response('# Changelog\n\n## v' + upstream.version + '\n- stuff\n\n## v1\n', { status: 200 });
   }
   if (url.startsWith('https://fcm.googleapis.com/') || url.startsWith('https://web.push.apple.com/')) {
@@ -902,6 +903,25 @@ function seedSnapshots(env, n, startOdo = 100) {
   await hit(env2, '/api/status'); await hit(env2, '/api/status');
   check('a failed check is not retried on every load', ghCalls() === n0 + 1);
   upstream.down = false; upstream.version = 999;
+}
+
+// === Release numbers (1.0, 1.1, ...) shown instead of the build number ======
+{
+  const env = freshEnv();
+  const h = await hit(env, '/api/health');
+  const R = h.json && h.json.release;
+  check('/api/health reports a release number like 1.0', typeof R === 'string' && /^\d+\.\d+(\.\d+)?$/.test(R), `release=${R}`);
+  let r = await hit(env, '/api/status');
+  check('/api/status reports the same release number', !!R && r.json && r.json.release === R);
+  upstream.version = 999; upstream.label = '9.9';
+  put(env, 'update_checked_ts', 0);
+  await hit(env, '/api/status');
+  r = await hit(env, '/api/status');
+  const u = r.json && r.json.update;
+  check('an update reads the release number from the upstream CHANGELOG', u && u.latest === 999 && u.latest_label === '9.9' && u.current_label === R, JSON.stringify(u));
+  upstream.label = null;
+  const dash = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+  check('dashboard shows release numbers, not "v" + build', !dash.includes('"Winslow v" + u.latest') && !dash.includes('"v" + h.v') && dash.includes('u.latest_label') && dash.includes('h.release'));
 }
 
 // === 31. v57: editing the home rate prices new charging only ================

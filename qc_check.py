@@ -312,6 +312,13 @@ check("dashboard has no duplicate element ids (a handler would bind to the wrong
 _cl = open(os.path.join(G, "CHANGELOG.md")).read()
 _clv = _re.search(r"^## v(\d+)", _cl, _re.M)
 _wv = _re.search(r"const WINSLOW_VERSION = (\d+);", code)
+_rel = _re.search(r'const WINSLOW_RELEASE = "([0-9.]+)";', code)
+_clr = _re.search(r"^## (\d+\.\d+(?:\.\d+)?)\s*$", _cl, _re.M)
+check("CHANGELOG's newest ## release heading matches WINSLOW_RELEASE",
+      bool(_rel and _clr and _rel.group(1) == _clr.group(1)),
+      f"changelog={_clr and _clr.group(1)} worker={_rel and _rel.group(1)}")
+check("the build-number line in CHANGELOG is hidden in a comment",
+      bool(_re.search(r"<!--[^>]*?\n## v\d+\n[^>]*?-->", _cl)))
 check("CHANGELOG's newest ## vNN matches WINSLOW_VERSION",
       bool(_clv and _wv and _clv.group(1) == _wv.group(1)),
       f"changelog={_clv and _clv.group(1)} worker={_wv and _wv.group(1)}")

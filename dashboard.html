@@ -3925,7 +3925,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   function renderUpdate(u) {
     var box = $("updateNote"); if (!box) return;
     if (!u || !u.latest) { box.style.display = "none"; return; }
-    $("updateNoteText").textContent = "Winslow v" + u.latest + " is out (you have v" + u.current + ").";
+    $("updateNoteText").textContent = "Winslow " + (u.latest_label || u.latest) + " is out (you have " + (u.current_label || u.current) + ").";
     if (/^https:\/\//.test(u.how || "")) $("updateNoteLink").href = u.how;
     box.style.display = "flex";
   }
@@ -5664,7 +5664,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   // the health endpoint so it always matches the deployed version.
   function loadFooterVer(){
     fetch("/api/health").then(function(r){ return r.json(); }).then(function(h){
-      if (h && h.v != null && $("footerVer")) $("footerVer").textContent = "v" + h.v;
+      if (h && h.v != null && $("footerVer")) $("footerVer").textContent = h.release || "";
     }).catch(function(){});
   }
   // Clear skeletons once the live data has had a moment to land.

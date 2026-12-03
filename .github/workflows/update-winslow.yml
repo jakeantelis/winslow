@@ -52,7 +52,8 @@ jobs:
             echo "Already up to date."
             exit 0
           fi
-          NEW=$(grep -m1 -oE '^## v[0-9]+' CHANGELOG.md | sed 's/## //')
+          NEW=$(grep -m1 -oE '^## [0-9]+\.[0-9]+(\.[0-9]+)?$' CHANGELOG.md | sed 's/## //')
+          [ -n "$NEW" ] || NEW=$(grep -m1 -oE '^## v[0-9]+' CHANGELOG.md | sed 's/## //')
           git config user.name "Winslow updater"
           git config user.email "actions@users.noreply.github.com"
           git commit -m "Update Winslow to ${NEW:-latest}"
