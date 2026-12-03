@@ -172,7 +172,7 @@
       in_service_date: leaseStart, insurance_renewal: dayIso(23), registration_renewal: dayIso(71), last_tire_rotation_odo: "11204",
       recall_model: "Model Y", recall_year: "2025", battery_kwh: String(BATTERY_KWH), epa_range_mi: "320", mileage_rate: "0.70",
       setup_done: "1", background_preset: "mountains", partner_registered: "1", tesla_client_id: "demo-client-id",
-      tesla_client_secret: "demo", tesla_public_key: pem, poll_interval_minutes: "360", fleet_base: "https://fleet-api.prd.na.vn.cloud.tesla.com",
+      tesla_client_secret: "demo", tesla_public_key: pem, poll_interval_minutes: "30", fleet_base: "https://fleet-api.prd.na.vn.cloud.tesla.com",
       last_poll_ts: iso(now - 9 * 60000), last_online_ts: iso(now - 9 * 60000),
     };
     settings["api_calls_" + month] = "38";
