@@ -1756,6 +1756,14 @@ function seedSnapshots(env, n, startOdo = 100) {
   check('the manifest names a stable app id', m.json && m.json.id === '/dashboard', JSON.stringify(m.json && m.json.id));
 }
 
+// The hero offers to add your own car photo, and an uploaded photo is marked
+// so nothing replaces it.
+{
+  const html = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+  check('the hero offers "Add a photo of your car"', /<a[^>]*id="heroAddPhoto"[^>]*href="#carPhotoInput"[^>]*>Add a photo of your car</.test(html));
+  check('an uploaded photo marks the hero as a photo', /setAttribute\("data-photo", "1"\)/.test(html));
+}
+
 console.log(`\npeak subrequests in one invocation: ${peak} (limit ${LIMIT})`);
 console.log(FAILS === 0 ? '== ALL PASS ==' : `== ${FAILS} FAILURE(S) ==`);
 process.exit(FAILS);

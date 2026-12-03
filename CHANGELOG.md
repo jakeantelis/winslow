@@ -1,5 +1,8 @@
 # Changelog
 
+## v81
+- **Add a photo of your car, right from the top.** The car picture now has an **Add a photo of your car** button. It opens Settings at the upload. We recommend it: Winslow doesn't ship pictures of real car models, so your own photo is how you see your actual car. The button hides once you've added one.
+
 ## v80
 - **A new default car picture.** The dashboard now shows an original, unbranded electric car instead of a Tesla Model Y, so the template ships no Tesla artwork or logos. Want your own car there? Settings → **Upload a photo of your car**.
 
