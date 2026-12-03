@@ -1,5 +1,8 @@
 # Changelog
 
+## v79
+- **A new icon.** Winslow has a new mark: an outlined W with a lightning bolt and a car roofline, in cyan and green. It shows on your home screen, in the browser tab and on notifications. A phone that already added Winslow to its home screen may keep the old icon until you remove it and add it again.
+
 ## v78
 - **The trip log is readable.** In Trips → Mileage, each trip shows its date on one line and the miles and odometer below it, instead of running together. Service visits and nearby Superchargers get the same tidy rows.
 

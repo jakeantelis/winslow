@@ -43,17 +43,18 @@ limit. A domain (~$5–10/yr) is the only optional cost. One car per deployment.
   `MULTI_CAR.md` — how to expand to a car switcher (not shipped by
   default). `COMMANDS.md` — optional vehicle commands. `AI-PROMPT.md` — a prompt a user can paste to an AI to drive
   browser setup while they watch.
-- `icon.svg` — source of the app icon (a blue W in a car outline on deep navy).
-  `icon.png` (512x512) is rendered from it; `icon-maskable.png` is the same
-  art with the mark scaled to 80% so it stays inside Android's safe circle.
-  Both are embedded base64 in `worker.js` (`/api/icon.png`,
-  `/api/icon-maskable.png`); the dashboard's apple-touch-icon + favicon
-  point at `/api/icon.png`. Changing the icon: edit `icon.svg`, render both
-  PNGs (e.g. headless Chrome at 1024px, downscale to 512), and replace the
-  two base64 strings in `worker.js`.
-- `badge.svg` / `badge.png` — 96x96 white W on transparent, served at
+- `icon.svg` — source of the app icon: an outlined W with a lightning bolt
+  and a car roofline, in a cyan-to-green gradient on navy `#0B1320`. The
+  mark keeps 20% padding on every side, so it already fits Android's
+  maskable safe circle: `icon.png` and `icon-maskable.png` are both 512x512
+  renders of it. `python3 build.py` embeds both in `worker.js`
+  (`/api/icon.png`, `/api/icon-maskable.png`); the dashboard's
+  apple-touch-icon and favicon point at `/api/icon.png`. Changing the icon:
+  edit `icon.svg`, render the PNGs (for example headless Chrome at 512x512),
+  then run `python3 build.py`.
+- `badge.svg` / `badge.png` — 96x96 white W and bolt on transparent, served at
   `/api/badge.png` as the push notification badge (Android draws badges
-  from the alpha channel only). Embedded base64 in `worker.js`.
+  from the alpha channel only). `build.py` embeds it too.
 
 ## How Update Winslow works (copies of the repo)
 

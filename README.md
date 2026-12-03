@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.png" alt="Winslow icon: a W inside a car outline" width="96"></p>
+<p align="center"><img src="icon.png" alt="Winslow icon: an outlined W with a lightning bolt and a car roofline" width="96"></p>
 
 # Winslow — EV Tracker
 

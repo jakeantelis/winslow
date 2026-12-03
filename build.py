@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-embed dashboard.html into worker.js after editing the dashboard.
+"""Re-embed dashboard.html, the backgrounds and the app icons into worker.js.
 
 The Worker serves the dashboard from the DASHBOARD_HTML constant, so
 after changing dashboard.html, run this to update worker.js, then deploy:
@@ -39,6 +39,15 @@ assert n == 1, "BACKGROUNDS constant not found in worker.js"
 for name in re.findall(r"/api/bg/(\w+)", html):
     assert name in bgs, f"dashboard.html uses /api/bg/{name} but backgrounds/{name}.webp is missing"
 
+# App icons: icon.png, icon-maskable.png and badge.png (rendered from
+# icon.svg / badge.svg) are embedded base64 in their /api/... routes.
+for route, path in (("/api/icon.png", "icon.png"), ("/api/icon-maskable.png", "icon-maskable.png"), ("/api/badge.png", "badge.png")):
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode("ascii")
+    pat = r'(if \(url\.pathname === "' + re.escape(route) + r'"\) \{\s*const bin = Uint8Array\.from\(atob\(")[A-Za-z0-9+/=]*(")'
+    src2, n = re.subn(pat, lambda m: m.group(1) + b64 + m.group(2), src2, count=1)
+    assert n == 1, f"{route} icon not found in worker.js"
+
 with open("worker.js", "w", encoding="utf-8") as f:
     f.write(src2)
-print(f"worker.js updated with dashboard.html ({len(html)} bytes) + {len(bgs)} backgrounds")
+print(f"worker.js updated with dashboard.html ({len(html)} bytes) + {len(bgs)} backgrounds + 3 icons")
