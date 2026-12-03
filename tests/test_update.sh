@@ -2,9 +2,9 @@
 # Tests for scripts/update.sh (the Update Winslow workflow): an update must
 # never silently overwrite the owner's own changes. Builds a throwaway
 # "original" repo and a "copy" of it, then runs each case.
-#   bash test_update.sh
+#   bash tests/test_update.sh
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
 UPDATE="${UPDATE_CMD:-bash $HERE/scripts/update.sh}"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 FAILS=0
@@ -15,7 +15,7 @@ g() { git -c user.name=t -c user.email=t@example.com "$@"; }
 mkdir "$T/up" && cd "$T/up" && g init -q -b main
 echo "app v1" > app.js; echo "page v1" > page.html; echo 'name = "orig"' > wrangler.toml; mkdir -p .github/workflows; echo wf > .github/workflows/u.yml
 g add -A && python3 "$HERE/scripts/manifest.py" . >/dev/null && g add -A && g commit -qm r1
-release() { cd "$T/up"; "$@"; python3 "$HERE/scripts/manifest.py" . >/dev/null; g add -A; g commit -qm "r"; }
+release() { cd "$T/up"; "$@"; g add -A; python3 "$HERE/scripts/manifest.py" . >/dev/null; g add -A; g commit -qm "r"; }
 
 # The owner's copy (made by the Deploy button: same files, own history).
 mkdir "$T/me" && cd "$T/up" && git archive HEAD | tar -x -C "$T/me" && cd "$T/me" && g init -q -b main && echo 'name = "mine"' > wrangler.toml && g add -A && g commit -qm copy
@@ -53,6 +53,22 @@ release sh -c 'echo "page v4" > page.html'
 upd overwrite
 check "overwrite takes the new version" '[ "$(cat $T/me/page.html)" = "page v4" ] && [ "$(cat $T/rc)" = 0 ]'
 check "overwrite still leaves wrangler.toml alone" 'grep -q mine $T/me/wrangler.toml'
+
+# 5. The release moves guide.md into docs/ and drops old.md and mine.md.
+#    Unedited files the release dropped are removed; an edited one stays.
+(cd "$T/me" && g add -A && g commit -qm u3)
+release sh -c 'echo guide > guide.md; echo old > old.md; echo theirs > mine.md'
+upd; (cd "$T/me" && g add -A && g commit -qm u4)
+echo "my edit" > "$T/me/mine.md"; (cd "$T/me" && g add -A && g commit -qm edit)
+release sh -c 'mkdir -p docs && git mv guide.md docs/guide.md && git rm -q old.md mine.md'
+upd
+check "a move goes through" '[ "$(cat $T/rc)" = 0 ]'
+check "the moved file arrives in its new place" '[ "$(cat $T/me/docs/guide.md)" = guide ]'
+check "the old copy of a moved file is removed" '[ ! -e $T/me/guide.md ]'
+check "a file the release dropped is removed" '[ ! -e $T/me/old.md ]'
+check "a dropped file the owner edited stays" '[ "$(cat $T/me/mine.md)" = "my edit" ]'
+check "the summary names the dropped file it kept" 'grep -q "mine.md" $T/out'
+check "the owner's own files are still untouched" '[ -f $T/me/notes.txt ] && grep -q mine $T/me/wrangler.toml && [ -f $T/me/.github/workflows/u.yml ]'
 
 echo; [ $FAILS -eq 0 ] && echo "== ALL PASS ==" || echo "== $FAILS FAILURE(S) =="
 exit $FAILS

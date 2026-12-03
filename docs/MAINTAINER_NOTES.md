@@ -21,20 +21,20 @@ limit. A domain (~$5–10/yr) is the only optional cost. One car per deployment.
 - `schema.sql` — D1 schema (12 tables: snapshots, trips, charges, alerts,
   costs, trip_tags, guest_tokens, settings, service_visits, tokens,
   login_attempts, push_subscriptions). The Worker's `SCHEMA_SQL` must match
-  it; `qc_check.py` checks that every table is in both.
+  it; `tests/qc_check.py` checks that every table is in both.
 - `wrangler.toml` — name "winslow", cron `*/15 * * * *`, D1 binding DB.
-- `build.py` / `qc_check.py` / `setup.sh` — build + QC. (`build_template.py`,
+- `build.py` / `tests/qc_check.py` / `setup.sh` — build + QC. (`build_template.py`,
   which strips personal data and asserts no leaks, lives only in the
-  author's private live workspace and is NOT in this repo.) `qc_check.py`
-  is the heavy QC pass (0 failures required); `test_security.sh` is the
-  live security test (ALL PASS required); `test_runtime_auth.mjs` is the
-  offline auth regression test (mocked D1, `node test_runtime_auth.mjs`,
-  0 failures required); `test_features.mjs` runs the real Worker against
+  author's private live workspace and is NOT in this repo.) `tests/qc_check.py`
+  is the heavy QC pass (0 failures required); `tests/test_security.sh` is the
+  live security test (ALL PASS required); `tests/test_runtime_auth.mjs` is the
+  offline auth regression test (mocked D1, `node tests/test_runtime_auth.mjs`,
+  0 failures required); `tests/test_features.mjs` runs the real Worker against
   SQLite with a fake Tesla and enforces the Workers Free limit of 50
   subrequests (D1 queries + fetches; a `batch()` counts once) per
   invocation (ALL PASS required). Any new per-row or per-setting query
   loop will trip it: read settings with `allSettings()`, write with
-  `runBatch()`. The template `test_security.sh` is a placeholder
+  `runBatch()`. The template `tests/test_security.sh` is a placeholder
   version generated from the live one by sed-swapping the real domain/VIN.
 - `README.md` — what it is, quick start, features. `EASY_START.md` — the
   10-minute no-code setup guide. `SETUP.md` — the full checklist (incl. step
@@ -68,7 +68,7 @@ limit. A domain (~$5–10/yr) is the only optional cost. One car per deployment.
   unchanged -> leave it; copy unedited -> take the new one; both changed ->
   stop and list. `.winslow-keep` paths are always left alone; `overwrite`
   takes every changed file. `wrangler.toml` and `.github/workflows/` are
-  never touched. `test_update.sh` covers each case.
+  never touched. `tests/test_update.sh` covers each case.
 
 ## Setup paths for users (in order of easiness)
 

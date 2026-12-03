@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runtime auth regression tests — no network, no real secrets, mocked D1.
 // Verifies behavior, not strings. Exits non-zero on any failure.
-//   node test_runtime_auth.mjs
-import worker from './worker.js';
+//   node tests/test_runtime_auth.mjs
+import worker from '../worker.js';
 
 let FAIL = 0;
 function check(label, ok, detail = '') {

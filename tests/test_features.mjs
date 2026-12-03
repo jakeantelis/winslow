@@ -7,10 +7,10 @@
 // (D1 queries + fetch calls) per invocation; a D1 batch() counts as one.
 // Going over throws, exactly like production does.
 //
-//   node test_features.mjs        (exit code = number of failures)
+//   node tests/test_features.mjs        (exit code = number of failures)
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import worker from './worker.js';
+import worker from '../worker.js';
 
 let FAILS = 0;
 function check(label, ok, detail = '') {
@@ -31,7 +31,7 @@ function resetBudget() { used = 0; }
 // --- D1 shim over node:sqlite ----------------------------------------------
 function makeD1() {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
   const norm = (v) => (typeof v === 'boolean' ? (v ? 1 : 0) : v);
   function stmt(sql, args = []) {
     const exec = (mode) => {
@@ -131,10 +131,11 @@ function freshEnv() {
   return { DASHBOARD_SECRET: SECRET, DB };
 }
 const AUTH = { Authorization: 'Bearer ' + SECRET };
-async function hit(env, path, { method = 'GET', body, headers = {} } = {}) {
+async function hit(env, path, { method = 'GET', body, headers = {}, access = null } = {}) {
   resetBudget();
   const waits = [];
   const ctx = { waitUntil: (p) => waits.push(p), passThroughOnException() {} };
+  if (access) ctx.access = access;
   const init = { method, headers: { ...AUTH, ...headers } };
   if (body !== undefined) { init.body = JSON.stringify(body); init.headers['Content-Type'] = 'application/json'; }
   let res, text, err = null;
@@ -920,8 +921,44 @@ function seedSnapshots(env, n, startOdo = 100) {
   const u = r.json && r.json.update;
   check('an update reads the release number from the upstream CHANGELOG', u && u.latest === 999 && u.latest_label === '9.9' && u.current_label === R, JSON.stringify(u));
   upstream.label = null;
-  const dash = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+  const dash = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
   check('dashboard shows release numbers, not "v" + build', !dash.includes('"Winslow v" + u.latest') && !dash.includes('"v" + h.v') && dash.includes('u.latest_label') && dash.includes('h.release'));
+}
+
+// === Two-factor tip: a nudge to put the dashboard behind Cloudflare Access ==
+// Shown once the car is connected (Tesla registration is done, so Access
+// can't block it), hidden behind Access, and dismissible for good.
+{
+  const env = freshEnv();
+  let r = await hit(env, '/api/status');
+  check('status says the request did not come through Access', r.json && r.json.access_protected === false, JSON.stringify(r.json && r.json.access_protected));
+  r = await hit(env, '/api/status', { access: { aud: 'test-aud', async getIdentity() { return null; } } });
+  check('status says the request came through Access', r.json && r.json.access_protected === true);
+  r = await hit(env, '/api/settings');
+  const s0 = r.json && (r.json.settings || r.json);
+  check('the tip starts not dismissed', s0 && s0.tip_2fa_dismissed === '0', JSON.stringify(s0 && s0.tip_2fa_dismissed));
+  await hit(env, '/api/settings', { method: 'POST', body: { tip_2fa_dismissed: '1' } });
+  r = await hit(env, '/api/status');
+  check('dismissing the tip is saved', r.json && r.json.settings && r.json.settings.tip_2fa_dismissed === '1');
+  await hit(env, '/api/settings', { method: 'POST', body: { tip_2fa_dismissed: 'yes please' } });
+  r = await hit(env, '/api/status');
+  check('only 0 or 1 is accepted for the tip', r.json.settings.tip_2fa_dismissed === '1');
+  const html = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
+  const m = html.match(/<script id="tip2faLogic">([\s\S]*?)<\/script>/);
+  check('the dashboard has the two-factor tip logic', !!m);
+  if (m) {
+    const win = {}; new Function('window', m[1])(win);
+    const show = win.winslowShow2faTip;
+    const base = { latest: { odometer: 1 }, access_protected: false, settings: { tip_2fa_dismissed: '0' } };
+    check('tip shows once the car is connected', show(base) === true);
+    check('tip waits until the car is connected', show({ ...base, latest: null }) === false);
+    check('tip hides behind Access', show({ ...base, access_protected: true }) === false);
+    check('tip stays hidden once dismissed', show({ ...base, settings: { tip_2fa_dismissed: '1' } }) === false);
+  }
+  check('the dashboard has the tip card with a dismiss button', /id="tip2fa"[^>]*hidden/.test(html) && /id="tip2faDismiss"/.test(html));
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const row = readme.split('\n').find(l => l.includes('**Two-factor sign-in**')) || '';
+  check('README gives two-factor setup a few minutes, not 15', row && !row.includes('15 min') && /5 min/.test(row), row.slice(0, 120));
 }
 
 // === 31. v57: editing the home rate prices new charging only ================
@@ -1414,7 +1451,7 @@ function seedSnapshots(env, n, startOdo = 100) {
 }
 
 // === v84: backgrounds with no recorded source are gone; old picks map to a kept one
-const DASH = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+const DASH = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
 {
   const env = freshEnv();
   const GONE = { mountains: 'pass', woods: 'pines', snow: 'aurora', coast: 'cliffs', nature: 'pines' };
@@ -1759,7 +1796,7 @@ const DASH = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
   for (const [route, file] of [['/api/icon.png', 'icon.png'], ['/api/icon-maskable.png', 'icon-maskable.png']]) {
     const res = await worker.fetch(new Request('https://winslow.example.com' + route), env, { waitUntil() {} });
     const served = Buffer.from(await res.arrayBuffer());
-    check(`${route} serves the current ${file}`, served.equals(readFileSync(new URL('./' + file, import.meta.url))), `served ${served.length} bytes`);
+    check(`${route} serves the current ${file}`, served.equals(readFileSync(new URL('../' + file, import.meta.url))), `served ${served.length} bytes`);
   }
 }
 
@@ -1786,7 +1823,7 @@ const DASH = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
   const b = new Uint8Array(await r.arrayBuffer());
   // PNG colour type 6 = RGBA: Android draws the status-bar badge from its alpha channel.
   check('the badge is a PNG with transparency', r.status === 200 && b[1] === 0x50 && b[25] === 6, `status=${r.status} colortype=${b[25]}`);
-  check('/api/badge.png serves the current badge.png', Buffer.from(b).equals(readFileSync(new URL('./badge.png', import.meta.url))));
+  check('/api/badge.png serves the current badge.png', Buffer.from(b).equals(readFileSync(new URL('../badge.png', import.meta.url))));
   const m = await hit(env, '/api/manifest.json', { headers: { Authorization: '' } });
   check('the manifest names a stable app id', m.json && m.json.id === '/dashboard', JSON.stringify(m.json && m.json.id));
 }
@@ -1794,7 +1831,7 @@ const DASH = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
 // The hero offers to add your own car photo, and an uploaded photo is marked
 // so nothing replaces it.
 {
-  const html = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
   // The default car is tinted to the paint colour Tesla reports.
   const code = (html.match(/<script id="carArt">([\s\S]*?)<\/script>/) || [])[1];
   check('the dashboard has the car tint script', !!code);

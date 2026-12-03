@@ -742,6 +742,10 @@ html[data-hatch-view="widget"] #bgImage{display:none}
 .attention ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .attention a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}
 .attention a::after{content:"\203A";margin-left:auto;padding-left:10px;color:var(--muted)}
+/* Two-factor tip: a calm suggestion, not a warning, so it uses the accent color. */
+.tip-2fa{margin:12px 0 14px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--inset);border-radius:var(--radius-sm);padding:12px 14px}
+.tip-2fa p{margin:4px 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+.tip-2fa .setup-links{display:flex;flex-wrap:wrap;gap:8px}
 /* The Ask button floats over the cards: it slides away while you scroll
    down (reading) and comes back when you scroll up or stop near the top. */
 .ask-fab{transition:transform .25s var(--ease),opacity .25s var(--ease)}
@@ -989,6 +993,12 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
     <ul id="attentionList"></ul>
   </section>
 
+  <section id="tip2fa" class="tip-2fa" aria-label="Add two-factor sign-in" hidden>
+    <strong>Add two-factor sign-in</strong>
+    <p>Your car is connected, so it's safe to add an email code on top of your password with Cloudflare Access. A few minutes, and free (Cloudflare asks for a card but doesn't charge it). Guest links and the AI connection pause while it's on.</p>
+    <div class="setup-links"><a class="btn" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noopener">Open my Worker in Cloudflare</a><a class="btn" href="https://github.com/jakeantelis/winslow#privacy-and-security" target="_blank" rel="noopener">Step by step</a><button type="button" class="btn" id="tip2faDismiss">Not now</button></div>
+  </section>
+
   <section class="overview" id="overview" aria-label="Overview">
     <div class="ov-cell ov-battery"><span>Battery</span><div class="batt-ring-wrap"><svg class="batt-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-prog" id="battRingProg" cx="60" cy="60" r="52"></circle></svg><b id="ovBatt" class="skel">—</b></div><small id="ovBattSub">—</small><div class="ov-bar"><i id="ovBattBar"></i></div></div>
     <div class="ov-cell"><span>Range</span><b id="ovRange" class="skel">—</b><small>—</small></div>
@@ -1044,7 +1054,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         <li>Redirect URI: the same address plus /auth/callback.
           <div class="setup-value"><span class="setup-value-text" id="walkRedirect">your dashboard address/auth/callback</span><button type="button" class="setup-copy" data-copy-target="setupOriginRedirect">Copy</button></div>
         </li>
-        <li>Scopes: tick vehicle_device_data and vehicle_location (plus openid and offline_access if shown). Do NOT tick vehicle_cmds unless you want commands — see COMMANDS.md.</li>
+        <li>Scopes: tick vehicle_device_data and vehicle_location (plus openid and offline_access if shown). Do NOT tick vehicle_cmds unless you want commands — see docs/COMMANDS.md.</li>
         <li>Billing limit $0 — do NOT add a payment method; the $10/month free credit covers it.</li>
         <li>Copy the Client ID and Client Secret Tesla shows you and paste them into the two boxes (tap <strong>Paste my Client ID and Secret</strong> above to jump there), then tap Save. That's it — no Cloudflare settings to touch.</li>
       </ol>
@@ -1410,7 +1420,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   <section id="commands" class="panel" hidden>
     <div class="label-row"><div class="label">Commands</div><span class="tag" id="cmdState">READ-ONLY</span></div>
     <h2>Vehicle commands</h2>
-    <p id="cmdDisabledNote" class="cmd-note">Vehicle commands are off. This dashboard is read-only by default — see COMMANDS.md to turn them on.</p>
+    <p id="cmdDisabledNote" class="cmd-note">Vehicle commands are off. This dashboard is read-only by default — see docs/COMMANDS.md to turn them on.</p>
     <div class="cmd-grid" id="cmdGrid">
       <button type="button" class="btn cmd-btn" data-command="lock" disabled>Lock</button>
       <button type="button" class="btn cmd-btn" data-command="unlock" disabled>Unlock</button>
@@ -1815,7 +1825,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         <div>
           <h3>Ways to expand it</h3>
           <ul class="wiz-list">
-            <li>Multi-car switcher — see MULTI_CAR.md</li>
+            <li>Multi-car switcher — see docs/MULTI_CAR.md</li>
             <li>Fleet Telemetry live streaming</li>
             <li>Custom alert rules</li>
             <li>MCP so AI assistants can read the car</li>
@@ -2105,6 +2115,14 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))setAsk(false)});
   $('askForm').addEventListener('submit',function(e){e.preventDefault();var v=$('askInput').value;if(!v.trim())return;add('user',esc(v));$('askInput').value='';var r=answer(v);if(r){add('bot',r)}else{add('bot','I can answer questions about your car from this page — battery, charging, trips, costs, lease, tires, location, alerts. Try one of these:');chips.classList.remove('flash');void chips.offsetWidth;chips.classList.add('flash');setTimeout(function(){chips.classList.remove('flash')},1500)}});
 })();
+</script>
+<script id="tip2faLogic">
+// When to suggest two-factor sign-in: once the car is connected (Tesla's
+// registration is done, so Access can't get in its way), not when this page
+// already came through Cloudflare Access, and never again once dismissed.
+window.winslowShow2faTip = function (d) {
+  return !!(d && d.latest && !d.access_protected && !(d.settings && d.settings.tip_2fa_dismissed === "1"));
+};
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -2625,7 +2643,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         applyEnabled(on);
         if(!on) setStatus('','');
         /* Commands off (the default): hide the card instead of showing
-           controls that can't do anything. COMMANDS.md says how to turn them on. */
+           controls that can't do anything. docs/COMMANDS.md says how to turn them on. */
         var sec=document.getElementById('commands'); if(sec) sec.hidden=!on;
       })
       .catch(function(){ applyEnabled(false); var sec=document.getElementById('commands'); if(sec) sec.hidden=true; });
@@ -3504,6 +3522,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
     if (d) renderTireLeak(d.tire_leak);
     if (d) renderAlertRules(d.settings);
     if (d) renderAttention(d);
+    if (d) renderTip2fa(d);
     if (!latest) {
       statusLine("LIVE — API CONNECTED · WAITING FOR FIRST SNAPSHOT (CAR ASLEEP)");
       return;
@@ -3866,6 +3885,18 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   // Attention strip: only what needs doing, at the top, each linking to
   // its card. Red is kept for these real warnings; the rest of the page
   // uses the accent color. Hidden when there's nothing.
+  function renderTip2fa(d){
+    var box = $("tip2fa"); if (!box) return;
+    box.hidden = !(window.winslowShow2faTip && window.winslowShow2faTip(d));
+    var btn = $("tip2faDismiss");
+    if (btn && !btn.__wired) {
+      btn.__wired = true;
+      btn.addEventListener("click", function(){
+        box.hidden = true;
+        saveSettings({ tip_2fa_dismissed: "1" }).catch(function(){});
+      });
+    }
+  }
   function renderAttention(d){
     var box = $("attention"), ul = $("attentionList"); if (!box || !ul) return;
     var items = [];
@@ -5171,7 +5202,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         var pubEl = $("keypairPublic");
         var copyKeyBtn = $("btnCopyKeypair");
         var dlBtn = $("btnDownloadKeypair");
-        if (!window.crypto || !crypto.subtle) { alert("Your browser does not support key generation — use the openssl commands in DOMAIN.md instead."); return; }
+        if (!window.crypto || !crypto.subtle) { alert("Your browser does not support key generation — use the openssl commands in docs/DOMAIN.md instead."); return; }
         genBtn.textContent = "Generating…";
         genBtn.disabled = true;
         function pem(label, buf){
@@ -5229,7 +5260,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         }).catch(function(){
           genBtn.textContent = "Generate keypair";
           genBtn.disabled = false;
-          alert("Key generation failed — use the openssl commands in DOMAIN.md instead.");
+          alert("Key generation failed — use the openssl commands in docs/DOMAIN.md instead.");
         });
       });
     }
@@ -5924,7 +5955,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   var app=document.getElementById('app'); if(!app)return;
   var GROUPS=[['today','Today'],['vehicle','Vehicle'],['trips','Trips'],['charging','Charging'],['costs','Costs'],['more','More']];
   var MAP={
-    today:['updateNote','attention','today','setupCard','weekSummary','lastUpdated','leaseLine','ownedSummary','loanSummary','.profile','.fun-row'],
+    today:['updateNote','attention','tip2fa','today','setupCard','weekSummary','lastUpdated','leaseLine','ownedSummary','loanSummary','.profile','.fun-row'],
     vehicle:['vehicle-live','battery','battery-health','location','map','software','service','maintenance','recalls','release-notes'],
     trips:['trips-live','mileage','reports'],
     charging:['charging-live','charging-cost','charging-nearby','efficiency'],

@@ -54,7 +54,7 @@ database_name = "winslow"
 # Optional variable — vehicle commands (lock/unlock, climate, charging).
 # OFF by default: the dashboard is read-only unless you opt in. Set it
 # to "1" AND add the vehicle_cmds scope to your Tesla app AND
-# re-authorize — all three, or commands stay off. See COMMANDS.md for
+# re-authorize — all three, or commands stay off. See docs/COMMANDS.md for
 # the full write-up, the command list, and the risks. Never enable this
 # on a deployment you do not fully control.
 #   COMMANDS_ENABLED=1
@@ -73,4 +73,4 @@ database_name = "winslow"
 #   YOUR-DOMAIN/.well-known/* -> this worker (Tesla public key check)
 #
 # No domain? Skip routes entirely — the Worker gets a *.workers.dev URL
-# and everything works there. See DOMAIN.md.
+# and everything works there. See docs/DOMAIN.md.

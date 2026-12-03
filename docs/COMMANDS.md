@@ -1,6 +1,6 @@
 # Winslow — Vehicle Commands (opt-in)
 
-> **At your own risk.** Commands let your copy of Winslow control your car: unlock it, start climate, change charging. They're off by default. Turning them on is your choice and your responsibility; see [Legal](README.md#legal-use-at-your-own-risk).
+> **At your own risk.** Commands let your copy of Winslow control your car: unlock it, start climate, change charging. They're off by default. Turning them on is your choice and your responsibility; see [Legal](../README.md#legal-use-at-your-own-risk).
 
 Winslow is **read-only by default**. It never sends a command to your car.
 This page explains how to turn commands on if you want them, what they
@@ -126,8 +126,8 @@ Commands are rejected by the car if no paired key is present.
    pass user input straight into the Fleet URL or body.
 3. Add a button for it in the dashboard Commands card and, if you use
    MCP, a matching entry in the `send_command` tool description.
-4. Run `python3 qc_check.py` (0 failures required) and the security
-   tests in `test_security.sh` before deploying. A new command that
+4. Run `python3 tests/qc_check.py` (0 failures required) and the security
+   tests in `tests/test_security.sh` before deploying. A new command that
    is not on the allowlist must return 400.
 
 ## What can go wrong

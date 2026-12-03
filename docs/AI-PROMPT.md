@@ -172,7 +172,7 @@ Good to know while helping me:
 
 **Tips for your AI:**
 - **Browser AIs** (Claude in Chrome, ChatGPT agent mode and similar) do the clicking. **Chat AIs** (ChatGPT, Claude, Gemini, Grok, Meta AI, Copilot, Perplexity) talk you through it. Both work; a browser AI is easier, not faster.
-- **Connect Cloudflare and GitHub if your AI supports it** (in Claude and ChatGPT these are called connectors). You approve each connection on Cloudflare's or GitHub's own sign-in page. Then your AI can check your deploy and read error logs for you, now and later. See [Let your AI help run Winslow](README.md#let-your-ai-help-run-winslow).
+- **Connect Cloudflare and GitHub if your AI supports it** (in Claude and ChatGPT these are called connectors). You approve each connection on Cloudflare's or GitHub's own sign-in page. Then your AI can check your deploy and read error logs for you, now and later. See [Let your AI help run Winslow](../README.md#let-your-ai-help-run-winslow).
 - **Signing in is always you.** Use your password manager, and turn on two-step sign-in for Cloudflare, GitHub and Tesla.
 
 **What the AI will and won't do:**

@@ -145,7 +145,7 @@ per car — if you want a different hero photo per car, store it under a
 - Deploy to a test Worker first (or use the `workers.dev` URL of a
   second deployment) and confirm both cars appear, the switcher
   changes the data, and trips/charges land on the right car.
-- Run `python3 qc_check.py` and `test_security.sh` — add a check that
+- Run `python3 tests/qc_check.py` and `tests/test_security.sh` — add a check that
   `/api/status?vin=<other-car>` returns the other car's data and that
   a VIN that is not on the account returns 404, not the first car's data.
 - Check the API usage meter: two cars double the calls, and the cost

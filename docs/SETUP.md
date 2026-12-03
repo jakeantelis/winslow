@@ -75,7 +75,7 @@ Done. The Worker ticks every 15 minutes. It checks the car on your chosen interv
 - **Europe / Middle East / Africa:** detected automatically. To force it, set the Worker variable `TESLA_REGION=eu`.
 - **Email alerts:** add the `RESEND_API_KEY` secret ([resend.com](https://resend.com), free plan), then fill in "Email for alerts" and "Alerts come from" in Settings.
 - **Your own domain:** [DOMAIN.md](DOMAIN.md).
-- **Phone or computer shortcut:** see the [README](README.md#add-it-to-your-phone-or-computer-app-shortcut).
+- **Phone or computer shortcut:** see the [README](../README.md#add-it-to-your-phone-or-computer-app-shortcut).
 
 ## If something isn't working
 

@@ -88,6 +88,7 @@ const bar = `
 <style>
 #demoBar{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(10,14,18,.94);border:1px solid rgba(127,184,201,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);font:500 13px/1.2 Inter,system-ui,sans-serif;color:#dfe7ea;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #demoBar b{color:#7fb8c9}
+#tip2fa{display:none!important}
 #demoBar button{font:inherit;color:#dfe7ea;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;cursor:pointer}
 #demoBar a{color:#04070a;background:#7fb8c9;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600}
 #demoBar .narrow{display:none}
@@ -104,10 +105,10 @@ must(/<\/body>/, "</body>");
 html = html.replace("</body>", () => bar + "</body>");
 writeFileSync(join(out, "index.html"), html);
 
-// 4. The setup prompt from AI-PROMPT.md, for a page's "Copy prompt" button.
-const promptMd = readFileSync(join(ROOT, "AI-PROMPT.md"), "utf8");
+// 4. The setup prompt from docs/AI-PROMPT.md, for a page's "Copy prompt" button.
+const promptMd = readFileSync(join(ROOT, "docs", "AI-PROMPT.md"), "utf8");
 const pm = promptMd.match(/\n```\n([\s\S]*?)\n```/);
-if (!pm) throw new Error("AI-PROMPT.md: no prompt block");
+if (!pm) throw new Error("docs/AI-PROMPT.md: no prompt block");
 writeFileSync(join(out, "prompt.txt"), pm[1] + "\n");
 
 // 5. Photos and icon.

@@ -6,7 +6,7 @@
 #
 # What it does NOT do (you do these by hand, once):
 #   1. Create the Tesla developer app at developer.tesla.com
-#      (the README + AI-PROMPT.md walk through it — name it anything
+#      (the README + docs/AI-PROMPT.md walk through it — name it anything
 #      WITHOUT "Tesla" in the name, scopes vehicle_device_data +
 #      vehicle_location).
 #   2. Connect your Tesla account (open the authorization URL, approve).
@@ -100,7 +100,7 @@ fi
 if [ -z "$PEM_FILE" ]; then
   echo "  skipped — use Setup card -> Generate keypair -> Save public key to my tracker."
 elif [ "$PEM_FILE" = "gen" ]; then
-  command -v openssl >/dev/null || die "openssl not found — generate the keypair by hand (see DOMAIN.md) and re-run with TESLA_PUBLIC_KEY_PEM_FILE=tesla_public.pem"
+  command -v openssl >/dev/null || die "openssl not found — generate the keypair by hand (see docs/DOMAIN.md) and re-run with TESLA_PUBLIC_KEY_PEM_FILE=tesla_public.pem"
   echo "Generating a Tesla keypair (~/.config/winslow/tesla_private.pem + tesla_public.pem)..."
   mkdir -p "$HOME/.config/winslow"
   openssl ecparam -genkey -name prime256v1 -noout -out "$HOME/.config/winslow/tesla_private.pem"

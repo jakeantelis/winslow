@@ -4,12 +4,12 @@
 Checks the shipped code + docs for consistency. Prints PASS/FAIL per check.
 Base64 image data is stripped first so greps can't match inside it.
 """
-import json
+import subprocess, json
 import os
 import re
 import sys
 
-G = os.path.dirname(os.path.abspath(__file__)) + "/"
+G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 fails = []
 def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name + ((" — " + detail) if detail else ""))
@@ -27,8 +27,8 @@ code = re.sub(r'const DASHBOARD_HTML = "(?:\\.|[^"\\])*";', 'const DASHBOARD_HTM
 dash = strip_b64(open(G + "dashboard.html", encoding="utf-8").read())
 schema = open(G + "schema.sql", encoding="utf-8").read()
 readme = open(G + "README.md", encoding="utf-8").read()
-prompt = open(G + "AI-PROMPT.md", encoding="utf-8").read()
-domain = open(G + "DOMAIN.md", encoding="utf-8").read()
+prompt = open(G + "docs/AI-PROMPT.md", encoding="utf-8").read()
+domain = open(G + "docs/DOMAIN.md", encoding="utf-8").read()
 wrangler = open(G + "wrangler.toml", encoding="utf-8").read()
 
 # --- 1. Endpoints the dashboard calls all exist in the worker ---
@@ -137,8 +137,23 @@ check("worker references env.DASHBOARD_SECRET (auth only, never shipped)",
 # --- 8. Deploy button + links ---
 check("Deploy button points at real repo",
       "deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow" in readme)
-check("README references AI-PROMPT.md + DOMAIN.md that exist",
-      "[AI-PROMPT.md](AI-PROMPT.md)" in readme and "[DOMAIN.md](DOMAIN.md)" in readme)
+check("README links the AI prompt and the own-domain guide",
+      "[AI-PROMPT.md](docs/AI-PROMPT.md)" in readme and "[DOMAIN.md](docs/DOMAIN.md)" in readme)
+# Every relative link in every Markdown file points at a file that exists
+# (guides live in docs/, tests in tests/; a moved file must not leave dead links).
+# Files on disk (tracked or new, minus ignored): the publish step checks a fresh tree before staging it.
+_files = [x for x in subprocess.run(["git", "-C", G, "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.split() if os.path.exists(G + x)]
+_md = [x for x in _files if x.endswith(".md")]
+_dead = []
+for _f in _md:
+    for _t in re.findall(r'(?:\]\(|(?:src|href)=")([^)"\s#]+)', open(G + _f, encoding="utf-8").read()):
+        if re.match(r"^[a-z]+:", _t) or _t.startswith("/"): continue
+        if not os.path.exists(os.path.normpath(os.path.join(G, os.path.dirname(_f), _t))): _dead.append(_f + " -> " + _t)
+check("every relative link in the docs points at a real file", not _dead, ", ".join(_dead[:5]))
+# GitHub lists the top folder above the README: keep it short.
+_top = {x.split("/")[0] for x in _files}
+check("the top folder stays short (guides in docs/, tests in tests/)",
+      len(_top) <= 26 and not any(x.startswith("test_") or x == "qc_check.py" or x == "SETUP.md" for x in _top), str(len(_top)))
 check("no TODO/FIXME/XXX in shipped files",
       not re.search(r"TODO|FIXME|XXX", strip_b64(worker) + schema + readme + prompt + domain + wrangler))
 check("no 'placeholder' note left under Deploy button",
@@ -176,10 +191,10 @@ check("setup-status reports commands_enabled",
 check("MCP send_command tool is gated by COMMANDS_ENABLED",
       'if (!commandsEnabled(env)) return ok(toolError("Vehicle commands are disabled' in code)
 check("COMMANDS.md exists and documents the risks + enable steps",
-      os.path.exists(os.path.join(G, "COMMANDS.md"))
-      and "COMMANDS_ENABLED" in open(os.path.join(G, "COMMANDS.md")).read()
-      and "vehicle_cmds" in open(os.path.join(G, "COMMANDS.md")).read()
-      and "Do not enable commands on a deployment you do not fully control" in open(os.path.join(G, "COMMANDS.md")).read())
+      os.path.exists(os.path.join(G, "docs/COMMANDS.md"))
+      and "COMMANDS_ENABLED" in open(os.path.join(G, "docs/COMMANDS.md")).read()
+      and "vehicle_cmds" in open(os.path.join(G, "docs/COMMANDS.md")).read()
+      and "Do not enable commands on a deployment you do not fully control" in open(os.path.join(G, "docs/COMMANDS.md")).read())
 check("dashboard Commands card is hidden unless commands_enabled",
       'commands_enabled' in dash
       and 'command' in dash.lower())
@@ -225,29 +240,29 @@ check("plug-in reminder requires home location + evening window",
 check("sentry alert tracks since-ts and clears when off",
       "sentry_since_ts" in code and "DELETE FROM settings WHERE key = 'sentry_since_ts'" in code)
 check("EASY_START.md exists and covers Deploy + Tesla dev + secrets",
-      os.path.exists(os.path.join(G, "EASY_START.md"))
-      and "Deploy to Cloudflare" in open(os.path.join(G, "EASY_START.md")).read()
-      and "developer.tesla.com" in open(os.path.join(G, "EASY_START.md")).read())
+      os.path.exists(os.path.join(G, "docs/EASY_START.md"))
+      and "Deploy to Cloudflare" in open(os.path.join(G, "docs/EASY_START.md")).read()
+      and "developer.tesla.com" in open(os.path.join(G, "docs/EASY_START.md")).read())
 check("SETUP.md covers two-factor via Cloudflare Access",
-      "two-factor sign-in with cloudflare access" in open(os.path.join(G, "SETUP.md")).read().lower()
-      and "protect this worker behind access" in open(os.path.join(G, "SETUP.md")).read().lower())
+      "two-factor sign-in with cloudflare access" in open(os.path.join(G, "docs/SETUP.md")).read().lower()
+      and "protect this worker behind access" in open(os.path.join(G, "docs/SETUP.md")).read().lower())
 check("README Lock it down recommends two-factor",
       "Two-factor sign-in (recommended)" in readme)
 check("DOMAIN.md covers buying a domain from Cloudflare Registrar",
-      "Domain Registration" in open(os.path.join(G, "DOMAIN.md")).read()
-      and "Auto-renew on" in open(os.path.join(G, "DOMAIN.md")).read())
+      "Domain Registration" in open(os.path.join(G, "docs/DOMAIN.md")).read()
+      and "Auto-renew on" in open(os.path.join(G, "docs/DOMAIN.md")).read())
 check("DOMAIN.md has a security precautions checklist",
-      "Security precautions" in open(os.path.join(G, "DOMAIN.md")).read()
-      and "Never share the dashboard URL publicly" in open(os.path.join(G, "DOMAIN.md")).read()
-      and "WHOIS privacy" in open(os.path.join(G, "DOMAIN.md")).read())
+      "Security precautions" in open(os.path.join(G, "docs/DOMAIN.md")).read()
+      and "Never share the dashboard URL publicly" in open(os.path.join(G, "docs/DOMAIN.md")).read()
+      and "WHOIS privacy" in open(os.path.join(G, "docs/DOMAIN.md")).read())
 check("MULTI_CAR.md exists and says one car by default + maps the switcher",
-      os.path.exists(os.path.join(G, "MULTI_CAR.md"))
-      and "one car per deployment" in open(os.path.join(G, "MULTI_CAR.md")).read().lower()
-      and "switcher" in open(os.path.join(G, "MULTI_CAR.md")).read().lower()
-      and "vehicles[0]" in open(os.path.join(G, "MULTI_CAR.md")).read())
+      os.path.exists(os.path.join(G, "docs/MULTI_CAR.md"))
+      and "one car per deployment" in open(os.path.join(G, "docs/MULTI_CAR.md")).read().lower()
+      and "switcher" in open(os.path.join(G, "docs/MULTI_CAR.md")).read().lower()
+      and "vehicles[0]" in open(os.path.join(G, "docs/MULTI_CAR.md")).read())
 check("MULTI_CAR.md covers ownership type per car (lease/buy/finance)",
-      "ownership_type_<vin>" in open(os.path.join(G, "MULTI_CAR.md")).read()
-      and "outright" in open(os.path.join(G, "MULTI_CAR.md")).read().lower())
+      "ownership_type_<vin>" in open(os.path.join(G, "docs/MULTI_CAR.md")).read()
+      and "outright" in open(os.path.join(G, "docs/MULTI_CAR.md")).read().lower())
 check("README ownership section covers lease, buy outright, finance",
       "Buy outright" in readme and "Finance" in readme)
 check("README app shortcut has iPhone, Android, Mac and Windows steps",
@@ -257,8 +272,8 @@ check("README app shortcut has iPhone, Android, Mac and Windows steps",
       and "Add to Dock" in readme
       and "**Windows (Chrome or Edge):**" in readme)
 check("home-screen steps live in the README and SETUP/EASY_START link to them",
-      "README.md#add-it-to-your-phone-or-computer-app-shortcut" in open(os.path.join(G, "SETUP.md")).read()
-      and "Add to Home Screen" in open(os.path.join(G, "EASY_START.md")).read())
+      "README.md#add-it-to-your-phone-or-computer-app-shortcut" in open(os.path.join(G, "docs/SETUP.md")).read()
+      and "Add to Home Screen" in open(os.path.join(G, "docs/EASY_START.md")).read())
 check("alert email needs a sender address setting (notify_from)",
       'notify_from' in code
       and 'if (!(apiKey && notifyEmail && notifyFrom)) return 0;' in code
@@ -293,7 +308,7 @@ check("dashboard has Customize panel + Costs card + guest UI",
 check("README features list mentions car photo upload",
       "car photo" in readme.lower().split("## what you get")[1].split("##")[0])
 check("EASY_START asks for only the dashboard password at deploy",
-      "asks for **one** thing" in open(os.path.join(G, "EASY_START.md")).read())
+      "asks for **one** thing" in open(os.path.join(G, "docs/EASY_START.md")).read())
 check("DOMAIN.md gives the keypair generation command",
       "openssl" in domain)
 check("README setup section: Deploy button, dashboard password, Check my setup",

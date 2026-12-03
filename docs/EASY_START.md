@@ -77,7 +77,7 @@ When the dashboard says a new version is out: open your copy of Winslow on GitHu
 - **Put it on your phone's home screen (or your Mac or PC's Dock or taskbar).** Open your dashboard and tap **Add to my phone** in the Setup card (once setup is finished the card hides; then use your browser's own Share → **Add to Home Screen**). On Android, and in Chrome or Edge on a computer, that installs it in one tap; on iPhone (Safari or Chrome) and in Safari on a Mac it shows the taps it needs (Share → **Add to Home Screen**, or File → **Add to Dock** in Safari on a Mac).
 - **Add two-factor sign-in (recommended once everything is green).** After Check my setup is all green, tap **Open my Worker in Cloudflare** in the Setup card (or [open it here](https://dash.cloudflare.com/?to=/:account/workers-and-pages)) → your Worker → **Access** → *Protect this Worker behind Access* → allow only your email, and require two-factor. Guest links and the AI connection stop working while this protects all traffic. Cloudflare asks for a card to turn on Zero Trust, even on the free plan; you aren't charged. Using your own domain? See [DOMAIN.md](DOMAIN.md).
 - **Get alerts by email.** [Make a free Resend API key](https://resend.com/api-keys), add it as the `RESEND_API_KEY` secret in Cloudflare, (Cloudflare: Workers & Pages → your Worker → Settings → Variables and Secrets → Add → Type: Secret), then fill in "Email for alerts" and "Email alerts come from" in Settings.
-- **Ask your AI about your car.** See the MCP section in the [README](README.md#ask-your-ai-about-your-car-mcp).
+- **Ask your AI about your car.** See the MCP section in the [README](../README.md#ask-your-ai-about-your-car-mcp).
 
 ## If something's stuck
 

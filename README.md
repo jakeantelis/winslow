@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://antelislabs.com/winslow/demo"><b>▶ Try the live demo</b></a> &nbsp;·&nbsp;
-  <a href="EASY_START.md"><b>Step-by-step guide</b></a> &nbsp;·&nbsp;
-  <a href="AI-PROMPT.md"><b>Let an AI set it up</b></a>
+  <a href="docs/EASY_START.md"><b>Step-by-step guide</b></a> &nbsp;·&nbsp;
+  <a href="docs/AI-PROMPT.md"><b>Let an AI set it up</b></a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Winslow is a private dashboard for your Tesla. It keeps what the Tesla app doesn
 
 1. **A finished dashboard, ready to go.** The screens, charts, alerts, reports and settings are all built. You don't design or code anything. The Deploy button copies Winslow into your own free Cloudflare and GitHub accounts.
 2. **Your Tesla fills it in.** You make a free Tesla developer app and connect it. From then on your copy reads the car while it's awake and fills the dashboard with your own trips, charges, costs and battery history. It all stays in your own database.
-3. **An AI can set it up with you.** Not technical? Paste [one prompt](AI-PROMPT.md) into ChatGPT, Claude, Gemini, Grok, Copilot or another AI, and it walks you through every click. Later, the same AI can [answer questions about your car](#ask-your-ai-about-your-car-mcp) and [keep Winslow updated](#let-your-ai-help-run-winslow).
+3. **An AI can set it up with you.** Not technical? Paste [one prompt](docs/AI-PROMPT.md) into ChatGPT, Claude, Gemini, Grok, Copilot or another AI, and it walks you through every click. Later, the same AI can [answer questions about your car](#ask-your-ai-about-your-car-mcp) and [keep Winslow updated](#let-your-ai-help-run-winslow).
 
 **Try it before you set anything up:** the [live demo](https://antelislabs.com/winslow/demo) is the real dashboard, running in your browser with a demo car and sample data. Click around; nothing is saved.
 
@@ -89,11 +89,11 @@ Winslow doesn't replace the Tesla app. Keep using it to drive, unlock and climat
 
 | You are | Do this | You do | About how long |
 |---|---|---|---|
-| **Not technical, with an AI that can use your browser** | Paste [AI-PROMPT.md](AI-PROMPT.md) into it (for example Claude in Chrome or ChatGPT's agent mode). It opens the pages and clicks through every step while you watch. | Sign in, type your passwords, and say OK before Deploy, Create and Allow. The AI never types a password or secret. | 15–25 minutes, sometimes more |
-| **Not technical, with a chat AI** | Paste the same [AI-PROMPT.md](AI-PROMPT.md) into Claude, ChatGPT or Gemini. It tells you what to click, one step at a time, and you can ask it anything along the way. | The clicking, with help. | 15–25 minutes |
-| **Comfortable with websites, no AI** | Follow [EASY_START.md](EASY_START.md), click by click. Each step says how long it takes. | Everything. | 15–25 minutes |
-| **Developer, terminal** | `npx wrangler login`, then `./setup.sh`. [SETUP.md](SETUP.md) has every step and the details. | Everything, from the command line. | 10–15 minutes |
-| **Developer, with an AI coding agent** (Claude Code, Codex, Cursor) | Clone the repo and ask the agent to follow [SETUP.md](SETUP.md). It runs the commands. | Sign in when a page opens, type the secrets when asked, and create the Tesla app on Tesla's site. | 10–15 minutes |
+| **Not technical, with an AI that can use your browser** | Paste [AI-PROMPT.md](docs/AI-PROMPT.md) into it (for example Claude in Chrome or ChatGPT's agent mode). It opens the pages and clicks through every step while you watch. | Sign in, type your passwords, and say OK before Deploy, Create and Allow. The AI never types a password or secret. | 15–25 minutes, sometimes more |
+| **Not technical, with a chat AI** | Paste the same [AI-PROMPT.md](docs/AI-PROMPT.md) into Claude, ChatGPT or Gemini. It tells you what to click, one step at a time, and you can ask it anything along the way. | The clicking, with help. | 15–25 minutes |
+| **Comfortable with websites, no AI** | Follow [EASY_START.md](docs/EASY_START.md), click by click. Each step says how long it takes. | Everything. | 15–25 minutes |
+| **Developer, terminal** | `npx wrangler login`, then `./setup.sh`. [SETUP.md](docs/SETUP.md) has every step and the details. | Everything, from the command line. | 10–15 minutes |
+| **Developer, with an AI coding agent** (Claude Code, Codex, Cursor) | Clone the repo and ask the agent to follow [SETUP.md](docs/SETUP.md). It runs the commands. | Sign in when a page opens, type the secrets when asked, and create the Tesla app on Tesla's site. | 10–15 minutes |
 
 An AI makes it easier, not faster: a browser AI clicks slowly and stops at every sign-in, so it can take a little longer than doing it yourself. Its help is that you don't have to figure anything out.
 
@@ -126,7 +126,7 @@ Times are for active work. The first data arrives the next time the car wakes up
 
 That's the whole quick setup. Everything else is an add-on, recommended or optional; see [Levels](#levels-start-quick-add-more-later).
 
-**One-click links:** [Deploy](https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow) · [Tesla developer site](https://developer.tesla.com) · [Your Cloudflare Workers](https://dash.cloudflare.com/?to=/:account/workers-and-pages) · [AI prompt](AI-PROMPT.md) (GitHub's copy button is at the top right of the box)
+**One-click links:** [Deploy](https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow) · [Tesla developer site](https://developer.tesla.com) · [Your Cloudflare Workers](https://dash.cloudflare.com/?to=/:account/workers-and-pages) · [AI prompt](docs/AI-PROMPT.md) (GitHub's copy button is at the top right of the box)
 
 ### If something goes wrong
 
@@ -158,7 +158,7 @@ That's the whole quick setup. Everything else is an add-on, recommended or optio
 - **Make it yours:** car photo upload, your own photo, 13 backgrounds (8 photos made for Winslow, plus 5 plain styles) or your own, accent color, card order, miles or km, °F or °C, currency, and a privacy mode that hides your location, VIN and costs for screenshots.
 - **Share safely:** a guest link that shows battery, range, charging state, lock state, the odometer and the car's name. Never location, costs, trips or the VIN.
 - **Ask your AI:** a built-in MCP server lets Claude or ChatGPT read your car ([below](#ask-your-ai-about-your-car-mcp)).
-- **Optional vehicle commands** (off by default): lock, climate, charging and more. See [COMMANDS.md](COMMANDS.md); modern cars also need Tesla's signing proxy.
+- **Optional vehicle commands** (off by default): lock, climate, charging and more. See [COMMANDS.md](docs/COMMANDS.md); modern cars also need Tesla's signing proxy.
 
 ## Built on Cloudflare
 
@@ -206,10 +206,10 @@ Set your Tesla billing limit to **$0** and add no payment method. Then a bill is
   - **No battery drain.** Winslow never wakes the car; it only reads it while it's already awake.
   - **Less to go wrong.** Nothing Winslow does can change anything on the car.
 
-  Commands are there if you really want them, but you have to opt in on purpose: see [COMMANDS.md](COMMANDS.md).
+  Commands are there if you really want them, but you have to opt in on purpose: see [COMMANDS.md](docs/COMMANDS.md).
 - **Password plus session cookie.** The dashboard password is checked once, then an HttpOnly cookie keeps you in (1 day to 1 year, your choice). Wrong passwords are limited to 10 per 15 minutes. **Sign out everywhere** in Settings ends every session.
 - **Secrets never reach the browser.** Your Tesla Client Secret is stored in your own database (or as a Cloudflare secret) and is never sent back to any page.
-- **Two-factor sign-in (recommended).** Once **Check my setup** is all green, put the dashboard behind Cloudflare Access (free for up to 50 people, so you can share it with a partner or family) with a two-factor policy. Turning on Zero Trust asks for a payment card even on the free plan; you aren't charged. On `workers.dev`: Workers & Pages → your Worker → **Access** → *Protect this Worker behind Access*. On your own domain: see [DOMAIN.md](DOMAIN.md). Name the Access application **Winslow**: that name shows on the sign-in page. Then opening the dashboard needs your Access sign-in *and* the password. Wait until setup is done, because Tesla must reach your public key while registering. Guest links and the MCP connection for your AI don't work while Access protects all traffic.
+- **Two-factor sign-in (recommended).** Once **Check my setup** is all green, put the dashboard behind Cloudflare Access (free for up to 50 people, so you can share it with a partner or family) with a two-factor policy. Turning on Zero Trust asks for a payment card even on the free plan; you aren't charged. On `workers.dev`: Workers & Pages → your Worker → **Access** → *Protect this Worker behind Access*. On your own domain: see [DOMAIN.md](docs/DOMAIN.md). Name the Access application **Winslow**: that name shows on the sign-in page. Then opening the dashboard needs your Access sign-in *and* the password. Wait until setup is done, because Tesla must reach your public key while registering. Once your car is connected, the Today screen reminds you (tap **Not now** to hide it). Guest links and the MCP connection for your AI don't work while Access protects all traffic.
 
 - **Single sign-on (SSO).** Cloudflare Access is also how you get SSO: sign in with Google, GitHub, Microsoft or any OpenID Connect or SAML provider, free for up to 50 people. That's what we recommend, since Winslow already runs on Cloudflare. Prefer another identity service, such as WorkOS (its free plan covers small apps)? Winslow has no built-in integration for it, so that needs code changes.
 
@@ -271,7 +271,7 @@ Connect your AI (Claude, ChatGPT, Cursor or another agent) to the services Winsl
 | **The free address** (default) | `https://winslow.yourname.workers.dev`. It opens your dashboard directly | Free | Nothing: you get it when you deploy |
 | ⭐ **Home-screen icon** (recommended) | One tap on your phone or computer, no address to type | Free | 1 minute: [Add it to your phone](#add-it-to-your-phone-or-computer-app-shortcut) |
 | **Bookmark** | Your dashboard in a browser tab | Free | A few seconds |
-| **Your own domain** | `https://car.yourname.com` | $5–10 a year | 15 minutes: buy it at [Cloudflare](https://www.cloudflare.com/domains/), then [DOMAIN.md](DOMAIN.md). Add it as a **Custom domain** so the plain address opens the dashboard |
+| **Your own domain** | `https://car.yourname.com` | $5–10 a year | 15 minutes: buy it at [Cloudflare](https://www.cloudflare.com/domains/), then [DOMAIN.md](docs/DOMAIN.md). Add it as a **Custom domain** so the plain address opens the dashboard |
 
 **Sharing with family or friends?** Don't give them your dashboard link. Settings → **Guest view** → **Create guest link** makes a separate link that shows only battery, range, charging and lock state, the odometer and the car's name. It never shows location, costs, trips or the VIN, and you can turn it off any time. (Guest links don't work while Cloudflare Access protects all traffic.)
 
@@ -329,16 +329,16 @@ Pick yours in the setup wizard or in Settings, and the dashboard changes to matc
 | 🔔 **Phone notifications** | ⭐ Recommended | Low tire, low battery, plug-in and Sentry alerts on your phone | 1 min | Free | Settings → Alerts → **Turn on here** (on iPhone, from the Home Screen app, iOS 16.4+) |
 | ⏱️ **Check more often** | Optional | Fresher data, down to every 30 minutes | 1 min | Free, inside Tesla's monthly credit | Settings → **Checks** |
 | ✉️ **Email alerts** | Optional | The same alerts by email | 10 min | Free | A free [Resend API key](https://resend.com/api-keys) as the `RESEND_API_KEY` secret, then the two email fields in Settings |
-| 🔐 **Two-factor sign-in** | ⭐ Recommended | An email code in front of your password. Do it once setup is all green | 15 min | Free (Cloudflare asks for a card to turn on Zero Trust) | [Privacy and security](#privacy-and-security) |
-| 🌐 **Your own domain** | Optional | `car.yourname.com` instead of `workers.dev` (keep "tesla" out of the name: Tesla rejects it) | 15 min | $5–10 a year | [Cloudflare domains](https://www.cloudflare.com/domains/), then [DOMAIN.md](DOMAIN.md) |
+| 🔐 **Two-factor sign-in** | ⭐ Recommended | An email code in front of your password. Do it once setup is all green | 5 min | Free (Cloudflare asks for a card to turn on Zero Trust) | [Privacy and security](#privacy-and-security) |
+| 🌐 **Your own domain** | Optional | `car.yourname.com` instead of `workers.dev` (keep "tesla" out of the name: Tesla rejects it) | 15 min | $5–10 a year | [Cloudflare domains](https://www.cloudflare.com/domains/), then [DOMAIN.md](docs/DOMAIN.md) |
 
 **For tinkerers (all optional):**
 
 | Option | What you get | Effort | How |
 |---|---|---|---|
 | 🤖 **Ask your AI** | Claude or ChatGPT answers questions about your car | 5 min | [MCP section](#ask-your-ai-about-your-car-mcp) |
-| 🚗 **More than one car** | A second car, or a car switcher | Code changes | [MULTI_CAR.md](MULTI_CAR.md) |
-| 🔑 **Vehicle commands** | Lock, climate and more, from the dashboard | Advanced: newer cars need signed commands | [COMMANDS.md](COMMANDS.md) |
+| 🚗 **More than one car** | A second car, or a car switcher | Code changes | [MULTI_CAR.md](docs/MULTI_CAR.md) |
+| 🔑 **Vehicle commands** | Lock, climate and more, from the dashboard | Advanced: newer cars need signed commands | [COMMANDS.md](docs/COMMANDS.md) |
 | 📡 **Live streaming** | Second-by-second data, like the paid apps | Advanced: a free always-on VM (such as Oracle Cloud's Always Free) next to Cloudflare | [FAQ](#faq) |
 
 ## Update to a new version
@@ -371,7 +371,7 @@ Honest limits, so nothing surprises you:
 - **It sees the car only when it checks.** Every 6 hours by default, every 30 minutes while the car is awake. A short drive or top-up that starts and ends between two checks can be merged into one trip or missed. A shorter interval in Settings catches more, and costs a little more of Tesla's free credit.
 - **Costs are estimates.** Home charging cost is the kWh the car reports times your home rate. It isn't your utility bill, and it doesn't include charging losses.
 - **No live streaming.** Second-by-second data needs Tesla's Fleet Telemetry and an always-on server (see the FAQ).
-- **No car control unless you turn it on,** and even then newer cars need Tesla's signing proxy, which you run yourself ([COMMANDS.md](COMMANDS.md)).
+- **No car control unless you turn it on,** and even then newer cars need Tesla's signing proxy, which you run yourself ([COMMANDS.md](docs/COMMANDS.md)).
 - **Recalls are by model and year, not your VIN.** A listed recall may not apply to your car; NHTSA's lookup checks your VIN.
 - **China isn't supported** (Tesla's Fleet API doesn't cover it).
 
@@ -383,9 +383,9 @@ Honest limits, so nothing surprises you:
 
 **I'm in Europe.** It works: Winslow detects your Tesla region when you connect. China isn't supported.
 
-**Two cars?** One car per deployment. Deploy a second copy, or see [MULTI_CAR.md](MULTI_CAR.md) for a switcher.
+**Two cars?** One car per deployment. Deploy a second copy, or see [MULTI_CAR.md](docs/MULTI_CAR.md) for a switcher.
 
-**Do I need a domain?** No. The free `workers.dev` address works with Tesla. A domain is just nicer. We recommend buying it from [Cloudflare](https://www.cloudflare.com/domains/): it sells domains at cost (endings like `.fyi` are about $5 a year), it's the same account Winslow runs on, and the domain is ready to use with no setup. Then follow [DOMAIN.md](DOMAIN.md). Whatever you name the Worker, keep the word "tesla" out of its address; Tesla rejects it.
+**Do I need a domain?** No. The free `workers.dev` address works with Tesla. A domain is just nicer. We recommend buying it from [Cloudflare](https://www.cloudflare.com/domains/): it sells domains at cost (endings like `.fyi` are about $5 a year), it's the same account Winslow runs on, and the domain is ready to use with no setup. Then follow [DOMAIN.md](docs/DOMAIN.md). Whatever you name the Worker, keep the word "tesla" out of its address; Tesla rejects it.
 
 ## Troubleshooting
 
@@ -408,13 +408,13 @@ Start with **Check my setup** in the dashboard's Setup card. It names the proble
 | GitHub won't run the workflow, or the Actions tab asks you to enable workflows | Click the button that enables workflows, then run **Update Winslow** again |
 | "Error code: 1042" right after your first deploy | Your new address is still starting up across Cloudflare. Wait a minute and reload |
 | A script or AI tool gets Cloudflare error 1010 on `workers.dev` | Cloudflare blocks some default library user agents there. Have the tool send its own `User-Agent` header |
-| Stuck on anything else | Paste [AI-PROMPT.md](AI-PROMPT.md) into an AI and describe what you see, or [open an issue](https://github.com/jakeantelis/winslow/issues/new/choose). Never paste your password, Client Secret, tokens or VIN anywhere |
+| Stuck on anything else | Paste [AI-PROMPT.md](docs/AI-PROMPT.md) into an AI and describe what you see, or [open an issue](https://github.com/jakeantelis/winslow/issues/new/choose). Never paste your password, Client Secret, tokens or VIN anywhere |
 
 ## For developers and AI agents
 
 - [AGENTS.md](AGENTS.md): the short version for AI coding agents (Claude Code, Codex, Cursor): build, test, deploy, and the rules.
-- [MAINTAINER_NOTES.md](MAINTAINER_NOTES.md): how the code is laid out, the security rules, known issues.
-- Tests: `npm test`, or run `node test_features.mjs` (Node 22+), `node test_runtime_auth.mjs`, `python3 qc_check.py` and `bash test_update.sh`. After editing `dashboard.html`, run `python3 build.py` to re-embed it in `worker.js`.
+- [MAINTAINER_NOTES.md](docs/MAINTAINER_NOTES.md): how the code is laid out, the security rules, known issues.
+- Tests: `npm test`, or run `node tests/test_features.mjs` (Node 22+), `node tests/test_runtime_auth.mjs`, `python3 tests/qc_check.py` and `bash tests/test_update.sh`. After editing `dashboard.html`, run `python3 build.py` to re-embed it in `worker.js`.
 - Prefer Worker secrets to pasting into the dashboard? The Tesla public key can be `TESLA_PUBLIC_KEY_PEM`, and the Client ID and Secret `TESLA_CLIENT_ID` / `TESLA_CLIENT_SECRET`. Secrets win if both are set.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 
@@ -430,12 +430,12 @@ Start with **Check my setup** in the dashboard's Setup card. It names the proble
 | `setup.sh` | Terminal setup: creates the database, stores secrets, deploys |
 | `build.py` | Embeds `dashboard.html` and `backgrounds/` into `worker.js` |
 | `backgrounds/` | Theme photos, served only when picked |
-| `docs/` | Screenshots, diagrams (setup, features, do more, architecture), the social preview image (`social-preview.png`, drawn from `social-preview.html`), and `make_graphics.py` that draws the diagrams |
-| `EASY_START.md`, `AI-PROMPT.md`, `SETUP.md`, `DOMAIN.md` | Setup guides: click-by-click, for an AI, full reference, own domain |
-| `COMMANDS.md`, `MULTI_CAR.md` | Optional vehicle commands; more than one car |
-| `AGENTS.md`, `MAINTAINER_NOTES.md`, `CHANGELOG.md` | For whoever works on the code next, human or AI |
+| `docs/` | The guides below, plus screenshots, diagrams (setup, features, do more, architecture), the social preview image (`social-preview.png`, drawn from `social-preview.html`), and `make_graphics.py` that draws the diagrams |
+| `docs/EASY_START.md`, `docs/AI-PROMPT.md`, `docs/SETUP.md`, `docs/DOMAIN.md` | Setup guides: click-by-click, for an AI, full reference, own domain |
+| `docs/COMMANDS.md`, `docs/MULTI_CAR.md` | Optional vehicle commands; more than one car |
+| `AGENTS.md`, `docs/MAINTAINER_NOTES.md`, `CHANGELOG.md` | For whoever works on the code next, human or AI |
 | `.github/workflows/update-winslow.yml`, `scripts/update.sh`, `scripts/manifest.py`, `.winslow-manifest` | The one-click **Update Winslow** button in your copy's Actions tab, and how it keeps your own changes (the manifest lists each released file's fingerprint) |
-| `test_features.mjs`, `test_runtime_auth.mjs`, `qc_check.py`, `test_update.sh`, `test_security.sh` | Tests (the last one runs against your live deployment) |
+| `tests/` | Tests: `test_features.mjs`, `test_runtime_auth.mjs`, `qc_check.py`, `test_update.sh`, and `test_security.sh`, which runs against your live deployment |
 | `icon.svg`, `icon.png`, `icon-maskable.png`, `badge.svg`, `badge.png`, `LICENSE` | App icon (source and PNG), its padded version for Android home screens, and the small white notification badge; MIT license |
 | `demo/` | Builds the live demo: the real dashboard and Worker running in the browser on a made-up car (`node demo/build.mjs <folder>`) |
 
@@ -448,7 +448,7 @@ Winslow is a free, open-source hobby project. Plain English, and the [LICENSE](L
 - **Your accounts, your responsibility.** You create and control the Cloudflare, GitHub and Tesla developer accounts it uses, accept their terms yourself (including Tesla's developer terms for the Fleet API), and look after their passwords, keys and any charges. With the billing limits in this README a normal month costs $0, but keeping an eye on usage is up to you.
 - **Information, not advice.** Costs, cost per mile, lease pacing, battery health, recalls and the home-charging statement are estimates from the car's data and the numbers you enter. They aren't financial, tax, legal or mechanical advice. Check anything important with the source: your bills, your lease, Tesla or NHTSA.
 - **Not for safety.** Data can be late, missing or wrong. Don't rely on Winslow for anything safety-critical. The car and the Tesla app are the authority on the car.
-- **Vehicle commands** are off by default. If you turn them on, you're choosing to let your copy control your car, at your own risk ([COMMANDS.md](COMMANDS.md)).
+- **Vehicle commands** are off by default. If you turn them on, you're choosing to let your copy control your car, at your own risk ([COMMANDS.md](docs/COMMANDS.md)).
 - **Not affiliated with Tesla, Cloudflare or GitHub.** Winslow is independent and isn't made, sponsored or endorsed by Tesla, Inc., Cloudflare, Inc. or GitHub, Inc.
 - **Trademarks.** Tesla, Model 3, Model Y and the Tesla logo are trademarks of Tesla, Inc. Cloudflare, Cloudflare Workers and the Cloudflare logo are trademarks of Cloudflare, Inc. GitHub and the GitHub logo are trademarks of GitHub, Inc. All other names and logos belong to their respective owners. They're used here only to say what Winslow works with.
 - **The car picture.** The default car on the dashboard is an original, unbranded drawing of an electric car, made with AI image tools and tinted to your car's paint color. It isn't a Tesla model and shows no logos. Winslow doesn't ship pictures of real car models, because those designs and logos belong to the carmakers. **We recommend a photo you take of your own car:** tap **Add a photo of your car** on the dashboard. A photo you took is yours to use, and it shows your actual car.

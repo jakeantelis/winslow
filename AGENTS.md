@@ -1,19 +1,19 @@
 # AGENTS.md: for AI coding agents working on Winslow
 
-Winslow is a self-hosted, read-only Tesla tracker. It's one Cloudflare Worker (`worker.js`) plus one D1 database. People deploy their own copy with the Deploy to Cloudflare button. This file is the short version; [MAINTAINER_NOTES.md](MAINTAINER_NOTES.md) has the full file map and the security rules.
+Winslow is a self-hosted, read-only Tesla tracker. It's one Cloudflare Worker (`worker.js`) plus one D1 database. People deploy their own copy with the Deploy to Cloudflare button. This file is the short version; [MAINTAINER_NOTES.md](docs/MAINTAINER_NOTES.md) has the full file map and the security rules.
 
-**Helping someone *set up* Winslow (not change the code)?** Use [AI-PROMPT.md](AI-PROMPT.md) instead. Don't write code for a setup. Working from a terminal with no browser? [SETUP.md](SETUP.md) has the command-line steps.
+**Helping someone *set up* Winslow (not change the code)?** Use [AI-PROMPT.md](docs/AI-PROMPT.md) instead. Don't write code for a setup. Working from a terminal with no browser? [SETUP.md](docs/SETUP.md) has the command-line steps.
 
 ## Build and test
 
 - Node 22+ and Python 3. No dependencies to install.
 - `npm test` runs everything:
-  - `test_features.mjs`: a SQLite D1 shim and a fake Tesla. It enforces Cloudflare's 50-subrequests-per-request limit.
-  - `test_runtime_auth.mjs`: sign-in and auth.
-  - `qc_check.py`: docs and code consistency, including no duplicate ids on the page.
-  - `test_update.sh`: the Update Winslow script never overwrites a copy's own changes.
+  - `tests/test_features.mjs`: a SQLite D1 shim and a fake Tesla. It enforces Cloudflare's 50-subrequests-per-request limit.
+  - `tests/test_runtime_auth.mjs`: sign-in and auth.
+  - `tests/qc_check.py`: docs and code consistency, including no duplicate ids on the page.
+  - `tests/test_update.sh`: the Update Winslow script never overwrites a copy's own changes.
 - **Edited `dashboard.html` or `backgrounds/`?** Run `python3 build.py`. It embeds them in `worker.js`, and CI fails if you forget.
-- `test_security.sh` runs against a *live* deployment. Run it only on your own.
+- `tests/test_security.sh` runs against a *live* deployment. Run it only on your own.
 
 ## Making a change
 

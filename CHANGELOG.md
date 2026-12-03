@@ -2,8 +2,12 @@
 
 <!-- Update check: Winslow reads the first "## v" line below as the newest build number.
 Keep it here, inside this comment, and raise it with WINSLOW_VERSION in worker.js.
-## v85
+## v86
 -->
+
+## 1.1
+- **A tidier repo.** The setup guides moved into `docs/` and the tests into `tests/`, so the top of the repo on GitHub is short and the README comes sooner. **Update Winslow** now also removes files a release moved or dropped, unless you edited them; those it leaves in place and names in its summary.
+- **A nudge for two-factor sign-in.** Once your car is connected, the Today screen suggests putting the dashboard behind Cloudflare Access, which adds an email code on top of your password. It takes a few minutes, links to the steps, and goes away when you tap **Not now** or once you're signed in through Access.
 
 ## 1.0
 - **Winslow 1.0.** The first public release: trips, charging, estimated cost per mile, battery health, recalls, alerts and more, for a Tesla that's leased, financed or owned, hosted on your own Cloudflare account.

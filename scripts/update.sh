@@ -10,6 +10,8 @@
 #   - edited here             -> STOP and list it (nothing is changed)
 #   - listed in .winslow-keep -> leave it alone
 # Files the release didn't change are never touched, so your edits to them stay.
+# A file the release moved or dropped is removed, unless you edited it or
+# listed it in .winslow-keep; then it stays and the summary says so.
 # "overwrite" takes the new version of every changed file, edits or not.
 # Never touched: wrangler.toml (your database ID) and .github/workflows/.
 set -euo pipefail
@@ -51,6 +53,19 @@ while IFS= read -r -d '' f; do
     EDITED+=("$f")                                           # edited here AND changed in the release
   fi
 done < <(git ls-tree -r -z --name-only "$UP")
+# Files the last release had that the new one dropped (moved or deleted):
+# remove them here unless the owner edited them or keeps them.
+GONE=(); LEFT=()
+if [ -f .winslow-manifest ]; then
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    case "$f" in wrangler.toml|.winslow-keep|.winslow-manifest|.github/workflows/*) continue ;; esac
+    [ -n "$(upblob "$f")" ] && continue                        # still in the release
+    [ -f "$f" ] || continue                                    # already gone here
+    if keep "$f"; then KEPT+=("$f"); continue; fi
+    if [ "$(blob "$f")" = "$(base_of "$f")" ] || [ -n "$OVERWRITE" ]; then GONE+=("$f"); else LEFT+=("$f"); fi
+  done < <(cut -c43- .winslow-manifest)
+fi
 
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 if [ ${#EDITED[@]} -gt 0 ]; then
@@ -69,12 +84,15 @@ if [ ${#EDITED[@]} -gt 0 ]; then
   exit 1
 fi
 
-if [ ${#TAKE[@]} -eq 0 ]; then
+if [ ${#TAKE[@]} -eq 0 ] && [ ${#GONE[@]} -eq 0 ]; then
   echo "Already up to date." | tee -a "$SUMMARY"
   exit 0
 fi
-git checkout "$UP" -- "${TAKE[@]}"
+[ ${#TAKE[@]} -eq 0 ] || git checkout "$UP" -- "${TAKE[@]}"
+[ ${#GONE[@]} -eq 0 ] || git rm -q -- "${GONE[@]}"
 {
   echo "Updated ${#TAKE[@]} file(s) from the new release."
+  if [ ${#GONE[@]} -gt 0 ]; then echo "Removed ${#GONE[@]} file(s) the new release moved or dropped: ${GONE[*]}"; fi
+  if [ ${#LEFT[@]} -gt 0 ]; then echo "Left in place because you edited them (the new release no longer has them, so delete them when you're done): ${LEFT[*]}"; fi
   if [ ${#KEPT[@]} -gt 0 ]; then echo "Kept yours (listed in .winslow-keep): ${KEPT[*]}"; fi
 } | tee -a "$SUMMARY"

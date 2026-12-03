@@ -27,10 +27,10 @@ jobs:
           python3 build.py
           cmp worker.js /tmp/worker.committed.js
       - name: Feature tests (SQLite D1 shim, 50-subrequest limit)
-        run: node --no-warnings test_features.mjs
+        run: node --no-warnings tests/test_features.mjs
       - name: Auth regression tests
-        run: node test_runtime_auth.mjs
+        run: node tests/test_runtime_auth.mjs
       - name: Repo QC
-        run: python3 qc_check.py
+        run: python3 tests/qc_check.py
       - name: Update Winslow keeps your own changes
-        run: bash test_update.sh
+        run: bash tests/test_update.sh
