@@ -451,6 +451,6 @@ Winslow is a free, open-source hobby project. Plain English, and the [LICENSE](L
 
 ## License
 
-MIT, © 2026 Jake Antelis. See [LICENSE](LICENSE). Do what you want with it. If it saves you a monthly subscription, that's the whole point.
+MIT, © 2026 Antelis Labs LLC. See [LICENSE](LICENSE). Do what you want with it. If it saves you a monthly subscription, that's the whole point.
 
-Made by Jake Antelis · not affiliated with Tesla, Inc. · use at your own risk
+Made by [Antelis Labs](https://antelislabs.com) · not affiliated with Tesla, Inc. · use at your own risk

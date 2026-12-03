@@ -3,7 +3,7 @@
   "private": true,
   "description": "Winslow — a self-hosted tracker for your Tesla on Cloudflare Workers + D1.",
   "license": "MIT",
-  "author": "Jake Antelis",
+  "author": "Antelis Labs LLC",
   "scripts": {
     "build": "python3 build.py",
     "test": "node --no-warnings test_features.mjs && node test_runtime_auth.mjs && python3 qc_check.py && bash test_update.sh",
