@@ -173,12 +173,14 @@ Winslow is one Cloudflare Worker and one D1 database, nothing else to run:
 
 It's built to stay inside the Workers Free plan as your history grows. The test suite enforces Cloudflare's 50-subrequest-per-request limit.
 
+Why it's built this way (never waking the car, staying at $0, the serverless demo, safe updates): [Design notes](docs/DESIGN.md).
+
 ## Cost: $0/month
 
 | Thing | Price |
 |---|---|
 | Cloudflare Workers + D1 + Cron Triggers | $0 (free plan) |
-| Tesla Fleet API | $0: about 240 calls ≈ $0.48 of the $10/month free credit |
+| Tesla Fleet API | $0: about $3 of the $10/month free credit at the default 30-minute checks (about $6 at 15 minutes) |
 | Your own domain (optional) | about $5–10/year |
 
 Set your Tesla billing limit to **$0** and add no payment method. Then a bill is impossible: if usage ever passed the credit, Tesla would pause the app instead of charging you.
