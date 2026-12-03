@@ -358,6 +358,12 @@ check("README has a Legal section: own risk, as is, not affiliated with Tesla, a
 check("dashboard footer says: self-hosted, author never sees your data, use at your own risk, not affiliated with Tesla",
       'class="footer-legal"' in _dash_raw and "own risk" in _dash_raw and "not affiliated with Tesla" in _dash_raw)
 
+# Rows the page builds in code need their own style, or they render as
+# run-together text (the trip log showed "9:42 AM14.4 mi" for 40 versions).
+_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", _dash_raw, re.S))
+for _cls in ("mileage-item", "service-item", "charger-item"):
+    check(f"list rows .{_cls} have a style", re.search(r"\." + _cls + r"(?![\w-])", _css) is not None)
+
 print()
 print("FAILURES:", len(fails))
 for f in fails:

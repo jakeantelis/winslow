@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/overview.jpg" alt="Winslow overview on a phone: car, battery ring, range, odometer and a weekly summary" width="260">
-  <img src="docs/screenshots/trips.jpg" alt="Trips list with tags like work and errands" width="260">
+  <img src="docs/screenshots/overview.jpg" alt="Winslow overview on a phone: car, a tire alert, battery ring, range and odometer" width="260">
+  <img src="docs/screenshots/trips.jpg" alt="Trips list with tags like commute and errands" width="260">
   <img src="docs/screenshots/costs.jpg" alt="Costs: monthly core cost, true costs breakdown, cost per mile" width="260">
 </p>
 

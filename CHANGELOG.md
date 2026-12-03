@@ -1,5 +1,8 @@
 # Changelog
 
+## v78
+- **The trip log is readable.** In Trips → Mileage, each trip shows its date on one line and the miles and odometer below it, instead of running together. Service visits and nearby Superchargers get the same tidy rows.
+
 ## v77
 - **A plain-language notice** at the bottom of the dashboard and in the README: Winslow is free software you host yourself, your data stays in your own accounts and its author never sees it, it's provided as is and used at your own risk, and it isn't affiliated with Tesla.
 - **Update Winslow keeps your own changes.** It now replaces only the files a new release changed. If you edited one of those too, it stops, changes nothing, and lists them; keep yours with a `.winslow-keep` file, or run it with **Overwrite my changes**. See "Make it your own" in the README.
