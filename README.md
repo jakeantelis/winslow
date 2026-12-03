@@ -83,6 +83,8 @@ Winslow doesn't replace the Tesla app. Keep using it to drive, unlock and climat
 
 <p align="center"><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32"></a></p>
 
+**Cloudflare is the key, whichever way you pick.** With an AI or on your own, Winslow runs on your own free Cloudflare account: Cloudflare hosts it as your own small web app, with its own address, its own database and a sign-in only you know. That's why it costs $0: no server to rent and nothing running at home.
+
 **Pick how you want to do it.** Every path ends in the same place, and the dashboard's **Check my setup** tells you what's left and how to fix it, so you can't get lost.
 
 | You are | Do this | You do | About how long |

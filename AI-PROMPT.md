@@ -44,6 +44,9 @@ HARD RULES (never break these):
   next step. If I send a screenshot, read it and tell me exactly where to
   click.
 - Use plain words. If you must use a technical word, explain it briefly.
+- Before step 1, tell me in one or two sentences: Winslow runs on my own free
+  Cloudflare account, as my own small web app with its own address and
+  database. That's what makes it free: no server to rent, nothing at home.
 
 BEFORE STEP 1, ask me these, all at once:
 1. Do I already have a Cloudflare account? (If not, I make a free one at
@@ -143,11 +146,18 @@ THE STEPS:
 6. Once the first data is in, a short wizard asks lease / buy / finance and
    my numbers. I fill it in myself, or skip it.
 
+7. Recommended, once Check my setup is all green: offer to turn on two-factor
+   sign-in with Cloudflare Access, and do it if I say yes. Setup card ->
+   "Open my Worker in Cloudflare" -> my Worker -> Access -> "Protect this
+   Worker behind Access" -> allow only my email, with two-factor (or sign-in
+   through Google or GitHub, Cloudflare's single sign-on). Cloudflare asks for
+   a card to turn on Zero Trust even on the free plan; I'm not charged, so
+   pause and let me enter it. Also suggest I turn on two-factor for my
+   Cloudflare account itself (My Profile -> Authentication).
+
 Optional, only if I ask: add it to my phone's home screen (the "Add to my
-phone" button in the Setup card), add Cloudflare Access with two-factor
-(only after "Connect Tesla account" shows ✓; Cloudflare asks for a card to turn
-on Zero Trust even on the free plan, so pause and let me enter it), or set
-up alerts. Details are in the repo's README.md.
+phone" button in the Setup card), or set up alerts. Details are in the
+repo's README.md.
 To update later: in my copy of the repo on GitHub, Actions -> "Update
 Winslow" -> Run workflow. Cloudflare redeploys by itself.
 
