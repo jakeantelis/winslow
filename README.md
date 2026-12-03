@@ -2,7 +2,7 @@
 
 # Winslow — EV Tracker
 
-**A fun, free dashboard for your Tesla.** Every trip, what charging really costs, your lease and your battery's health over time, on your own Cloudflare account where only you can see it. Open source: set it up in an afternoon, then make it your own.
+**A fun, free dashboard for your Tesla, leased, financed or owned.** Every trip, what charging really costs, your true cost per mile, your battery's health over time, recalls and alerts, all on your own Cloudflare account where only you can see it. Open source: set it up in an afternoon, then make it your own.
 
 <p align="center">
   <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32"></a>
