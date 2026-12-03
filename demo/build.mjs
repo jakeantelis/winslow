@@ -74,7 +74,7 @@ const head = `<script src="${base}sql-wasm.js"></script>\n<script src="${base}en
 html = html.replace(/<head>\n/, (m) => m + head);
 const bar = `
 <style>
-#demoBar{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(10,14,18,.94);border:1px solid rgba(127,184,201,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);font:500 13px/1.2 Inter,system-ui,sans-serif;color:#dfe7ea;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#demoBar{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(10,14,18,.94);border:1px solid rgba(127,184,201,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);font:500 13px/1.2 Inter,system-ui,sans-serif;color:#dfe7ea;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #demoBar b{color:#7fb8c9}
 #demoBar button{font:inherit;color:#dfe7ea;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;cursor:pointer}
 #demoBar a{color:#04070a;background:#7fb8c9;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600}

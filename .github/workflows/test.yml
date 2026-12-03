@@ -32,3 +32,5 @@ jobs:
         run: node test_runtime_auth.mjs
       - name: Repo QC
         run: python3 qc_check.py
+      - name: Update Winslow keeps your own changes
+        run: bash test_update.sh

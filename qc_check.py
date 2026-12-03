@@ -327,6 +327,37 @@ check("demo build anchors: one-line DASHBOARD_HTML and BACKGROUNDS, export defau
       and re.search(r"'/api/bg/\w+'", _dash_raw) is not None
       and os.path.exists(G + "demo/shim.js"))
 
+check("battery health chart: one median point per day, a minimum 20-mile scale, start and end labels",
+      "function healthDaily(" in _dash_raw and "Math.max(max - min, 20)" in _dash_raw and "healthLabel" in _dash_raw)
+
+# The page draws under the iPhone status bar (viewport-fit=cover +
+# black-translucent), so everything pinned to the top must leave room for it,
+# or the home-screen app hides the top row behind the clock.
+def _rule(sel):
+    m = re.search(r"(?m)^" + re.escape(sel) + r"\{([^}]*)\}", _dash_raw)
+    return m.group(1) if m else ""
+_under = "viewport-fit=cover" in _dash_raw and "black-translucent" in _dash_raw
+check("top of the page leaves room for the iPhone status bar (status bar, sticky tabs, drawer)",
+      not _under or ("env(safe-area-inset-top)" in _rule(".status-bar")
+                     and "env(safe-area-inset-top)" in _rule(".topnav")
+                     and "env(safe-area-inset-top)" in _rule(".drawer")),
+      f"status-bar={_rule('.status-bar')[:60]!r}")
+
+# Sideways phones put the notch or camera cutout on the left or right.
+check("the page leaves room for a side notch in landscape (page, bottom bar, side menu)",
+      not _under or ("env(safe-area-inset-left)" in _rule("body") and "env(safe-area-inset-right)" in _rule("body")
+                     and "env(safe-area-inset-left)" in _rule("  .bottom-nav") + _rule(".bottom-nav")
+                     and "env(safe-area-inset-left)" in _rule(".drawer")))
+
+# Legal: plain-language "use at your own risk", no Tesla affiliation, and
+# that the author never sees anyone's data, in the README and on the page.
+_readme = open(G + "README.md", encoding="utf-8").read()
+check("README has a Legal section: own risk, as is, not affiliated with Tesla, author never sees your data",
+      "## Legal" in _readme and "own risk" in _readme and "as is" in _readme.lower()
+      and "Tesla is a trademark of Tesla, Inc." in _readme and "never sees" in _readme)
+check("dashboard footer says: self-hosted, author never sees your data, use at your own risk, not affiliated with Tesla",
+      'class="footer-legal"' in _dash_raw and "own risk" in _dash_raw and "not affiliated with Tesla" in _dash_raw)
+
 print()
 print("FAILURES:", len(fails))
 for f in fails:

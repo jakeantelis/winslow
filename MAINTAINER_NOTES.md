@@ -43,9 +43,31 @@ limit. A domain (~$5–10/yr) is the only optional cost. One car per deployment.
   `MULTI_CAR.md` — how to expand to a car switcher (not shipped by
   default). `COMMANDS.md` — optional vehicle commands. `AI-PROMPT.md` — a prompt a user can paste to an AI to drive
   browser setup while they watch.
-- `icon.png` — the app icon (white W + red lightning bolt on dark graphite,
-  512x512). Also embedded base64 in `worker.js` (`/api/icon.png`); the
-  dashboard's apple-touch-icon + favicon point at `/api/icon.png`.
+- `icon.svg` — source of the app icon (a blue W in a car outline on deep navy).
+  `icon.png` (512x512) is rendered from it; `icon-maskable.png` is the same
+  art with the mark scaled to 80% so it stays inside Android's safe circle.
+  Both are embedded base64 in `worker.js` (`/api/icon.png`,
+  `/api/icon-maskable.png`); the dashboard's apple-touch-icon + favicon
+  point at `/api/icon.png`. Changing the icon: edit `icon.svg`, render both
+  PNGs (e.g. headless Chrome at 1024px, downscale to 512), and replace the
+  two base64 strings in `worker.js`.
+- `badge.svg` / `badge.png` — 96x96 white W on transparent, served at
+  `/api/badge.png` as the push notification badge (Android draws badges
+  from the alpha channel only). Embedded base64 in `worker.js`.
+
+## How Update Winslow works (copies of the repo)
+
+- `.github/workflows/update-winslow.yml` in each copy fetches the original
+  repo and runs the original's newest `scripts/update.sh`. GitHub's token
+  can't change workflow files, so the workflow in a copy never updates
+  itself; keep the logic in `scripts/update.sh`, which does reach copies.
+- `.winslow-manifest` (written by `scripts/manifest.py` when a release is
+  published) lists every released file's git blob id. The update compares
+  base (manifest), the copy's file and the new release's file: release
+  unchanged -> leave it; copy unedited -> take the new one; both changed ->
+  stop and list. `.winslow-keep` paths are always left alone; `overwrite`
+  takes every changed file. `wrangler.toml` and `.github/workflows/` are
+  never touched. `test_update.sh` covers each case.
 
 ## Setup paths for users (in order of easiness)
 

@@ -1710,6 +1710,52 @@ function seedSnapshots(env, n, startOdo = 100) {
   check('sign-in button uses the blue accent, not warning red', !/button\{[^}]*#e82127/.test(html) && /button\{[^}]*#5b8def/.test(html));
 }
 
+// === 46. v75: a padded "maskable" icon for Android home screens ===============
+{
+  const env = freshEnv();
+  const m = await hit(env, '/api/manifest.json', { headers: { Authorization: '' } });
+  const icons = (m.json && m.json.icons) || [];
+  const mask = icons.find((i) => /maskable/.test(i.purpose || ''));
+  check('manifest offers a maskable icon and keeps the plain one', !!mask && icons.some((i) => i.purpose === 'any'), JSON.stringify(icons));
+  const r = await worker.fetch(new Request('https://winslow.example.com' + (mask ? mask.src : '/api/icon-maskable.png')), env, { waitUntil() {} });
+  const b = new Uint8Array(await r.arrayBuffer());
+  check('the maskable icon is a 512x512 PNG', r.status === 200 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 && ((b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19]) === 512, `status=${r.status}`);
+  // The icons embedded in worker.js must be the PNG files in the repo (rendered from icon.svg).
+  for (const [route, file] of [['/api/icon.png', 'icon.png'], ['/api/icon-maskable.png', 'icon-maskable.png']]) {
+    const res = await worker.fetch(new Request('https://winslow.example.com' + route), env, { waitUntil() {} });
+    const served = Buffer.from(await res.arrayBuffer());
+    check(`${route} serves the current ${file}`, served.equals(readFileSync(new URL('./' + file, import.meta.url))), `served ${served.length} bytes`);
+  }
+}
+
+// === 47. v76: icon URLs carry the version, so phones fetch a new icon after an update ===
+{
+  const env = freshEnv();
+  const page = await hit(env, '/dashboard');
+  const v = (worker.fetch && (await (await worker.fetch(new Request('https://winslow.example.com/api/health'), env, { waitUntil() {} })).json()).v);
+  check('dashboard icon links carry ?v=<version>', new RegExp('href="/api/icon\\.png\\?v=' + v + '"').test(page.text || '') && !/href="\/api\/icon\.png"/.test(page.text || ''), `v=${v}`);
+  const m = await hit(env, '/api/manifest.json', { headers: { Authorization: '' } });
+  const srcs = ((m.json && m.json.icons) || []).map((i) => i.src);
+  check('manifest icon URLs carry ?v=<version>', srcs.length > 0 && srcs.every((s) => s.endsWith('?v=' + v)), JSON.stringify(srcs));
+  const r = await worker.fetch(new Request('https://winslow.example.com/api/icon.png?v=' + v), env, { waitUntil() {} });
+  check('a versioned icon URL still serves the icon', r.status === 200 && (r.headers.get('content-type') || '').startsWith('image/png'));
+}
+
+// === 48. v77: Android details: a see-through notification badge, a manifest id ===
+{
+  const env = freshEnv();
+  const sw = await (await worker.fetch(new Request('https://winslow.example.com/api/sw.js'), env, { waitUntil() {} })).text();
+  const badge = (sw.match(/badge:\s*"([^"]+)"/) || [])[1] || '';
+  check('push notifications use a separate badge image, not the full-colour app icon', badge && !/\/api\/icon\.png/.test(badge), badge);
+  const r = await worker.fetch(new Request('https://winslow.example.com' + (badge || '/api/badge.png')), env, { waitUntil() {} });
+  const b = new Uint8Array(await r.arrayBuffer());
+  // PNG colour type 6 = RGBA: Android draws the status-bar badge from its alpha channel.
+  check('the badge is a PNG with transparency', r.status === 200 && b[1] === 0x50 && b[25] === 6, `status=${r.status} colortype=${b[25]}`);
+  check('/api/badge.png serves the current badge.png', Buffer.from(b).equals(readFileSync(new URL('./badge.png', import.meta.url))));
+  const m = await hit(env, '/api/manifest.json', { headers: { Authorization: '' } });
+  check('the manifest names a stable app id', m.json && m.json.id === '/dashboard', JSON.stringify(m.json && m.json.id));
+}
+
 console.log(`\npeak subrequests in one invocation: ${peak} (limit ${LIMIT})`);
 console.log(FAILS === 0 ? '== ALL PASS ==' : `== ${FAILS} FAILURE(S) ==`);
 process.exit(FAILS);

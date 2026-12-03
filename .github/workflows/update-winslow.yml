@@ -5,14 +5,22 @@ name: Update Winslow
 # original repo and commits them here; Cloudflare then redeploys your
 # Worker on its own (Workers Builds watches this repo).
 #
-# It keeps YOUR wrangler.toml (it holds your database ID) and your
-# .github/workflows folder. Your database and settings are untouched;
-# new tables are created automatically on the next run.
+# Your own changes are safe. It only replaces files the new release
+# changed, and if you edited one of those too, it stops and lists them
+# instead of overwriting (see "Make it your own" in the README). List files
+# in .winslow-keep to always keep your version. It never touches your
+# wrangler.toml (it holds your database ID) or .github/workflows. Your
+# database and settings are untouched; new tables are created on the next run.
 #
 # Want it automatic? Remove the # in front of the two "schedule" lines.
 
 on:
   workflow_dispatch:
+    inputs:
+      overwrite:
+        description: "Overwrite my changes (take the new version of every file the release changed)"
+        type: boolean
+        default: false
   # schedule:
   #   - cron: "0 9 * * 1"   # every Monday
 
@@ -28,11 +36,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Copy in the newest Winslow files
+      - name: Get the newest Winslow
         run: |
           git remote add upstream https://github.com/jakeantelis/winslow.git
           git fetch --depth 1 upstream main
-          git checkout upstream/main -- . ':(exclude)wrangler.toml' ':(exclude).github/workflows'
+      - name: Copy in the new files (keeps your own changes)
+        # The update steps come from the newest release, so fixes to them
+        # reach your copy too (GitHub doesn't let this workflow edit itself).
+        run: |
+          git show upstream/main:scripts/update.sh > "$RUNNER_TEMP/update.sh"
+          bash "$RUNNER_TEMP/update.sh" upstream/main ${{ inputs.overwrite && 'overwrite' || '' }}
       - name: Commit if anything changed
         run: |
           if git diff --cached --quiet; then

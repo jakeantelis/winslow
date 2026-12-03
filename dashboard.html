@@ -61,13 +61,13 @@ var LIST_STATE = {}; // trips/charges/service lists: "empty" or "error" once kno
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:radial-gradient(1100px 520px at 50% -12%,#221012 0%,#0a0b0c 42%,#060708 72%);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.01em}
+body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:radial-gradient(1100px 520px at 50% -12%,#221012 0%,#0a0b0c 42%,#060708 72%);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.01em}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 a{color:var(--steel)} button,select,input{min-height:44px}
 .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
-.status-bar{position:sticky;top:0;z-index:50;background:rgba(6,7,8,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.status-bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(6,7,8,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .status-inner{max-width:1120px;margin:0 auto;height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .status-left{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
@@ -84,7 +84,7 @@ body.privacy-on [data-private]{filter:blur(9px);opacity:.7;pointer-events:none;u
 .menu-btn:hover{background:#242729;border-color:#3d4143}
 .menu-btn:active{transform:scale(.94)}
 .menu-btn svg{display:block}
-.topnav{position:sticky;top:48px;z-index:49;background:rgba(10,11,12,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.topnav{position:sticky;top:calc(48px + env(safe-area-inset-top));z-index:49;background:rgba(10,11,12,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .topnav-inner{max-width:1120px;margin:0 auto;padding:0 12px;display:flex;align-items:stretch;gap:4px}
 .topnav-links{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:7px 2px}
 /* Fade the right edge while more tabs are off-screen (cue that it scrolls). */
@@ -102,7 +102,7 @@ body.privacy-on [data-private]{filter:blur(9px);opacity:.7;pointer-events:none;u
 @media(max-width:639px){.topnav-state{display:none}.topnav-inner{padding:0 8px}.topnav-links a{padding:9px 10px}}
 .drawer-overlay{position:fixed;inset:0;z-index:110;background:rgba(2,3,4,.58);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s ease}
 body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
-.drawer{position:fixed;left:0;top:0;bottom:0;z-index:120;width:264px;max-width:84vw;display:flex;flex-direction:column;background:rgba(11,12,13,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--line2);box-shadow:24px 0 60px rgba(0,0,0,.5);transform:translateX(-106%);transition:transform .34s var(--ease),visibility 0s linear .34s;padding:14px 14px calc(16px + env(safe-area-inset-bottom));visibility:hidden}
+.drawer{position:fixed;left:0;top:0;bottom:0;z-index:120;width:264px;max-width:84vw;display:flex;flex-direction:column;background:rgba(11,12,13,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--line2);box-shadow:24px 0 60px rgba(0,0,0,.5);transform:translateX(-106%);transition:transform .34s var(--ease),visibility 0s linear .34s;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));visibility:hidden}
 body.drawer-open .drawer{transform:translateX(0);visibility:visible;transition:transform .34s var(--ease),visibility 0s}
 body.drawer-open{overflow:hidden}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}
@@ -256,12 +256,14 @@ section.collapsed .collapse-btn{transform:rotate(-90deg)}
 .au-bar{height:5px;border-radius:99px;background:var(--inset);border:1px solid var(--line);margin-top:12px;overflow:hidden}
 .au-bar i{display:block;height:100%;background:var(--ok);width:0%}
 .footer{color:var(--muted);font-size:11px;padding:20px 2px 0;font-family:var(--font-mono);text-align:center}
+.footer-legal{color:var(--muted);font-size:11px;line-height:1.5;max-width:560px;margin:6px auto 0;padding:0 8px;text-align:center;opacity:.8}
+.footer-legal a{color:inherit;text-decoration:underline}
 section[id]{scroll-margin-top:110px}
 body[data-ownership="buy"] .lease-only,body[data-ownership="finance"] .lease-only{display:none!important}
 .loan-fields{grid-column:1/-1;border:1px solid var(--line2);border-radius:14px;background:var(--inset);padding:12px}
-.ask-fab{position:fixed;left:auto;right:20px;bottom:20px;width:auto;height:44px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;font-weight:800;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .18s var(--ease),box-shadow .18s ease;z-index:90}
+.ask-fab{position:fixed;left:auto;right:calc(20px + env(safe-area-inset-right));bottom:20px;width:auto;height:44px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;font-weight:800;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .18s var(--ease),box-shadow .18s ease;z-index:90}
 @media(max-width:1023px){.ask-fab{bottom:calc(72px + env(safe-area-inset-bottom))}}
-@media(max-width:759px){.ask-fab{right:14px;bottom:calc(66px + env(safe-area-inset-bottom));padding:0 15px}}
+@media(max-width:759px){.ask-fab{right:calc(14px + env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));padding:0 15px}}
 .ask-fab:active{transform:scale(.97)}
 .ask-fab:hover{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset}
 .ask-panel{position:fixed;right:12px;left:12px;bottom:84px;z-index:91;background:#121416;border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:none;max-height:78vh;flex-direction:column}
@@ -379,7 +381,7 @@ body.has-bg .status-bar,body.has-bg .topnav,body.has-bg .bottom-nav{background:r
 .bottom-nav{display:none}
 /* Bottom nav (mobile / tablet) */
 @media(max-width:1023px){
-  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(8,9,10,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(8,9,10,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
   .bottom-nav a{flex:1;text-align:center;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:11px 2px;border-radius:10px;transition:background .18s ease,color .18s ease,transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
   .bottom-nav a[aria-current="true"]{color:var(--ink);background:#232628}
   .bottom-nav a:active{transform:scale(.95);background:#26292b}
@@ -465,7 +467,7 @@ body.has-bg .status-bar,body.has-bg .topnav,body.has-bg .bottom-nav{background:r
   .status-left{font-size:10px;gap:6px}
   #headerCar{display:none}
   /* Bottom bar: six roomy targets, nothing clipped */
-  .bottom-nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+  .bottom-nav{padding:5px calc(8px + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
   .bottom-nav a{font-size:10px;padding:10px 2px;letter-spacing:.02em}
   /* Ask is a compact pill, not a full-width slab */
   /* Chat opens as a bottom sheet sized to the phone */
@@ -531,7 +533,7 @@ body.has-bg .status-bar,body.has-bg .topnav,body.has-bg .bottom-nav{background:r
 @media(min-width:1024px){
   .wrap{max-width:1160px}
   .status-inner{height:52px}
-  .topnav{top:52px}
+  .topnav{top:calc(52px + env(safe-area-inset-top))}
   .topnav-links a{font-size:11.5px;padding:10px 13px;letter-spacing:.07em}
   section[id]{scroll-margin-top:118px}
   .panel{padding:20px 20px 18px;margin-top:14px}
@@ -1695,6 +1697,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   </section>
 
   <p class="footer">WINSLOW · EV TRACKER · <span id="footerVer">—</span></p>
+  <p class="footer-legal">Free, open-source software you host yourself. Your data stays in your own accounts; Winslow's author never sees it. Provided as is: use at your own risk. Winslow is not affiliated with Tesla, Inc. <a href="https://github.com/jakeantelis/winslow#legal-use-at-your-own-risk" target="_blank" rel="noopener">Details</a></p>
 </main>
 
 <div id="setupWizard" class="wiz-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wizStep1Title">
@@ -4331,7 +4334,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
     // Battery health trend: full-charge range per snapshot over time.
     api("/api/history?days=90").then(function(rows){
       var pts = (rows || []).filter(function(r){ return r.battery_level > 0 && r.battery_range != null; }).map(function(r){
-        return { ts: r.ts, fullRange: Math.round(r.battery_range / r.battery_level * 100) };
+        return { ts: r.ts, level: r.battery_level, fullRange: Math.round(r.battery_range / r.battery_level * 100) };
       });
       window.__HEALTH_TREND_DATA__ = pts;
       if ($("healthChart")) {
@@ -4417,20 +4420,38 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
       el.appendChild(bar);
     });
   }
-  // Simple line chart for battery health trend. Renders into #healthChart.
+  // Battery health trend. Each reading's full-charge range (range / level)
+  // jitters by a mile or two from rounding, so draw one point per day (that
+  // day's median) on a scale of at least 20 miles: real change shows,
+  // rounding noise stays flat. Readings under 20% are skipped (least exact).
+  function healthDaily(pts) {
+    var days = {};
+    pts.forEach(function(p){ if (p.level != null && p.level < 20) return; var k = String(p.ts).slice(0, 10); (days[k] = days[k] || []).push(p.fullRange); });
+    return Object.keys(days).sort().map(function(k){
+      var v = days[k].slice().sort(function(a, b){ return a - b; }), m = v.length >> 1;
+      return { day: k, fullRange: v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2) };
+    });
+  }
   function renderHealthChart(pts) {
     var el = $("healthChart");
-    if (!el || pts.length < 2) return;
-    var vals = pts.map(function(p){ return p.fullRange; });
+    if (!el) return;
+    var daily = healthDaily(pts);
+    if (daily.length < 2) { el.textContent = "Need more snapshots \u2014 the trend appears after a few days."; return; }
+    var vals = daily.map(function(p){ return p.fullRange; });
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var span = (max - min) || 1;
+    var span = Math.max(max - min, 20), mid = (max + min) / 2;
+    min = mid - span / 2;
     var w = 100, h = 40;
-    var d = pts.map(function(p, i){
-      var x = (i / (pts.length - 1)) * w;
+    var d = daily.map(function(p, i){
+      var x = (i / (daily.length - 1)) * w;
       var y = h - ((p.fullRange - min) / span) * (h - 4) - 2;
       return (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
     }).join(" ");
-    el.innerHTML = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:40px"><path d="' + d + '" fill="none" style="stroke:var(--accent)" stroke-width="1.5"/></svg>';
+    var first = daily[0].fullRange, last = daily[daily.length - 1].fullRange;
+    var u = (typeof unit === "function") ? unit() : "mi";
+    var conv = function(mi){ return (u === "km") ? Math.round(mi * 1.609344) : mi; };
+    el.innerHTML = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:40px"><path d="' + d + '" fill="none" style="stroke:var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'
+      + '<div class="healthLabel" style="font-size:11px;opacity:.7;margin-top:4px">Full-charge range: ' + conv(first) + ' \u2192 ' + conv(last) + ' ' + u + ' over ' + daily.length + ' days</div>';
   }
   // Tire pressure trend: one line per tire from snapshot history.
   // Renders into #tireTrend; stays empty until there are 2+ readings.
@@ -4608,7 +4629,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
       ind = document.createElement("div");
       ind.id = "ptrInd";
       ind.textContent = "Pull to refresh";
-      ind.style.cssText = "position:fixed;top:0;left:0;right:0;text-align:center;padding:10px;font-size:12px;font-weight:700;color:#888;background:#0b0d0e;z-index:99;transform:translateY(-100%);transition:transform .2s ease";
+      ind.style.cssText = "position:fixed;top:0;left:0;right:0;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;font-size:12px;font-weight:700;color:#888;background:#0b0d0e;z-index:99;transform:translateY(-100%);transition:transform .2s ease";
       document.body.appendChild(ind);
       return ind;
     }

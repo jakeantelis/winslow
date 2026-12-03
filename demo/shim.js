@@ -1,8 +1,9 @@
 // Winslow live demo: runs the real Worker code in the browser, on an
 // in-memory SQLite database (sql.js) filled with a made-up car.
 // build.mjs puts this file after the Worker code inside one script, so
-// __WORKER and WINSLOW_VERSION are in scope. Nothing here talks to Tesla,
-// Cloudflare or any other service: every outside call is answered locally.
+// __WORKER and WINSLOW_VERSION are in scope. The Worker's outside calls (Tesla, weather,
+// recalls, the update check) are answered locally. The page still loads the
+// map library from unpkg and map tiles from OpenStreetMap, as a real install does.
 /* global __WORKER, WINSLOW_VERSION, initSqlJs, __DEMO_BASE */
 (function () {
   "use strict";
@@ -58,14 +59,17 @@
     };
     var tires = function (ms) {
       var cold = (now - ms) / DAY < 50 ? -1.2 : 0; // colder weeks read a little lower
-      return [r1(42.4 + cold + between(-0.4, 0.4)), r1(42.3 + cold + between(-0.4, 0.4)), r1(42.1 + cold + between(-0.4, 0.4)), r1(42.0 + cold + between(-0.4, 0.4))];
+      // The rear left tire has been slowly losing air for the last 12 days,
+      // so Winslow's own checks flag a slow leak and a low tire.
+      var ago = (now - ms) / DAY, leak = ago < 12 ? (12 - ago) / 12 * 3.6 : 0;
+      return [r1(42.4 + cold + between(-0.3, 0.3)), r1(42.3 + cold + between(-0.3, 0.3)), r1(42.1 + cold - leak + between(-0.2, 0.2)), r1(42.0 + cold + between(-0.3, 0.3))];
     };
     var whPerMi = function (ms) { return (now - ms) / DAY < 50 ? between(300, 345) : between(245, 285); };
     var outside = function (ms) { var d = (now - ms) / DAY; return r1(d > 70 ? between(14, 26) : d > 35 ? between(4, 15) : between(-6, 7)); };
     function snap(ms, lat, lng, state, extra) {
       var t = tires(ms);
       snaps.push(Object.assign({
-        ts: iso(ms), odometer: r1(odo), battery_level: Math.round(level), battery_range: r1(level / 100 * 320 * 0.97),
+        ts: iso(ms), odometer: r1(odo), battery_level: Math.round(level), battery_range: r1(level / 100 * (310 + 4 * Math.min(1, (now - ms) / (120 * DAY)) + between(-0.8, 0.8))),
         charging_state: "Disconnected", charge_rate: 0, charge_energy_added: 0, latitude: lat, longitude: lng,
         state: state || "online", vin: "DEMO0000000000000", exterior_color: "MidnightSilver", car_version: version(ms),
         vehicle_name: "Winslow", tpms_fl: t[0], tpms_fr: t[1], tpms_rl: t[2], tpms_rr: t[3], locked: 1, sentry_mode: 0,
@@ -153,15 +157,14 @@
     run("INSERT INTO service_visits (visit_id, completed_at, description, cost, odometer) VALUES (?,?,?,?,?)", ["demo-2", iso(at(-112, 9, 30)), "Cabin air filter replacement", 0, 9930]);
     [["charge_done", "Charging complete: 80% (Home)", "info", at(-1, 23, 40)],
      ["sentry", "Sentry Mode has been on for 2 hours", "warning", at(-9, 14, 0)],
-     ["plug_reminder", "Battery is 41% and the car isn't plugged in", "info", at(-17, 21, 0)],
-     ["tire_low", "Rear left tire is 39 PSI (recommended 42 PSI cold)", "warning", at(-52, 7, 10)]]
+     ["plug_reminder", "Battery is 41% and the car isn't plugged in", "info", at(-17, 21, 0)]]
       .forEach(function (a, i) { run("INSERT INTO alerts (type, message, severity, dedup_key, created_at, emailed) VALUES (?,?,?,?,?,0)", [a[0], a[1], a[2], "demo-" + i, iso(a[3])]); });
     run("INSERT INTO tokens (id, access_token, refresh_token, expires_at) VALUES (1, 'demo', 'demo', ?)", [Math.floor(now / 1000) + 10 * 365 * 86400]);
     var leaseStart = new Date(now - 425 * DAY).toISOString().slice(0, 10);
     var leaseEnd = new Date(new Date(leaseStart + "T12:00:00Z").getTime() + 1095 * DAY).toISOString().slice(0, 10);
     var month = new Date(now).toISOString().slice(0, 7);
     var settings = {
-      owner_name: "Alex", vehicle_display_name: "Winslow", vehicle_vin: "DEMO0000000000000", timezone: "America/Denver",
+      owner_name: "Winslow", vehicle_display_name: "Winslow", vehicle_vin: "DEMO0000000000000", timezone: "America/Denver",
       home_lat: String(HOME[0]), home_lng: String(HOME[1]), home_rate: String(HOME_RATE), supercharger_rate: String(SC_RATE),
       ownership_type: "lease", lease_start: leaseStart, lease_end: leaseEnd, lease_term_months: "36",
       allowance_miles_per_year: "12000", overage_fee_per_mile: "0.25", monthly_payment: "549", down_payment: "2995",
@@ -245,7 +248,15 @@
     if (u.indexOf("/service_history") >= 0) return json({ response: [] });
     if (u.indexOf("/vehicle_data") >= 0) return json({ error: "vehicle unavailable: asleep" }, 408);
     if (u.indexOf("raw.githubusercontent.com") >= 0) return new Response("# Changelog\n\n## v" + WINSLOW_VERSION + "\n", { status: 200 });
-    if (u.indexOf("api.nhtsa.gov") >= 0) return json({ Count: 0, Message: "Results returned successfully", results: [] });
+    if (u.indexOf("api.nhtsa.gov") >= 0) {
+      var d = new Date(Date.now() - 19 * 86400000);
+      var mdY = String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + d.getUTCFullYear();
+      return json({ Count: 1, Message: "Results returned successfully", results: [{
+        NHTSACampaignNumber: "DEMO-EXAMPLE", ReportReceivedDate: mdY, Component: "DEMO EXAMPLE: NOT A REAL RECALL",
+        Summary: "This made-up recall shows how Winslow lists recalls for your model and year, newest first, with an email or phone alert when a new one appears.",
+        Remedy: "A real recall says here whether it's a software update or a service visit, and links to NHTSA's VIN lookup.",
+        overTheAirUpdate: true, parkIt: false, parkOutSide: false }] });
+    }
     if (u.indexOf("nominatim.openstreetmap.org") >= 0) return json({ address: { city: "Denver", state: "Colorado" } });
     if (u.indexOf("api.open-meteo.com") >= 0) return json({ current: { time: new Date().toISOString().slice(0, 16), temperature_2m: 41, weather_code: 2, wind_speed_10m: 7 } });
     return json({ error: "Not available in the demo." }, 503);
@@ -279,6 +290,12 @@
       await __WORKER.fetch(new Request(location.origin + "/api/health"), env0, { waitUntil: function () {} });
       await __WORKER.fetch(new Request(location.origin + "/api/setup-status", { headers: { Authorization: "Bearer " + SECRET } }), env0, { waitUntil: function () {} });
       seedDb(db, Date.now(), pem);
+      // Run Winslow's own daily job once, so the slow-leak check, renewal
+      // reminders and recall check raise their alerts the same way they
+      // would on a real car.
+      var jobs = [];
+      try { await __WORKER.scheduled({ cron: "*/15 * * * *", scheduledTime: Date.now() }, env0, { waitUntil: function (p) { jobs.push(Promise.resolve(p).catch(function () {})); } }); } catch (e) { /* the demo still works without its alerts */ }
+      await Promise.all(jobs);
     }
     var saveTimer = null;
     function save() {

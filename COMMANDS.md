@@ -1,5 +1,7 @@
 # Winslow — Vehicle Commands (opt-in)
 
+> **At your own risk.** Commands let your copy of Winslow control your car: unlock it, start climate, change charging. They're off by default. Turning them on is your choice and your responsibility; see [Legal](README.md#legal-use-at-your-own-risk).
+
 Winslow is **read-only by default**. It never sends a command to your car.
 This page explains how to turn commands on if you want them, what they
 need, what can go wrong, and how to add your own.

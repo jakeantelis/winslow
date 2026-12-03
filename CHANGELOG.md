@@ -1,5 +1,22 @@
 # Changelog
 
+## v77
+- **A plain-language notice** at the bottom of the dashboard and in the README: Winslow is free software you host yourself, your data stays in your own accounts and its author never sees it, it's provided as is and used at your own risk, and it isn't affiliated with Tesla.
+- **Update Winslow keeps your own changes.** It now replaces only the files a new release changed. If you edited one of those too, it stops, changes nothing, and lists them; keep yours with a `.winslow-keep` file, or run it with **Overwrite my changes**. See "Make it your own" in the README.
+- **Android alerts show a proper Winslow badge** in the status bar, a small white W, instead of a plain white square.
+- **Turned sideways, nothing hides under the notch or camera cutout** on iPhone or Android: the page, bottom bar, side menu and Ask button keep clear of it.
+- The app now has a fixed identity on Android, so reinstalling or updating it keeps it as the same app.
+
+## v76
+- **The top row no longer hides behind the iPhone clock.** In the home-screen app on iPhone, the top bar (menu, Hide private, Refresh) now sits below the status bar instead of under it.
+- **The new icon shows up on phones.** The icon's web address now changes with each version, so an iPhone or Android phone fetches the new icon instead of reusing the one it saved before. Remove Winslow from your home screen and add it again to see it.
+
+## v75
+- **A new app icon:** a blue W inside a clean car outline on deep navy. It shows on your home screen, in the browser tab and in notifications.
+- **On Android it fills the whole icon shape.** Added to the home screen from Chrome, Winslow fills Android's round or rounded-square icon shape with its own dark background, instead of a small icon on a white circle.
+- Already added Winslow to your home screen? Remove it and add it again to get the new icon.
+- **Battery health chart is readable.** It draws one point per day on a scale of at least 20 miles, so a mile or two of rounding no longer looks like a scribble, and it shows the full-charge range at the start and end.
+
 ## v74
 - **A new install no longer looks broken.** In **Check my setup**, steps that start by themselves after you connect your Tesla account (registering with Tesla, the first data from the car) now show as waiting (…) instead of a red ✗, and don't talk about a sleeping car before there's a car connected.
 - **Plainer wording:** the check interval reads "Every 6 hours" instead of "Every 360 minutes".
