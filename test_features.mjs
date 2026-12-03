@@ -1760,6 +1760,21 @@ function seedSnapshots(env, n, startOdo = 100) {
 // so nothing replaces it.
 {
   const html = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+  // The default car is tinted to the paint colour Tesla reports.
+  const code = (html.match(/<script id="carArt">([\s\S]*?)<\/script>/) || [])[1];
+  check('the dashboard has the car tint script', !!code);
+  if (code) {
+    const img = { attrs: {}, src: 'data:image/webp;base64,BASE', getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = String(v); } };
+    const win = {};
+    new Function('window', 'document', 'Image', code)(win, { getElementById: id => (id === 'heroCar' ? img : null) }, function () {});
+    for (const [name, hex] of [['PearlWhite', '#e9eaec'], ['SolidBlack', '#2a2d33'], ['DeepBlue', '#1f3d73'], ['UltraRed', '#a8141c'], ['MidnightCherryRed', '#5a1420'], ['MidnightSilver', '#5c5f66'], ['QuicksilverMetallic', '#8e9399'], ['Stealth Grey', '#4f535a'], ['GlacierBlue', '#7f9fb8']]) {
+      check(`${name} paints the car ${hex}`, win.winslowPaintHex(name) === hex, String(win.winslowPaintHex(name)));
+    }
+    check('an unknown paint keeps the drawing as it is', win.winslowPaintHex('SomethingNew') === null && win.winslowPaintHex('') === null);
+    img.setAttribute('data-photo', '1'); img.src = 'data:image/jpeg;base64,MINE';
+    win.winslowPaintCar('UltraRed');
+    check("the user's own photo is never repainted", img.src === 'data:image/jpeg;base64,MINE' && img.getAttribute('data-paint') === null);
+  }
   check('the hero offers "Add a photo of your car"', /<a[^>]*id="heroAddPhoto"[^>]*href="#carPhotoInput"[^>]*>Add a photo of your car</.test(html));
   check('an uploaded photo marks the hero as a photo', /setAttribute\("data-photo", "1"\)/.test(html));
 }

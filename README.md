@@ -451,7 +451,7 @@ Winslow is a free, open-source hobby project. Plain English, and the [LICENSE](L
 - **Vehicle commands** are off by default. If you turn them on, you're choosing to let your copy control your car, at your own risk ([COMMANDS.md](COMMANDS.md)).
 - **Not affiliated with Tesla, Cloudflare or GitHub.** Winslow is independent and isn't made, sponsored or endorsed by Tesla, Inc., Cloudflare, Inc. or GitHub, Inc.
 - **Trademarks.** Tesla, Model 3, Model Y and the Tesla logo are trademarks of Tesla, Inc. Cloudflare, Cloudflare Workers and the Cloudflare logo are trademarks of Cloudflare, Inc. GitHub and the GitHub logo are trademarks of GitHub, Inc. All other names and logos belong to their respective owners. They're used here only to say what Winslow works with.
-- **The car picture.** The default car on the dashboard is an original, unbranded electric car made for Winslow with an AI image tool. It isn't a Tesla model and shows no logos. Winslow doesn't ship pictures of real car models, because those designs and logos belong to the carmakers. **We recommend a photo you take of your own car:** tap **Add a photo of your car** on the dashboard. A photo you took is yours to use, and it shows your actual car.
+- **The car picture.** The default car on the dashboard is an original, unbranded drawing of an electric car, made with AI image tools and tinted to your car's paint color. It isn't a Tesla model and shows no logos. Winslow doesn't ship pictures of real car models, because those designs and logos belong to the carmakers. **We recommend a photo you take of your own car:** tap **Add a photo of your car** on the dashboard. A photo you took is yours to use, and it shows your actual car.
 
 ## License
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## v82
+- **Your car, in your color.** The default car is now a clean flat drawing, painted to match the color Tesla reports for your car: Pearl White, Deep Blue, Ultra Red, Midnight Silver and more. A photo of your own car still replaces it, and it's still what we recommend.
+
 ## v81
 - **Add a photo of your car, right from the top.** The car picture now has an **Add a photo of your car** button. It opens Settings at the upload. We recommend it: Winslow doesn't ship pictures of real car models, so your own photo is how you see your actual car. The button hides once you've added one.
 
