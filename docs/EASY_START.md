@@ -64,7 +64,7 @@ Want vehicle commands one day? Right after **Make and save my key**, open **Show
 
 1. Once the first data is in, a short **setup wizard** asks lease, buy or finance, your payment, and your electricity rate. Skip anything you don't know, and change it any time in Settings.
 
-**Done.** Winslow now checks your car on its own: every 6 hours by default, and every 30 minutes while the car is awake. It never wakes the car.
+**Done.** Winslow now checks your car on its own: it looks every 30 minutes to see whether the car is awake (change it in Settings → Look for the car every), and reads its data at most every 30 minutes while it is. It never wakes the car.
 
 ---
 

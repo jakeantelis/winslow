@@ -167,7 +167,7 @@ That's the whole quick setup. Everything else is an add-on, recommended or optio
 Winslow is one Cloudflare Worker and one D1 database, nothing else to run:
 
 - **Workers:** the whole backend and the dashboard, served from your account's edge.
-- **Cron Triggers:** the Worker ticks every 15 minutes and checks the car only when your chosen interval has passed: every 6 hours by default, or every 30 minutes while the car is awake. It reads the vehicle list first (free, no wake) and fetches data only while the car is already online.
+- **Cron Triggers:** the Worker ticks every 15 minutes and looks at the car every 30 minutes by default (Settings → **Look for the car every** offers 15 minutes up to 4 times a day, with the cost of each). Each look reads only the vehicle list, which never wakes the car; the full data read happens only while the car is already awake, at most every 30 minutes. At most about $3 a month of Tesla's $10 free credit by default.
 - **D1:** your snapshots, trips, charges and settings, in your own SQLite database. The Worker creates its tables on first run.
 - **Access (optional):** put the dashboard behind Cloudflare Access for sign-in with two-factor, on your own domain or your `workers.dev` address.
 
@@ -319,7 +319,7 @@ Pick yours in the setup wizard or in Settings, and the dashboard changes to matc
 
 <p align="center"><img src="docs/do-more.svg" alt="Optional upgrades: two-factor sign-in, home-screen app, email alerts, your own domain, ask your AI, live streaming, vehicle commands" width="860"></p>
 
-**Quick (the default).** [Set it up](#set-it-up-15-to-25-minutes-no-code) above: one password to sign in, the car checked 4 times a day, $0. This is all most people need.
+**Quick (the default).** [Set it up](#set-it-up-15-to-25-minutes-no-code) above: one password to sign in, the car checked every 30 minutes, $0. This is all most people need.
 
 **Add-ons, any time, in any order.** **⭐ Recommended** means worth doing: it's quick and makes Winslow safer or more useful. Everything else is **optional**: nice to have, skip it freely.
 
@@ -368,7 +368,7 @@ Your `wrangler.toml` (your database ID) and the workflows folder are never chang
 
 Honest limits, so nothing surprises you:
 
-- **It sees the car only when it checks.** Every 6 hours by default, every 30 minutes while the car is awake. A short drive or top-up that starts and ends between two checks can be merged into one trip or missed. A shorter interval in Settings catches more, and costs a little more of Tesla's free credit.
+- **It sees the car only when it checks.** It looks every 30 minutes by default (15 if you choose it in Settings) and reads the full data at most every 30 minutes while the car is awake. A short drive or top-up that starts and ends between two checks can be merged into one trip or missed. While the car sleeps nothing new is read, and the dashboard says "car asleep" with the time of the last reading.
 - **Costs are estimates.** Home charging cost is the kWh the car reports times your home rate. It isn't your utility bill, and it doesn't include charging losses.
 - **No live streaming.** Second-by-second data needs Tesla's Fleet Telemetry and an always-on server (see the FAQ).
 - **No car control unless you turn it on,** and even then newer cars need Tesla's signing proxy, which you run yourself ([COMMANDS.md](docs/COMMANDS.md)).
@@ -379,7 +379,7 @@ Honest limits, so nothing surprises you:
 
 **Does everyone use their own Cloudflare and Tesla accounts?** Yes. Each person deploys their own copy into their own free Cloudflare account and makes their own Tesla developer app. Nothing is shared between copies.
 
-**I want live, second-by-second updates like the paid apps.** Winslow checks the car every 30 minutes while it's awake and every few hours while it sleeps. That's enough for monthly costs, lease pacing and battery health, but not for every short trip or top-up (see [what it can't do](#what-winslow-cant-do)). Truly live data needs Tesla's *Fleet Telemetry* streaming, which requires a small always-on server that the car connects to. Cloudflare Workers can't be that server. If you want to tinker, free always-on options include Oracle Cloud's Always Free VMs or a Raspberry Pi at home, running Tesla's open-source [fleet-telemetry](https://github.com/teslamotors/fleet-telemetry) server. It's advanced, it runs next to Winslow rather than inside it (Winslow doesn't read from it today), and it's not needed for anything above. Good to know before you start: Oracle asks for a card to verify the account even for Always Free, and streamed data counts toward your Tesla API usage, so keep an eye on the **API usage** card. I set this up on an Oracle free VM alongside Cloudflare and it worked well. I just didn't need it.
+**I want live, second-by-second updates like the paid apps.** Winslow checks the car every 30 minutes while it's awake and looks every 30 minutes (or 15, your choice) to see whether it has woken up. That's enough for monthly costs, lease pacing and battery health, but not for every short trip or top-up (see [what it can't do](#what-winslow-cant-do)). Truly live data needs Tesla's *Fleet Telemetry* streaming, which requires a small always-on server that the car connects to. Cloudflare Workers can't be that server. If you want to tinker, free always-on options include Oracle Cloud's Always Free VMs or a Raspberry Pi at home, running Tesla's open-source [fleet-telemetry](https://github.com/teslamotors/fleet-telemetry) server. It's advanced, it runs next to Winslow rather than inside it (Winslow doesn't read from it today), and it's not needed for anything above. Good to know before you start: Oracle asks for a card to verify the account even for Always Free, and streamed data counts toward your Tesla API usage, so keep an eye on the **API usage** card. I set this up on an Oracle free VM alongside Cloudflare and it worked well. I just didn't need it.
 
 **I'm in Europe.** It works: Winslow detects your Tesla region when you connect. China isn't supported.
 

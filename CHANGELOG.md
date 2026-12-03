@@ -2,8 +2,14 @@
 
 <!-- Update check: Winslow reads the first "## v" line below as the newest build number.
 Keep it here, inside this comment, and raise it with WINSLOW_VERSION in worker.js.
-## v86
+## v90
 -->
+
+## 1.2
+- **Catches the car when it wakes up.** Winslow now looks every 30 minutes by default to see whether the car is awake, instead of every 6 hours. That look never wakes the car, and the full data read still happens at most every 30 minutes while it's awake, so short drives and charges are missed far less often. That's at most about $3 a month of Tesla's $10 free credit, so two cars on one Tesla account still fit. You choose how often in **Settings → Look for the car every** (15 min up to 4 times a day, or only when you tap Refresh). Each choice shows its estimated monthly cost, and a slower choice you saved before is kept. If your Worker's own schedule in `wrangler.toml` runs less often than your choice, Settings says so and how to fix it.
+- **Says when the car is asleep.** If the last check found the car asleep, the top bar reads "CAR ASLEEP · NOV 30" (the date of the last reading) instead of "LIVE" and a time with no date. Data from an earlier day is never called LIVE.
+- **Fewer false low-tire warnings.** The default alert line is now 38 PSI, 10% under Tesla's 42 PSI cold, instead of 40, which a normal cold morning (39.9 PSI) could set off. If you set your own line in Settings, Winslow keeps it.
+- **Old tire readings say how old they are.** If the latest reading is more than a day old, because the car has been asleep at every check since, the tire warning adds "last reading" and the date.
 
 ## 1.1
 - **A tidier repo.** The setup guides moved into `docs/` and the tests into `tests/`, so the top of the repo on GitHub is short and the README comes sooner. **Update Winslow** now also removes files a release moved or dropped, unless you edited them; those it leaves in place and names in its summary.

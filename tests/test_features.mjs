@@ -321,6 +321,98 @@ function seedSnapshots(env, n, startOdo = 100) {
   check('tire 38 PSI does not alert when the threshold is 30 PSI', !kinds.includes('tire_pressure'), 'alerts=' + kinds.join(','));
 }
 
+// === Tire alerts: default line is 38 PSI (10% under Tesla's 42 cold), not 40,
+// so normal cold-weather readings (39.9) don't warn; an old reading says when.
+{
+  const ins = (env, ts, psi) => env.DB.raw.prepare('INSERT INTO snapshots (ts, odometer, battery_level, battery_range, charging_state, state, tpms_fl, tpms_fr, tpms_rl, tpms_rr) VALUES (?,?,?,?,?,?,?,?,?,?)')
+    .run(ts, 100, 80, 250, 'Disconnected', 'online', psi, 40.2, 40.2, 40.2);
+  const tireMsgs = (r) => (r.json && r.json.alerts || []).filter((a) => a.kind === 'tire_pressure').map((a) => a.message);
+  let env = freshEnv(); ins(env, new Date().toISOString(), 39.9);
+  check('39.9 PSI does not warn with the default line', tireMsgs(await hit(env, '/api/status')).length === 0);
+  env = freshEnv(); ins(env, new Date().toISOString(), 37.5);
+  let m = tireMsgs(await hit(env, '/api/status'));
+  check('37.5 PSI warns with the default line', m.length === 1 && !/last reading/.test(m[0]), m.join(' | '));
+  env = freshEnv(); ins(env, new Date(Date.now() - 3 * 86400000).toISOString(), 37.5);
+  m = tireMsgs(await hit(env, '/api/status'));
+  check('a 3-day-old low reading says when it was taken', m.length === 1 && /last reading/.test(m[0]), m.join(' | '));
+  // The poll's alert log (email / phone) uses the same default line.
+  env = freshEnv(); const tp = car.tpms;
+  car.state = 'online'; car.tpms = 2.751; put(env, 'last_poll_ts', 0); await pollNow(env);
+  let rows = env.DB.raw.prepare("SELECT message FROM alerts WHERE type = 'tire_low'").all();
+  check('a 39.9 PSI poll records no low-tire alert', rows.length === 0, JSON.stringify(rows));
+  car.tpms = 2.55; put(env, 'last_poll_ts', 0); env.DB.raw.prepare("DELETE FROM alerts").run(); await pollNow(env);
+  rows = env.DB.raw.prepare("SELECT message FROM alerts WHERE type = 'tire_low'").all();
+  check('a 37 PSI poll records a low-tire alert below 38', rows.length === 1 && /below 38/.test(rows[0].message), JSON.stringify(rows));
+  car.tpms = tp;
+  const dash = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
+  check('the dashboard defaults the tire line to 38 too', /id="alertTirePsi" value="38"/.test(dash) && !/alert_tire_psi\)\s*\|\|\s*40/.test(dash) && !/: 40;/.test(dash.match(/var tire = [^\n]*/)?.[0] || ''));
+}
+
+// === Checks: a quick "is it awake?" look every 15 min by default (the
+// vehicle list never wakes the car); the full data read at most every 30
+// min; a saved slower choice is kept; the page can say "car asleep".
+{
+  const tesla = () => calls.filter((u) => /\/api\/1\/vehicles/.test(u));
+  const ago = (m) => Date.now() - m * 60000;
+  const st0 = car.state;
+  let env = freshEnv();
+  put(env, 'last_online_ts', ago(3 * 1440)); put(env, 'last_poll_ts', ago(20));
+  car.state = 'asleep'; calls.length = 0; await cron(env);
+  check('default: not looked at again 20 min after the last check', tesla().length === 0, tesla().join(' '));
+  put(env, 'last_poll_ts', ago(35)); calls.length = 0; await cron(env);
+  check('default: an asleep car is looked at 35 min after the last check', tesla().length === 1 && !tesla().some((u) => /vehicle_data/.test(u)), tesla().join(' '));
+  check('the check records that the car was asleep', setting(env, 'last_check_state') === 'asleep', setting(env, 'last_check_state'));
+  let r = await hit(env, '/api/status');
+  check('status says when it last checked and that the car was asleep', r.json && r.json.last_check && r.json.last_check.state === 'asleep' && r.json.last_check.ts > ago(2), JSON.stringify(r.json && r.json.last_check));
+  car.state = 'online'; put(env, 'last_poll_ts', ago(35)); calls.length = 0; await cron(env);
+  check('default: a car that woke up is read on the next 30-min check', tesla().some((u) => /vehicle_data/.test(u)), tesla().join(' '));
+  // Awake: read at most every 30 min, so Winslow doesn't keep the car up.
+  env = freshEnv(); car.state = 'online';
+  put(env, 'last_online_ts', ago(10)); put(env, 'last_poll_ts', ago(31)); calls.length = 0; await cron(env);
+  check('an awake car read 10 min ago is not read again yet', !tesla().some((u) => /vehicle_data/.test(u)), tesla().join(' '));
+  put(env, 'last_online_ts', ago(31)); put(env, 'last_poll_ts', ago(31)); calls.length = 0; await cron(env);
+  check('an awake car read 31 min ago is read again', tesla().some((u) => /vehicle_data/.test(u)), tesla().join(' '));
+  // A saved slower choice is kept.
+  env = freshEnv(); car.state = 'asleep';
+  put(env, 'poll_interval_minutes', 360); put(env, 'last_online_ts', ago(3 * 1440)); put(env, 'last_poll_ts', ago(20));
+  calls.length = 0; await cron(env);
+  check('a saved "4 times a day" still waits 6 hours', tesla().length === 0, tesla().join(' '));
+  r = await hit(env, '/api/settings', { method: 'POST', body: { poll_interval_minutes: 15 } });
+  check('Settings accepts every 15 min', setting(env, 'poll_interval_minutes') === '15', setting(env, 'poll_interval_minutes'));
+  r = await hit(freshEnv(), '/api/settings');
+  check('the default check interval is 30 min', r.json && r.json.poll_interval_minutes === 30, JSON.stringify(r.json && r.json.poll_interval_minutes));
+  const dash = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
+  check('the dashboard offers 15 min and can say the car is asleep', /<option value="15"/.test(dash) && /car asleep/.test(dash));
+  check('each check choice shows its estimated monthly cost', /<option value="15">15 min · about \$6 a month</.test(dash) && /<option value="30">30 min · about \$3 a month</.test(dash) && /<option value="60">1 hr · about \$1\.50 a month</.test(dash));
+  // The Worker's own schedule (wrangler.toml cron) caps how often the setting can
+  // work. The cron tick records it so Settings can say so.
+  const tickWith = async (e, expr) => { const w = []; await worker.scheduled({ cron: expr }, e, { waitUntil: (p) => w.push(p) }); await Promise.all(w); };
+  env = freshEnv();
+  for (const [expr, mins] of [['0 2,8,14,20 * * *', 360], ['*/15 * * * *', 15], ['*/30 * * * *', 30], ['0 * * * *', 60], ['0 */2 * * *', 120]]) {
+    await tickWith(env, expr);
+    r = await hit(env, '/api/settings');
+    check(`the schedule "${expr}" reads as every ${mins} min`, r.json && r.json.schedule_every_min === mins, JSON.stringify(r.json && r.json.schedule_every_min));
+  }
+  check('Settings explains the check choice and warns when the schedule is slower', /id="pollHint"/.test(dash) && /never wakes/.test(dash) && /schedule_every_min/.test(dash));
+  // The top bar: never "LIVE" for old data; say the car is asleep and how old the reading is.
+  const fm = dash.match(/<script id="freshLogic">([\s\S]*?)<\/script>/);
+  check('the dashboard has the top-bar freshness logic', !!fm);
+  if (fm) {
+    const win = {}; new Function('window', fm[1])(win);
+    const f = win.winslowFreshness, now = Date.parse('2026-12-03T15:00:00Z');
+    const old = '2026-11-30T20:00:00Z', fresh = '2026-12-03T14:40:00Z';
+    let t = f(old, { ts: now - 60000, state: 'asleep' }, now);
+    check('asleep with an old reading: says asleep and the reading date', /^CAR ASLEEP/.test(t.short) && /NOV 30/.test(t.short) && /last reading/i.test(t.full) && /Checked/.test(t.full), JSON.stringify(t));
+    t = f(old, { ts: now - 60000, state: 'offline' }, now);
+    check('offline says offline', /^CAR OFFLINE/.test(t.short), t.short);
+    t = f(old, null, now);
+    check('an old reading is never called LIVE', !/LIVE/.test(t.short) && /NOV 30/.test(t.short), t.short);
+    t = f(fresh, { ts: now - 60000, state: 'online' }, now);
+    check('a reading from today is LIVE with its time', /^LIVE · /.test(t.short) && !/DEC/.test(t.short), t.short);
+  }
+  car.state = st0;
+}
+
 // === 10. Stats: MCP and dashboard agree; no negative degradation ============
 {
   const env = freshEnv();
@@ -580,7 +672,11 @@ function seedSnapshots(env, n, startOdo = 100) {
   check('setup check names the missing Tesla keys', by.client && by.client.ok === false && /Client ID/.test(by.client.detail));
   check('before Connect, later steps wait instead of failing', by.data && by.data.ok === false && by.data.waiting === true && /Connect Tesla account/.test(by.data.detail) && !/asleep/.test(by.data.detail) && by.partner && by.partner.waiting === true, JSON.stringify([by.data, by.partner]));
   check('a missing step is not marked waiting', by.client && !by.client.waiting && by.connect && !by.connect.waiting);
-  check('the check interval reads in hours', by.polling && /Every 6 hours/.test(by.polling.detail), by.polling && by.polling.detail);
+  check('the check interval reads plainly (every 30 minutes by default)', by.polling && /Every 30 minutes/.test(by.polling.detail), by.polling && by.polling.detail);
+  put(env, 'poll_interval_minutes', 360);
+  const r6 = await hit(env, '/api/setup-check'); const by6 = Object.fromEntries(((r6.json && r6.json.checks) || []).map((c) => [c.id, c]));
+  check('a saved 360 reads in hours', by6.polling && /Every 6 hours/.test(by6.polling.detail), by6.polling && by6.polling.detail);
+  env.DB.raw.prepare("DELETE FROM settings WHERE key = 'poll_interval_minutes'").run();
   const unauth = await worker.fetch(new Request('https://winslow.example.com/api/setup-check'), env, { waitUntil() {} });
   check('setup check needs sign-in', unauth.status === 401, `status=${unauth.status}`);
 }
@@ -1249,7 +1345,8 @@ function seedSnapshots(env, n, startOdo = 100) {
   check('at most 5 devices are kept', env.DB.raw.prepare('SELECT COUNT(*) n FROM push_subscriptions').get().n === 5);
   // Worst case: a car check that finds an alert, pushed to all 5 devices.
   env.DB.raw.prepare('DELETE FROM alerts').run();
-  pushSvc.got = []; car.tpms = 2.0; put(env, 'last_poll_ts', 0);
+  // last read an hour ago, so this check does the full read.
+  pushSvc.got = []; car.tpms = 2.0; put(env, 'last_poll_ts', 0); put(env, 'last_online_ts', Date.now() - 3600000);
   const worst = await cron(env);
   car.tpms = tp;
   check('an alert to 5 devices stays inside the 50-call limit', !worst.err && pushSvc.got.length === 5 && worst.used <= 50, `err=${worst.err && worst.err.message} pushes=${pushSvc.got.length} used=${worst.used}`);

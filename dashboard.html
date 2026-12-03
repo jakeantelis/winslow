@@ -860,6 +860,8 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
 .edit-btn:hover,.edit-btn:focus-visible{color:var(--ink);border-color:var(--ink2)}
 .label-row .edit-btn{margin-left:auto}
 .field-hint{font-size:12px;color:var(--steel);margin:6px 0 0}
+.field-hint.warn{color:#e0b25a}
+small.field-hint{display:block}
 .edit-flash{animation:editFlash 2.4s ease-out}
 @keyframes editFlash{0%,40%{box-shadow:0 0 0 3px var(--accent);border-radius:10px}100%{box-shadow:0 0 0 3px transparent}}
 .edit-back{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.4)}
@@ -1556,7 +1558,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
           <div class="field"><label for="loanTermMonths">Months left</label><input type="number" id="loanTermMonths" placeholder="—" min="0" step="1"></div>
         </div>
       </div>
-      <div class="field"><label for="pollInterval">Checks</label><select id="pollInterval"><option value="0">Manual</option><option value="360">4× / day</option><option value="120">2 hrs</option><option value="60">1 hr</option><option value="30">30 min</option></select></div>
+      <div class="field"><label for="pollInterval">Look for the car every</label><select id="pollInterval"><option value="15">15 min · about $6 a month</option><option value="30">30 min · about $3 a month</option><option value="60">1 hr · about $1.50 a month</option><option value="120">2 hrs · under $1 a month</option><option value="360">4× / day · pennies</option><option value="0">Only when I tap Refresh</option></select><small class="field-hint" id="pollHint">Looking never wakes the car. While it's awake, Winslow reads its data at most every 30 min. Costs are the most it could use of Tesla's free $10 a month, which one Tesla account shares across cars.</small></div>
       <div class="field"><label for="insuranceRenewal">Insurance renews on</label><input type="date" id="insuranceRenewal"></div>
       <div class="field"><label for="registrationRenewal">Registration renews on</label><input type="date" id="registrationRenewal"></div>
       <div class="field"><label for="inServiceDate">Day you got the car (warranty start)</label><input type="date" id="inServiceDate"></div>
@@ -1615,7 +1617,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
         </div>
         <div class="field">
           <label for="alertTirePsi">Tire pressure alert below (PSI)</label>
-          <input type="number" id="alertTirePsi" value="40" min="0" step="1">
+          <input type="number" id="alertTirePsi" value="38" min="0" step="1">
         </div>
         <div class="field">
           <label for="alertBatteryPct">Battery alert below (%)</label>
@@ -1977,7 +1979,7 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
     /* tires + alerts */
     var alerts=[]; var raw=data.alerts||v.alerts||[]; if(Array.isArray(raw))alerts=raw.slice();
     var low=[];
-    function tire(id,cell,label,val){if(val==null)return;var psi=Number(val);if(isNaN(psi))return;has=true;$(id).innerHTML=psi.toFixed(1)+' <small>PSI</small>';var lowPsi=Number(data.settings&&data.settings.alert_tire_psi)||40;$(cell).classList.toggle('low',psi<lowPsi);if(psi<lowPsi){low.push(label+' '+psi.toFixed(1));alerts.push({message:label+' low · '+psi.toFixed(1)+' PSI · Top up to 42'})}}
+    function tire(id,cell,label,val){if(val==null)return;var psi=Number(val);if(isNaN(psi))return;has=true;$(id).innerHTML=psi.toFixed(1)+' <small>PSI</small>';var lowPsi=Number(data.settings&&data.settings.alert_tire_psi)||38;$(cell).classList.toggle('low',psi<lowPsi);if(psi<lowPsi){low.push(label+' '+psi.toFixed(1));alerts.push({message:label+' low · '+psi.toFixed(1)+' PSI · Top up to 42'})}}
     tire('tireFL','tireCellFL','Front L',pick(v,['tire_fl','tire_pressure_fl','tpms_fl'])); tire('tireFR','tireCellFR','Front R',pick(v,['tire_fr','tire_pressure_fr','tpms_fr'])); tire('tireRL','tireCellRL','Rear L',pick(v,['tire_rl','tire_pressure_rl','tpms_rl'])); tire('tireRR','tireCellRR','Rear R',pick(v,['tire_rr','tire_pressure_rr','tpms_rr']));
     if(low.length){$('tireAlert').classList.add('show');$('tireAlertText').textContent=low.join(' · ')}
     if(alerts.length&&$('alertsNow')){$('alertsNow').innerHTML=alerts.map(function(a){var m=typeof a==='string'?a:(a.message||a.title||'');return m?'<div class="alert-item"><span class="a-dot"></span><span>'+esc(m)+'</span></div>':''}).join('')}
@@ -2115,6 +2117,28 @@ body[data-bg="custom"] #bgImage{background-size:cover;background-position:center
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))setAsk(false)});
   $('askForm').addEventListener('submit',function(e){e.preventDefault();var v=$('askInput').value;if(!v.trim())return;add('user',esc(v));$('askInput').value='';var r=answer(v);if(r){add('bot',r)}else{add('bot','I can answer questions about your car from this page — battery, charging, trips, costs, lease, tires, location, alerts. Try one of these:');chips.classList.remove('flash');void chips.offsetWidth;chips.classList.add('flash');setTimeout(function(){chips.classList.remove('flash')},1500)}});
 })();
+</script>
+<script id="freshLogic">
+// Top-bar wording for how fresh the data is. latestTs: the newest reading;
+// check: /api/status last_check {ts, state}. Old data is never called LIVE,
+// and when the last check found the car asleep (Winslow never wakes it) the
+// bar says so, so a days-old reading reads as "nothing new", not "broken".
+window.winslowFreshness = function (latestTs, check, now) {
+  var n = new Date(now || Date.now()), d = new Date(latestTs);
+  if (isNaN(d.getTime())) return { short: "LIVE · CONNECTED", full: "" };
+  var day = function (x) { return x.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+  var time = function (x) { return x.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
+  var today = function (x) { return x.toDateString() === n.toDateString(); };
+  var when = today(d) ? time(d) : day(d);
+  var full = "Last updated " + day(d) + ", " + time(d);
+  var c = check && check.ts ? new Date(check.ts) : null;
+  if (c && !isNaN(c.getTime()) && c - d > 30 * 60000 && (check.state === "asleep" || check.state === "offline")) {
+    var what = check.state === "asleep" ? "car asleep" : "car offline";
+    return { short: (what + " · " + when).toUpperCase(),
+      full: "Checked " + (today(c) ? "" : day(c) + ", ") + time(c) + " · " + what + " · last reading " + day(d) + ", " + time(d) };
+  }
+  return { short: today(d) ? "LIVE · " + when.toUpperCase() : "UPDATED " + when.toUpperCase(), full: full };
+};
 </script>
 <script id="tip2faLogic">
 // When to suggest two-factor sign-in: once the car is connected (Tesla's
@@ -3507,7 +3531,7 @@ window.winslowShow2faTip = function (d) {
     }
     if (d) renderVehicleInfo(d.vehicle_info, d.alerts);
     if (d) markApiConnected(d);
-    if (latest && latest.ts) renderLastUpdated(latest.ts);
+    if (latest && latest.ts) renderLastUpdated(latest.ts, d && d.last_check);
     if (d) renderProfile(d);
     if (d) renderToday(d);
     if (d) fillArtifactGaps(d);
@@ -3560,10 +3584,9 @@ window.winslowShow2faTip = function (d) {
       p.textContent = "Charging: " + cs +
         (latest.charge_rate ? " · " + latest.charge_rate + " kW" : "");
     }
-    var ts = latest.ts ? new Date(latest.ts) : null;
-    statusLine("LIVE · " + (ts
-      ? "UPDATED " + ts.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-      : "CONNECTED"));
+    var fr = window.winslowFreshness(latest.ts, d.last_check);
+    statusLine(fr.short);
+    if ($("statusText")) $("statusText").title = fr.full;
     }).catch(function(err){
       // Log it: a rendering bug used to hide behind this banner.
       if (window.console && err) console.error("loadStatus failed:", err);
@@ -3674,10 +3697,25 @@ window.winslowShow2faTip = function (d) {
   (function wirePollInterval(){
     var sel = $("pollInterval");
     if (!sel) return;
+    // schedule_every_min: how often this Worker's own cron ticks. A faster
+    // choice than that can't take effect, so say so and how to fix it.
+    var every = null, hint = $("pollHint"), base = hint ? hint.textContent : "";
+    function span(m){ return m >= 60 && m % 60 === 0 ? (m === 60 ? "hour" : (m / 60) + " hours") : m + " min"; }
+    function syncHint(){
+      if (!hint) return;
+      var v = parseInt(sel.value, 10);
+      hint.textContent = every && v > 0 && v < every
+        ? "Your Worker's own schedule only runs every " + span(every) + ", so it can't look more often than that. To fix it, set crons = [\"*/15 * * * *\"] in wrangler.toml and deploy."
+        : base;
+      hint.classList.toggle("warn", !!(every && v > 0 && v < every));
+    }
     api("/api/settings").then(function(s){
       if (s && s.poll_interval_minutes != null) sel.value = String(s.poll_interval_minutes);
+      if (s && s.schedule_every_min) every = Number(s.schedule_every_min);
+      syncHint();
     }).catch(function(){});
     sel.addEventListener("change", function(){
+      syncHint();
       var v = parseInt(sel.value, 10);
       fetch("/api/settings", {
         method: "POST",
@@ -3798,11 +3836,14 @@ window.winslowShow2faTip = function (d) {
   // Last updated: show the date + time the latest snapshot was pushed
   // (when the car data was last seen). Updates #lastUpdated if it exists,
   // otherwise creates it in the status bar.
-  function renderLastUpdated(ts) {
+  // check: /api/status last_check {ts, state}. When the last check found
+  // the car asleep (Winslow never wakes it), say so, so old data reads as
+  // "nothing new yet", not as broken.
+  function renderLastUpdated(ts, check) {
     if (!ts) return;
     var d = new Date(ts);
     if (isNaN(d.getTime())) return;
-    var txt = "Last updated " + d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    var txt = window.winslowFreshness(ts, check).full;
     var el = $("lastUpdated");
     if (el) {
       el.textContent = txt;
@@ -3848,7 +3889,7 @@ window.winslowShow2faTip = function (d) {
     var ul = $("alertRulesList"); if (!ul || !s) return;
     function on(k, def){ return String(s[k] == null ? def : s[k]) === "1"; }
     var master = on("alerts_enabled", "1");
-    var tire = parseFloat(s.alert_tire_psi) > 0 ? parseFloat(s.alert_tire_psi) : 40;
+    var tire = parseFloat(s.alert_tire_psi) > 0 ? parseFloat(s.alert_tire_psi) : 38;
     var batt = parseFloat(s.alert_battery_pct) >= 0 && s.alert_battery_pct !== "" ? parseFloat(s.alert_battery_pct) : 20;
     var rows = [
       ["Low battery", "below " + batt + "%", true],
@@ -3988,9 +4029,9 @@ window.winslowShow2faTip = function (d) {
       if (!el) return;
       var psi = tires[id];
       el.textContent = (psi != null) ? psi + " PSI" : "—";
-      // The low line is the owner's alert setting (default 40 PSI), and the
+      // The low line is the owner's alert setting (default 38 PSI), and the
       // mark comes off again once the tire is back above it.
-      var lowPsi = Number(lastStatus && lastStatus.settings && lastStatus.settings.alert_tire_psi) || 40;
+      var lowPsi = Number(lastStatus && lastStatus.settings && lastStatus.settings.alert_tire_psi) || 38;
       el.classList.toggle("tire-low", psi != null && psi < lowPsi);
     });
     // Keep the tire-trend legend in sync with the latest snapshot too:

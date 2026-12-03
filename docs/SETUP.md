@@ -58,7 +58,7 @@ The quick, no-code path is [EASY_START.md](EASY_START.md). This page is the comp
 - [ ] **9. Your numbers.**
   The first-run wizard asks lease / buy / finance, your payment and your electricity rate. Everything is optional; change it any time in Settings. Settings also has your car's usable battery (kWh) and EPA range, for accurate degradation, plus your time zone for evening reminders (filled in from your browser).
 
-Done. The Worker ticks every 15 minutes. It checks the car on your chosen interval (every 6 hours by default) and every 30 minutes while the car is awake, and it never wakes the car.
+Done. The Worker ticks every 15 minutes. By default it looks every 30 minutes to see whether the car is awake (Settings → Look for the car every), and reads its data at most every 30 minutes while it is. It never wakes the car.
 
 ## Optional
 

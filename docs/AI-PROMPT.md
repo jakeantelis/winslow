@@ -163,7 +163,7 @@ Winslow" -> Run workflow. Cloudflare redeploys by itself.
 
 Good to know while helping me:
 - Winslow is read-only and never wakes the car. The Worker ticks every 15 minutes;
-  it checks the car every 6 hours by default, every 30 minutes while it's awake.
+  it looks every 30 minutes by default to see whether the car is awake (Settings can make it 15), and reads its data at most every 30 minutes while it is.
 - Cost is $0: Cloudflare's free plan, and Tesla's $10/month free credit
   with the billing limit at $0.
 - Each person uses their own Cloudflare account and their own Tesla app.
