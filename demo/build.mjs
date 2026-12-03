@@ -78,11 +78,12 @@ const bar = `
 #demoBar b{color:#7fb8c9}
 #demoBar button{font:inherit;color:#dfe7ea;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;cursor:pointer}
 #demoBar a{color:#04070a;background:#7fb8c9;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600}
-@media (max-width:520px){#demoBar .wide{display:none}}
+#demoBar .narrow{display:none}
+@media (max-width:520px){#demoBar{bottom:calc(140px + env(safe-area-inset-bottom))}#demoBar .wide{display:none}#demoBar .narrow{display:inline}}
 @media (min-width:900px){#demoBar{left:50%;transform:translateX(-50%);bottom:24px}}
 </style>
-<div id="demoBar" role="note" aria-label="Demo">
-  <span><b>Demo</b><span class="wide"> · a made-up car and data</span></span>
+<div id="demoBar" role="note" aria-label="Demo with a sample car and sample data">
+  <span><b>Demo</b><span class="wide"> · a sample car with sample data</span><span class="narrow"> · sample data</span></span>
   <button type="button" onclick="winslowDemoReset()" title="Start the demo over">\u21ba<span class="wide"> Reset</span></button>
   <a href="https://antelislabs.com/winslow">Get your own \u2192</a>
 </div>

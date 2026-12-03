@@ -32,7 +32,7 @@
   <img src="docs/screenshots/desktop.jpg" alt="Winslow on a computer: the full tab bar, the car, a tire alert, and battery, range, odometer and status cards side by side" width="820">
 </p>
 
-<sub>The same dashboard on a phone and on a computer. Screenshots use made-up demo data.</sub>
+<sub>The same dashboard on a phone and on a computer, shown with sample data from a demo car. Yours fills in with your own trips, charging and costs.</sub>
 
 ## What it does
 
@@ -52,7 +52,7 @@ Winslow is a private dashboard for your Tesla. It keeps what the Tesla app doesn
 2. **Your Tesla fills it in.** You make a free Tesla developer app and connect it. From then on your copy reads the car while it's awake and fills the dashboard with your own trips, charges, costs and battery history. It all stays in your own database.
 3. **An AI can set it up with you.** Not technical? Paste [one prompt](AI-PROMPT.md) into ChatGPT, Claude, Gemini, Grok, Copilot or another AI, and it walks you through every click. Later, the same AI can [answer questions about your car](#ask-your-ai-about-your-car-mcp) and [keep Winslow updated](#let-your-ai-help-run-winslow).
 
-**Try it before you set anything up:** the [live demo](https://antelislabs.com/winslow/demo) is the real dashboard, running in your browser with a made-up car. Click around; nothing is saved.
+**Try it before you set anything up:** the [live demo](https://antelislabs.com/winslow/demo) is the real dashboard, running in your browser with a demo car and sample data. Click around; nothing is saved.
 
 > **Why I built it.** I wanted a few things the Tesla app doesn't keep for me: what charging really costs me month to month, whether I'm on pace for my lease miles, my true cost per mile, and how the battery holds up over time. There are good paid trackers out there with far more features. Winslow isn't trying to be one of them. It's meant to stay free (or close to it), simple and useful, and to sit next to the Tesla app, not replace it. I run it on my own Model Y and I'm sharing the whole thing so anyone can do the same. — Jake
 
