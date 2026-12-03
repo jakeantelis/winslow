@@ -6,7 +6,7 @@ c519482a6c06edc41a4c4b9a159659c1d7a5231f  .github/ISSUE_TEMPLATE/config.yml
 779f4d2bcdffa3bca0242d43b4420a389d85c9d9  AGENTS.md
 d6e8e20d554ad3fc04d8d743cb213a11157adc0f  CHANGELOG.md
 fa7f441ca0735ceec6311babe892b88272bfcd4a  LICENSE
-9d450ccb1ce58cace55f90009818bc460c083506  README.md
+73e4c8debe482345af84a6a57a88cf15aa2d7089  README.md
 0f54a63a585585c0ddd74ac735929f5dec0c257d  backgrounds/aurora.webp
 da92938b32e1ed0b11f8ce66424d36ac4454d72f  backgrounds/chargers.webp
 c93ecc0dab4e87a09fc05d0df99ef53edbf5eb7f  backgrounds/citynight.webp
@@ -24,10 +24,10 @@ cf8404002f749a36c9d44ca801e5890d7043f4e6  build.py
 5f9ff6e4e0b90f7bb04dcecf1c7847347af5f839  docs/AI-PROMPT.md
 5aa4a8676a32fa0bbff656002e066655764d801e  docs/COMMANDS.md
 4796aa693b7554cbb098f0a7239200f6b28114e1  docs/DOMAIN.md
-249c398a401609aab84987c9b9784b5c65f57873  docs/EASY_START.md
+05b8bb64bd35741e16dcc5d038cd3e026997239b  docs/EASY_START.md
 525f38fa6233f79a283010b8b2f6b3a5eca83694  docs/MAINTAINER_NOTES.md
 7991a38ee664eb2b756ec2e75642a4e37fa1906b  docs/MULTI_CAR.md
-37aa3ac8431d714b3655e5eda73015d9054e8ac9  docs/SETUP.md
+d924864810dfeff4fd06c702d805e5ef448157d8  docs/SETUP.md
 e9e4b34f1718319c1b97a895a8ce01fc28d3630d  docs/architecture.svg
 f5c840dac141a4e9c04a2721f2deecf51b14648b  docs/do-more.svg
 59205e2f03ea78f48531795ab889fc9cad157aaa  docs/features.svg

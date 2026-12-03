@@ -72,6 +72,8 @@ Want vehicle commands one day? Right after **Make and save my key**, open **Show
 
 When the dashboard says a new version is out: open your copy of Winslow on GitHub (the Deploy button made it in your account) → **Actions** → **Update Winslow** → **Run workflow**. Cloudflare redeploys by itself in a minute or two. Your data and settings stay as they are.
 
+Set up from a terminal instead of the Deploy button? Nothing redeploys by itself for you; see [Update to a new version](../README.md#update-to-a-new-version) in the README.
+
 ## Optional extras (see Levels in the README for more)
 
 - **Put it on your phone's home screen (or your Mac or PC's Dock or taskbar).** Open your dashboard and tap **Add to my phone** in the Setup card (once setup is finished the card hides; then use your browser's own Share → **Add to Home Screen**). On Android, and in Chrome or Edge on a computer, that installs it in one tap; on iPhone (Safari or Chrome) and in Safari on a Mac it shows the taps it needs (Share → **Add to Home Screen**, or File → **Add to Dock** in Safari on a Mac).

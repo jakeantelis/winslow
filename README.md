@@ -351,7 +351,7 @@ The dashboard tells you when a new version is out. (It checks GitHub once a day 
 
 Your database, settings and history stay as they are, and new tables are created automatically. Your own changes to the code stay too (see [Make it your own](#make-it-your-own)). Want updates without tapping? The workflow file explains how to run it every week.
 
-Set up with `./setup.sh` instead? Run `git pull`, then `npx wrangler deploy`.
+**Set up from the command line** (`./setup.sh` or `npx wrangler deploy`) **instead of the Deploy button?** The steps above don't apply to you: nothing redeploys your Worker by itself, so it only changes when you deploy it. In your Winslow folder run `git pull`, then `npx wrangler deploy`. Your database ID in `wrangler.toml` is kept. If `git pull` says your local changes would be overwritten, run `git stash`, `git pull`, `git stash pop`, then deploy. The same goes for a GitHub copy that isn't connected to Cloudflare's Workers Builds: **Update Winslow** updates the files on GitHub, but you still need to deploy. Check `YOUR-ADDRESS/api/health` afterwards; it shows the build you're running.
 
 ## Make it your own
 

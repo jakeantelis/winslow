@@ -60,6 +60,17 @@ The quick, no-code path is [EASY_START.md](EASY_START.md). This page is the comp
 
 Done. The Worker ticks every 15 minutes. By default it looks every 30 minutes to see whether the car is awake (Settings → Look for the car every), and reads its data at most every 30 minutes while it is. It never wakes the car.
 
+## Updating
+
+Set up with `./setup.sh` or `npx wrangler deploy`? Nothing redeploys your Worker by itself, and the **Update Winslow** button in GitHub Actions doesn't reach it. When the dashboard says a new version is out, in your Winslow folder:
+
+```bash
+git pull
+npx wrangler deploy
+```
+
+Your database ID in `wrangler.toml` is kept. If `git pull` says your local changes would be overwritten, run `git stash`, `git pull`, `git stash pop`, then deploy. `YOUR-ADDRESS/api/health` shows the build you're running.
+
 ## Optional
 
 - **Two-factor sign-in with Cloudflare Access (recommended, after step 7 is all green).**
