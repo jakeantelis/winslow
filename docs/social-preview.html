@@ -1,0 +1,29 @@
+<!-- Source of docs/social-preview.png. Render at 1280x640 (2x, then scale down): Chrome headless --window-size=1280,640 --force-device-scale-factor=2 --screenshot. -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{font-family:-apple-system,"SF Pro Display","Inter",system-ui,sans-serif;color:#eef3f6;
+background:radial-gradient(900px 600px at 85% 30%,#18284a 0%,rgba(10,16,24,0) 60%),linear-gradient(160deg,#0c1117 0%,#070a0e 100%);position:relative}
+.l{position:absolute;left:84px;top:64px;width:640px}
+.icon{width:104px;height:104px;border-radius:24px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+h1{font-size:104px;font-weight:800;letter-spacing:-3px;margin-top:22px;line-height:1}
+.t{font-size:31px;line-height:1.3;color:#c9d4db;margin-top:18px;font-weight:500}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.chips span{font-size:21px;font-weight:600;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#dfe7ea}
+.chips span.a{border-color:#5b8def;color:#9fbcff}
+.url{position:absolute;left:84px;bottom:44px;font-size:20px;color:#7d8a94;letter-spacing:.3px}
+.ph{position:absolute;width:250px;border-radius:30px;border:2px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.p1{left:770px;top:86px;transform:rotate(-5deg)}
+.p2{left:965px;top:118px;transform:rotate(5deg)}
+.note{position:absolute;right:52px;top:30px;font-size:14px;color:#5d6a74}
+</style></head><body>
+<div class="l">
+<img class="icon" src="../icon.png">
+<h1>Winslow</h1>
+<p class="t">Your Tesla's trips, charging costs, lease and battery health, on your own free Cloudflare account.</p>
+<div class="chips"><span class="a">$0 a month</span><span>Read-only</span><span>Open source</span></div>
+</div>
+<img class="ph p1" src="screenshots/trips.jpg"><img class="ph p2" src="screenshots/costs.jpg">
+<div class="url">antelislabs.com/winslow · github.com/jakeantelis/winslow</div>
+<div class="note">Shown with sample data</div>
+</body></html>

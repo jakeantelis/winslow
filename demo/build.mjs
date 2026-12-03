@@ -15,8 +15,20 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const out = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1] !== "--base");
-if (!out) { console.error("usage: node demo/build.mjs <outdir> [--base /path/]"); process.exit(2); }
+const VALUE_FLAGS = ["--base", "--og-image", "--og-url"];
+const out = args.find((a, i) => !a.startsWith("--") && !VALUE_FLAGS.includes(args[i - 1]));
+if (!out) { console.error("usage: node demo/build.mjs <outdir> [--base /path/] [--og-image https://…/preview.png --og-url https://…/demo/]"); process.exit(2); }
+const flag = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : "");
+const ogImage = flag("--og-image"), ogUrl = flag("--og-url");
+// Share preview (Open Graph) tags, only when the page's public addresses are given.
+function ogTags() {
+  if (!ogImage) return "";
+  const t = "Winslow live demo", d = "Click around the real Winslow dashboard with a sample car and sample data. Free, self-hosted, read-only.";
+  return `\n<meta property="og:type" content="website">\n<meta property="og:title" content="${t}">\n<meta property="og:description" content="${d}">` +
+    (ogUrl ? `\n<meta property="og:url" content="${ogUrl}">` : "") +
+    `\n<meta property="og:image" content="${ogImage}">\n<meta property="og:image:width" content="1280">\n<meta property="og:image:height" content="640">` +
+    `\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${t}">\n<meta name="twitter:description" content="${d}">\n<meta name="twitter:image" content="${ogImage}">`;
+}
 let base = args.includes("--base") ? args[args.indexOf("--base") + 1] : "/";
 if (!base.startsWith("/")) base = "/" + base;
 if (!base.endsWith("/")) base += "/";
@@ -69,7 +81,7 @@ html = html.replace(/<link rel="manifest"[^>]*>\n?/, "");
 html = html.replace(/\/api\/icon\.png/g, base + "icon.png");
 must(/'\/api\/bg\/\w+'/, "background paths");
 html = html.replace(/'\/api\/bg\/(\w+)'/g, (_, n) => `'${base}bg/${n}.webp'`);
-html = html.replace("<title>Winslow — EV Tracker</title>", "<title>Winslow live demo</title>\n<meta name=\"robots\" content=\"noindex\">\n<meta name=\"description\" content=\"Try Winslow, the free self-hosted Tesla dashboard, with a made-up car.\">");
+html = html.replace("<title>Winslow — EV Tracker</title>", "<title>Winslow live demo</title>\n<meta name=\"robots\" content=\"noindex\">\n<meta name=\"description\" content=\"Try Winslow, the free self-hosted Tesla dashboard, with a sample car and sample data.\">" + ogTags());
 const head = `<script src="${base}sql-wasm.js"></script>\n<script src="${base}engine.js"></script>\n`;
 html = html.replace(/<head>\n/, (m) => m + head);
 const bar = `

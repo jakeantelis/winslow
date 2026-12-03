@@ -352,9 +352,10 @@ check("the page leaves room for a side notch in landscape (page, bottom bar, sid
 # Legal: plain-language "use at your own risk", no Tesla affiliation, and
 # that the author never sees anyone's data, in the README and on the page.
 _readme = open(G + "README.md", encoding="utf-8").read()
-check("README has a Legal section: own risk, as is, not affiliated with Tesla, author never sees your data",
+check("README has a Legal section: own risk, as is, not affiliated, trademarks of Tesla, Cloudflare and GitHub, author never sees your data",
       "## Legal" in _readme and "own risk" in _readme and "as is" in _readme.lower()
-      and "Tesla is a trademark of Tesla, Inc." in _readme and "never sees" in _readme)
+      and "trademarks of Tesla, Inc." in _readme and "trademarks of Cloudflare, Inc." in _readme
+      and "trademarks of GitHub, Inc." in _readme and "respective owners" in _readme and "never sees" in _readme)
 check("dashboard footer says: self-hosted, author never sees your data, use at your own risk, not affiliated with Tesla",
       'class="footer-legal"' in _dash_raw and "own risk" in _dash_raw and "not affiliated with Tesla" in _dash_raw)
 

@@ -428,7 +428,7 @@ Start with **Check my setup** in the dashboard's Setup card. It names the proble
 | `setup.sh` | Terminal setup: creates the database, stores secrets, deploys |
 | `build.py` | Embeds `dashboard.html` and `backgrounds/` into `worker.js` |
 | `backgrounds/` | Theme photos, served only when picked |
-| `docs/` | Screenshots, diagrams (setup, features, do more, architecture), the social preview image, and `make_graphics.py` that draws the diagrams |
+| `docs/` | Screenshots, diagrams (setup, features, do more, architecture), the social preview image (`social-preview.png`, drawn from `social-preview.html`), and `make_graphics.py` that draws the diagrams |
 | `EASY_START.md`, `AI-PROMPT.md`, `SETUP.md`, `DOMAIN.md` | Setup guides: click-by-click, for an AI, full reference, own domain |
 | `COMMANDS.md`, `MULTI_CAR.md` | Optional vehicle commands; more than one car |
 | `AGENTS.md`, `MAINTAINER_NOTES.md`, `CHANGELOG.md` | For whoever works on the code next, human or AI |
@@ -447,10 +447,11 @@ Winslow is a free, open-source hobby project. Plain English, and the [LICENSE](L
 - **Information, not advice.** Costs, cost per mile, lease pacing, battery health, recalls and the home-charging statement are estimates from the car's data and the numbers you enter. They aren't financial, tax, legal or mechanical advice. Check anything important with the source: your bills, your lease, Tesla or NHTSA.
 - **Not for safety.** Data can be late, missing or wrong. Don't rely on Winslow for anything safety-critical. The car and the Tesla app are the authority on the car.
 - **Vehicle commands** are off by default. If you turn them on, you're choosing to let your copy control your car, at your own risk ([COMMANDS.md](COMMANDS.md)).
-- **Not affiliated with Tesla.** Winslow is independent and isn't made, endorsed or supported by Tesla, Inc. Tesla is a trademark of Tesla, Inc., used here only to say which cars Winslow works with.
+- **Not affiliated with Tesla, Cloudflare or GitHub.** Winslow is independent and isn't made, sponsored or endorsed by Tesla, Inc., Cloudflare, Inc. or GitHub, Inc.
+- **Trademarks.** Tesla, Model 3, Model Y and the Tesla logo are trademarks of Tesla, Inc. Cloudflare, Cloudflare Workers and the Cloudflare logo are trademarks of Cloudflare, Inc. GitHub and the GitHub logo are trademarks of GitHub, Inc. All other names and logos belong to their respective owners. They're used here only to say what Winslow works with.
 
 ## License
 
 MIT, © 2026 Antelis Labs LLC. See [LICENSE](LICENSE). Do what you want with it. If it saves you a monthly subscription, that's the whole point.
 
-Made by [Antelis Labs](https://antelislabs.com) · not affiliated with Tesla, Inc. · use at your own risk
+Made by [Antelis Labs](https://antelislabs.com) · not affiliated with Tesla, Cloudflare or GitHub · trademarks belong to their owners · use at your own risk
