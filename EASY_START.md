@@ -20,7 +20,7 @@ Two ways through this page:
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow)
 
-2. Sign in to Cloudflare, or create a free account. No card is needed.
+2. Sign in to Cloudflare, or create a free account. No card is needed. A new account sends you an email: confirm it before you go on.
 3. Cloudflare asks to connect your GitHub account and to **Authorize** Cloudflare Workers and Pages. That's expected: it makes your copy of Winslow there. A private copy is fine. Keep the name `winslow` (if it's taken in your account, use `winslow-2`).
 4. Cloudflare asks for **one** thing, `DASHBOARD_SECRET`. This is a password you make up for your dashboard:
    - **16 characters or more**, or Winslow won't use it. 20+ is better. Your password manager can generate one.

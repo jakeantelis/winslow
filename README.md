@@ -5,9 +5,21 @@
 **A fun, free dashboard for your Tesla.** Every trip, what charging really costs, your lease and your battery's health over time, on your own Cloudflare account where only you can see it. Open source: set it up in an afternoon, then make it your own.
 
 <p align="center">
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32"></a>
+</p>
+
+<p align="center">
   <a href="https://antelislabs.com/winslow/demo"><b>▶ Try the live demo</b></a> &nbsp;·&nbsp;
-  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow"><b>Deploy your own</b></a> &nbsp;·&nbsp;
+  <a href="EASY_START.md"><b>Step-by-step guide</b></a> &nbsp;·&nbsp;
   <a href="AI-PROMPT.md"><b>Let an AI set it up</b></a>
+</p>
+
+<p align="center">
+  <sub><b>Free accounts you'll need:</b>
+  <a href="https://github.com/signup">GitHub sign-up</a> ·
+  <a href="https://dash.cloudflare.com/sign-up">Cloudflare sign-up</a> ·
+  <a href="https://developer.tesla.com">Tesla developer site</a> (your usual Tesla sign-in) &nbsp;|&nbsp;
+  <b>Optional:</b> <a href="https://www.cloudflare.com/domains/">your own domain</a></sub>
 </p>
 
 <p align="center">
@@ -257,7 +269,7 @@ Connect your AI (Claude, ChatGPT, Cursor or another agent) to the services Winsl
 | **The free address** (default) | `https://winslow.yourname.workers.dev`. It opens your dashboard directly | Free | Nothing: you get it when you deploy |
 | ⭐ **Home-screen icon** (recommended) | One tap on your phone or computer, no address to type | Free | 1 minute: [Add it to your phone](#add-it-to-your-phone-or-computer-app-shortcut) |
 | **Bookmark** | Your dashboard in a browser tab | Free | A few seconds |
-| **Your own domain** | `https://car.yourname.com` | $5–10 a year | 15 minutes: [DOMAIN.md](DOMAIN.md). Add it as a **Custom domain** so the plain address opens the dashboard |
+| **Your own domain** | `https://car.yourname.com` | $5–10 a year | 15 minutes: buy it at [Cloudflare](https://www.cloudflare.com/domains/), then [DOMAIN.md](DOMAIN.md). Add it as a **Custom domain** so the plain address opens the dashboard |
 
 **Sharing with family or friends?** Don't give them your dashboard link. Settings → **Guest view** → **Create guest link** makes a separate link that shows only battery, range, charging and lock state, the odometer and the car's name. It never shows location, costs, trips or the VIN, and you can turn it off any time. (Guest links don't work while Cloudflare Access protects all traffic.)
 
@@ -316,7 +328,7 @@ Pick yours in the setup wizard or in Settings, and the dashboard changes to matc
 | ⏱️ **Check more often** | Optional | Fresher data, down to every 30 minutes | 1 min | Free, inside Tesla's monthly credit | Settings → **Checks** |
 | ✉️ **Email alerts** | Optional | The same alerts by email | 10 min | Free | A free [Resend API key](https://resend.com/api-keys) as the `RESEND_API_KEY` secret, then the two email fields in Settings |
 | 🔐 **Two-factor sign-in** | ⭐ Recommended | An email code in front of your password. Do it once setup is all green | 15 min | Free (Cloudflare asks for a card to turn on Zero Trust) | [Privacy and security](#privacy-and-security) |
-| 🌐 **Your own domain** | Optional | `car.yourname.com` instead of `workers.dev` (keep "tesla" out of the name: Tesla rejects it) | 15 min | $5–10 a year | [DOMAIN.md](DOMAIN.md) |
+| 🌐 **Your own domain** | Optional | `car.yourname.com` instead of `workers.dev` (keep "tesla" out of the name: Tesla rejects it) | 15 min | $5–10 a year | [Cloudflare domains](https://www.cloudflare.com/domains/), then [DOMAIN.md](DOMAIN.md) |
 
 **For tinkerers (all optional):**
 
@@ -371,7 +383,7 @@ Honest limits, so nothing surprises you:
 
 **Two cars?** One car per deployment. Deploy a second copy, or see [MULTI_CAR.md](MULTI_CAR.md) for a switcher.
 
-**Do I need a domain?** No. The free `workers.dev` address works with Tesla. A domain is just nicer; see [DOMAIN.md](DOMAIN.md). Whatever you name the Worker, keep the word "tesla" out of its address; Tesla rejects it.
+**Do I need a domain?** No. The free `workers.dev` address works with Tesla. A domain is just nicer. We recommend buying it from [Cloudflare](https://www.cloudflare.com/domains/): it sells domains at cost (endings like `.fyi` are about $5 a year), it's the same account Winslow runs on, and the domain is ready to use with no setup. Then follow [DOMAIN.md](DOMAIN.md). Whatever you name the Worker, keep the word "tesla" out of its address; Tesla rejects it.
 
 ## Troubleshooting
 

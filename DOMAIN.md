@@ -6,7 +6,7 @@ You don't need a domain to run this tracker. A domain is just nicer: a real URL 
 
 ### 1. Get a domain
 
-- **Buy one in Cloudflare Registrar** (~$5–10/yr for most names, no markup, auto-renew on). Step by step:
+- **Buy one in Cloudflare Registrar** (recommended: [cloudflare.com/domains](https://www.cloudflare.com/domains/); ~$5–10/yr for most names, endings like `.fyi` about $5, no markup, auto-renew on). It's the same Cloudflare account Winslow runs on. Step by step:
   1. Cloudflare dashboard → **Domain Registration** (left sidebar) → **Register Domains**.
   2. Type the name you want (for example `mycartracker.com`) and click **Search**.
   3. Pick one from the results and click **Purchase**. Cloudflare charges the card on your account — no markup over the registry price, and most common endings (.com, .dev, .xyz, .fyi) are $5–10 a year.
