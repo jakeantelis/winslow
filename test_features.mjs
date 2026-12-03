@@ -434,8 +434,8 @@ function seedSnapshots(env, n, startOdo = 100) {
 // === 14g. Background photos are served on demand, not in the page =======
 {
   const env = freshEnv();
-  const r = await hit(env, '/api/bg/mountains', { headers: {} });
-  check('GET /api/bg/mountains serves a WebP', r.status === 200 && r.text.startsWith('RIFF'), `status=${r.status}`);
+  const r = await hit(env, '/api/bg/pines', { headers: {} });
+  check('GET /api/bg/pines serves a WebP', r.status === 200 && r.text.startsWith('RIFF'), `status=${r.status}`);
   const bad = await hit(env, '/api/bg/__proto__', { headers: {} });
   check('unknown background name is 404', bad.status === 404, `status=${bad.status}`);
   const page = await hit(env, '/dashboard');
@@ -1391,6 +1391,21 @@ function seedSnapshots(env, n, startOdo = 100) {
   await cron(e3);
   check('manual checking (interval 0) is left alone', vCalls() === n);
   car.state = 'online';
+}
+
+// === v84: backgrounds with no recorded source are gone; old picks map to a kept one
+const DASH = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+{
+  const env = freshEnv();
+  const GONE = { mountains: 'pass', woods: 'pines', snow: 'aurora', coast: 'cliffs', nature: 'pines' };
+  const bad = [];
+  for (const [name, to] of Object.entries(GONE)) {
+    const res = await worker.fetch(new Request('https://winslow.example.com/api/bg/' + name, { headers: AUTH }), env, { waitUntil() {}, passThroughOnException() {} });
+    if (res.status === 200) bad.push(name + ' still served');
+    if (!new RegExp(name + ":'" + to + "'").test(DASH)) bad.push(name + ' not mapped to ' + to);
+    if (DASH.includes('data-bg="' + name + '"')) bad.push(name + ' still offered');
+  }
+  check('retired backgrounds are not served or offered, and old picks map to a kept one', bad.length === 0, bad.join(', '));
 }
 
 // === 38. v65: eight new original backgrounds =================================

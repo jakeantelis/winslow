@@ -1,5 +1,8 @@
 # Changelog
 
+## v84
+- **Fewer, cleaner backgrounds.** Five older background photos (Mountains, Woods, Snow, Coast, Nature) are gone, because we couldn't confirm where they came from. All 8 that remain were made for Winslow. If you'd picked one of the old five, your dashboard switches to the closest one that's left: Pass, Pines, Aurora or Cliffs.
+
 ## v83
 - **Credits for the data.** The dashboard footer now credits Open-Meteo for the weather (its free data is CC BY 4.0) and OpenStreetMap for the map and town names. The README lists the data credits too.
 

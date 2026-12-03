@@ -281,7 +281,7 @@ check("setup wizard exists with all steps + fields, and its answers save",
 check("backgrounds are ONE unified row, saved to the server",
       'id="bgPresets"' not in dash
       and 'data-bg="midnight"' in dash
-      and 'data-bg="mountains"' in dash
+      and 'data-bg="pines"' in dash
       and 'background_preset' in code
       and 'background_preset' in dash)
 check("no hardcoded alert sender domain in the Worker",
