@@ -16,7 +16,11 @@
   <img src="docs/screenshots/costs.jpg" alt="Costs: monthly core cost, true costs breakdown, cost per mile" width="260">
 </p>
 
-<sub>Screenshots use made-up demo data.</sub>
+<p align="center">
+  <img src="docs/screenshots/desktop.jpg" alt="Winslow on a computer: the full tab bar, the car, a tire alert, and battery, range, odometer and status cards side by side" width="820">
+</p>
+
+<sub>The same dashboard on a phone and on a computer. Screenshots use made-up demo data.</sub>
 
 ## What it does
 

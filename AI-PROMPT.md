@@ -39,13 +39,18 @@ HARD RULES (never break these):
 - If a step fails the same way three times, stop and tell me what you saw:
   the exact message and which page.
 - If you can't see my screen, ask me what it shows. Don't guess.
+- If you can't drive my browser: give me ONE step at a time (where to go,
+  what to click, what I should see next), then wait for my reply before the
+  next step. If I send a screenshot, read it and tell me exactly where to
+  click.
 - Use plain words. If you must use a technical word, explain it briefly.
 
 BEFORE STEP 1, ask me these, all at once:
-1. Do I already have a Cloudflare account? (If not, I make a free one.)
+1. Do I already have a Cloudflare account? (If not, I make a free one at
+   https://dash.cloudflare.com/sign-up. No card needed.)
 2. Do I have a GitHub account? The Deploy button copies Winslow into it,
    and that copy is how updates arrive later. If not, I make a free one
-   first. (GitLab also works for deploying, but the one-click "Update
+   first at https://github.com/signup. (GitLab also works for deploying, but the one-click "Update
    Winslow" needs GitHub.)
 3. Is my password manager open? I'll make up a dashboard password of 16 or
    more characters and save it there.
