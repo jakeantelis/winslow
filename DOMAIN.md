@@ -61,7 +61,7 @@ The Worker serves it at that path from the secret, so the key never lives in the
 
 ### 4. Lock it with Cloudflare Access (this is what makes it private)
 
-Access is free for up to 50 users (Cloudflare Zero Trust free plan) and gives you email login. Turning on Zero Trust asks for a payment card even on the free plan; you aren't charged. Nobody else can even load the page. **A domain alone is not private. Access + two-factor is what makes it private.**
+Access is free for up to 50 people (Cloudflare Zero Trust free plan), so you can share the car's dashboard with a partner or family, and gives each of them their own email login. Turning on Zero Trust asks for a payment card even on the free plan; you aren't charged. Nobody else can even load the page. **A domain alone is not private. Access + two-factor is what makes it private.**
 
 1. Cloudflare dashboard → Zero Trust → Access → Applications → Add an application → Self-hosted.
 2. Application domain: your domain, with two paths: `dashboard*` and `api/*`. Covering both is best. If only `dashboard*` is covered, v54 and later still work: the page signs your browser in for its data. Leave `/.well-known/*` uncovered, because Tesla must fetch your public key there. Guest links and the MCP connection for your AI don't work through Access.
