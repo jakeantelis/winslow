@@ -402,14 +402,25 @@ function seedSnapshots(env, n, startOdo = 100) {
     const f = win.winslowFreshness, now = Date.parse('2026-12-03T15:00:00Z');
     const old = '2026-11-30T20:00:00Z', fresh = '2026-12-03T14:40:00Z';
     let t = f(old, { ts: now - 60000, state: 'asleep' }, now);
-    check('asleep with an old reading: says asleep and the reading date', /^CAR ASLEEP/.test(t.short) && /NOV 30/.test(t.short) && /last reading/i.test(t.full) && /Checked/.test(t.full), JSON.stringify(t));
+    check('asleep with an old reading: says asleep and the reading date', /^ASLEEP · /.test(t.short) && /NOV 30/.test(t.short) && /last reading/i.test(t.full) && /Checked/.test(t.full), JSON.stringify(t));
     t = f(old, { ts: now - 60000, state: 'offline' }, now);
-    check('offline says offline', /^CAR OFFLINE/.test(t.short), t.short);
+    check('offline says offline', /^OFFLINE · /.test(t.short), t.short);
     t = f(old, null, now);
     check('an old reading is never called LIVE', !/LIVE/.test(t.short) && /NOV 30/.test(t.short), t.short);
     t = f(fresh, { ts: now - 60000, state: 'online' }, now);
     check('a reading from today is LIVE with its time', /^LIVE · /.test(t.short) && !/DEC/.test(t.short), t.short);
+    // The phone top bar has room for about 16 characters (measured at 375 and 402 pt wide).
+    const longest = [f(old, { ts: now - 60000, state: 'asleep' }, now), f(old, { ts: now - 60000, state: 'offline' }, now), f(old, null, now),
+      f('2026-12-03T23:59:00Z', null, Date.parse('2026-12-03T23:59:30Z')), f('2026-09-30T20:00:00Z', { ts: now, state: 'asleep' }, now), f('bad', null, now)]
+      .map(x => x.short).sort((a, b) => b.length - a.length)[0];
+    check('top-bar status fits on a phone (16 characters or fewer)', longest.length <= 16, longest);
   }
+  // Every fixed top-bar message fits a phone too.
+  const tooLong = [...dash.matchAll(/statusLine\((?:[^"(),]*\?\s*)?"([^"]*)"/g)].map(m => m[1]).filter(x => x.length > 16);
+  check('every fixed top-bar message is 16 characters or fewer', tooLong.length === 0, JSON.stringify(tooLong));
+  // Phones: the privacy button drops its second word so the status text has room.
+  const bx = [...dash.matchAll(/@media\(max-width:(\d+)px\)\{[^@]*?\.privacy-btn \.btn-extra\{display:none\}/g)].map(m => +m[1]);
+  check('phone top bar: "Hide private" shortens to "Hide" on every phone width', bx.some(w => w >= 440), JSON.stringify(bx));
   car.state = st0;
 }
 

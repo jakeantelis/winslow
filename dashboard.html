@@ -798,8 +798,11 @@ button:focus-visible,a:focus-visible,.toggle:focus-visible,.chip:focus-visible,.
 .refresh-btn{background:var(--accent);color:#fff;border:0;border-radius:999px;height:32px;min-height:32px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;margin-left:8px;flex:0 0 auto;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease),background .18s ease}
 .refresh-btn:active{transform:scale(.96)}
 .setup-details-toggle{margin-top:14px}
-@media(max-width:380px){
+@media(max-width:480px){
   .privacy-btn .btn-extra{display:none}
+  .status-left{letter-spacing:.03em}
+}
+@media(max-width:380px){
   .profile-avatar{width:30px;height:30px;flex:0 0 30px}
 }
 /* — First-run setup wizard — */
@@ -2125,7 +2128,7 @@ small.field-hint{display:block}
 // bar says so, so a days-old reading reads as "nothing new", not "broken".
 window.winslowFreshness = function (latestTs, check, now) {
   var n = new Date(now || Date.now()), d = new Date(latestTs);
-  if (isNaN(d.getTime())) return { short: "LIVE · CONNECTED", full: "" };
+  if (isNaN(d.getTime())) return { short: "CONNECTED", full: "" };
   var day = function (x) { return x.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
   var time = function (x) { return x.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
   var today = function (x) { return x.toDateString() === n.toDateString(); };
@@ -2134,7 +2137,7 @@ window.winslowFreshness = function (latestTs, check, now) {
   var c = check && check.ts ? new Date(check.ts) : null;
   if (c && !isNaN(c.getTime()) && c - d > 30 * 60000 && (check.state === "asleep" || check.state === "offline")) {
     var what = check.state === "asleep" ? "car asleep" : "car offline";
-    return { short: (what + " · " + when).toUpperCase(),
+    return { short: (check.state + " · " + when).toUpperCase(),
       full: "Checked " + (today(c) ? "" : day(c) + ", ") + time(c) + " · " + what + " · last reading " + day(d) + ", " + time(d) };
   }
   return { short: today(d) ? "LIVE · " + when.toUpperCase() : "UPDATED " + when.toUpperCase(), full: full };
@@ -3508,12 +3511,14 @@ window.winslowShow2faTip = function (d) {
     p.catch(function(){});   // the toast reports it; avoid unhandled-rejection noise
     return p;
   }
-  function statusLine(txt){
+  function statusLine(txt, full){
     // Target #statusText directly: the old selector (".status-left
     // span:last-child") matched the header car-mark span and would wipe
     // its SVG by setting textContent on it.
+    // Keep txt short (about 16 characters fits a phone); the longer
+    // explanation goes in the tooltip.
     var el = $("statusText") || document.querySelector(".status-left span:last-child");
-    if (el) el.textContent = txt;
+    if (el) { el.textContent = txt; el.title = full || ""; }
   }
   function loadStatus(){
     return api("/api/status").then(function(d){
@@ -3548,7 +3553,7 @@ window.winslowShow2faTip = function (d) {
     if (d) renderAttention(d);
     if (d) renderTip2fa(d);
     if (!latest) {
-      statusLine("LIVE — API CONNECTED · WAITING FOR FIRST SNAPSHOT (CAR ASLEEP)");
+      statusLine("WAITING FOR CAR", "Connected. Waiting for the first reading (the car may be asleep).");
       return;
     }
     // Overview cards: set from the fetched snapshot too, so they populate
@@ -3585,15 +3590,14 @@ window.winslowShow2faTip = function (d) {
         (latest.charge_rate ? " · " + latest.charge_rate + " kW" : "");
     }
     var fr = window.winslowFreshness(latest.ts, d.last_check);
-    statusLine(fr.short);
-    if ($("statusText")) $("statusText").title = fr.full;
+    statusLine(fr.short, fr.full);
     }).catch(function(err){
       // Log it: a rendering bug used to hide behind this banner.
       if (window.console && err) console.error("loadStatus failed:", err);
       // The page never ships made-up numbers: what is on screen is the
       // last snapshot the Worker embedded at page load (or blanks).
       var hasSaved = window.__INITIAL__ && window.__INITIAL__.latest;
-      statusLine(hasSaved ? "CAN'T REACH THE API — SHOWING LAST SAVED DATA" : "CAN'T REACH THE API — NO DATA YET");
+      statusLine("CAN'T CONNECT", hasSaved ? "Can't reach Winslow's API. Showing the last saved data." : "Can't reach Winslow's API. No data yet.");
     });
   }
   // Deeper Mode: fetch stats/trips/charges (signed in with the session
@@ -3686,7 +3690,7 @@ window.winslowShow2faTip = function (d) {
         .then(function(r){ return r.json(); })
         .then(function(){ return loadStatus(); })
         .then(function(){ loadDeeper(); })
-        .catch(function(){ statusLine("REFRESH FAILED — SHOWING LAST DATA"); })
+        .catch(function(){ statusLine("REFRESH FAILED", "Refresh failed. Showing the last data."); })
         .finally(function(){ btn.disabled = false; btn.textContent = "Refresh"; });
     });
     bar.appendChild(btn);
@@ -3722,7 +3726,7 @@ window.winslowShow2faTip = function (d) {
         headers: { "Content-Type": "application/json" }, credentials: "include",
         body: JSON.stringify({ poll_interval_minutes: v }),
       }).then(function(r){ if (!r.ok) throw new Error("save failed"); })
-        .catch(function(){ statusLine("COULD NOT SAVE CHECK FREQUENCY"); });
+        .catch(function(){ statusLine("NOT SAVED", "Could not save how often Winslow looks for the car."); });
     });
   })();
   // Ownership type + loan fields: load from /api/settings into the
@@ -4003,9 +4007,8 @@ window.winslowShow2faTip = function (d) {
   }
   function markApiConnected(d) {
     var latest = d && d.latest;
-    statusLine(latest
-      ? "LIVE — API CONNECTED · " + (latest.state ? latest.state.toUpperCase() : "")
-      : "LIVE — API CONNECTED · WAITING FOR FIRST SNAPSHOT (CAR ASLEEP)");
+    statusLine(latest ? "CONNECTED" : "WAITING FOR CAR",
+      latest ? "Connected to Winslow's API." : "Connected. Waiting for the first reading (the car may be asleep).");
   }
   // Vehicle info + alerts: fill the Vehicle section and the alerts list
   // from /api/status vehicle_info and alerts.
