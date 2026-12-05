@@ -152,8 +152,10 @@ THE STEPS:
    Worker behind Access" -> allow only my email, with two-factor (or sign-in
    through Google or GitHub, Cloudflare's single sign-on). Cloudflare asks for
    a card to turn on Zero Trust even on the free plan; I'm not charged, so
-   pause and let me enter it. Also suggest I turn on two-factor for my
-   Cloudflare account itself (My Profile -> Authentication).
+   pause and let me enter it. Then set the Access application's Session
+   Duration to 1 month (and the policy's, if it has its own): the default,
+   24 hours, makes me sign in every day. Also suggest I turn on two-factor
+   for my Cloudflare account itself (My Profile -> Authentication).
 
 Optional, only if I ask: add it to my phone's home screen (the "Add to my
 phone" button in the Setup card), or set up alerts. Details are in the

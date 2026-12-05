@@ -78,7 +78,8 @@ Your database ID in `wrangler.toml` is kept. If `git pull` says your local chang
   2. Protect the dashboard:
      - On `workers.dev`: Workers & Pages → your Worker → **Access** → *Protect this Worker behind Access* → All traffic → a policy that allows only your email and requires two-factor (MFA).
      - On your own domain: an Access application for the domain. See [DOMAIN.md](DOMAIN.md).
-  3. Then the dashboard needs your Access sign-in *and* your password.
+  3. Set the session length: Zero Trust → Access → Applications → **Winslow** → set **Session Duration** to **1 month** (the longest Cloudflare allows; set the policy's session to 1 month too if it shows its own). The default, 24 hours, asks you to sign in every day.
+  4. Then the dashboard needs your Access sign-in *and* your password.
 
   Turning on Zero Trust asks for a payment card even on the free plan; you aren't charged. The MCP connection for your AI doesn't work through Access.
 

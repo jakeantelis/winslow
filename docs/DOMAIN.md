@@ -67,9 +67,10 @@ Access is free for up to 50 people (Cloudflare Zero Trust free plan), so you can
 2. Application domain: your domain, with two paths: `dashboard*` and `api/*`. Covering both is best. If only `dashboard*` is covered, v54 and later still work: the page signs your browser in for its data. Leave `/.well-known/*` uncovered, because Tesla must fetch your public key there. Guest links and the MCP connection for your AI don't work through Access.
 3. Add a policy: **Allow**, and add an Email rule with your email address (e.g. `you@example.com`).
 4. **Require two-factor:** in the same policy, under **Require**, add **Authentication method → Two-factor authentication** (or "Require MFA"). Now opening the dashboard needs the Access sign-in **and** two-factor. Even if someone guesses your dashboard password, they cannot get in.
-5. **Turn on 2FA for your Cloudflare account too:** My Profile → Authentication → Two-Factor Authentication → set it up with your authenticator app. This protects the account itself, not just the dashboard.
-6. **Optional: let Access replace the password.** In your Worker settings (or `wrangler.toml`), set the variable `TRUST_ACCESS_HEADER=1`. Then a request that Access really signed in skips the dashboard password. The Worker checks that Cloudflare verified the request itself, so a faked header on a path Access doesn't cover still gets the password page. Without the variable, you sign in to Access *and* type the password.
-7. Save. Open `https://yourdomain.com/dashboard` in a private window — you should get an email-code login plus a two-factor prompt, and only your email works.
+5. **Sign in once a month, not every day:** set the application's **Session Duration** to **1 month**, the longest Cloudflare allows (and the policy's, if it shows its own). The default is 24 hours.
+6. **Turn on 2FA for your Cloudflare account too:** My Profile → Authentication → Two-Factor Authentication → set it up with your authenticator app. This protects the account itself, not just the dashboard.
+7. **Optional: let Access replace the password.** In your Worker settings (or `wrangler.toml`), set the variable `TRUST_ACCESS_HEADER=1`. Then a request that Access really signed in skips the dashboard password. The Worker checks that Cloudflare verified the request itself, so a faked header on a path Access doesn't cover still gets the password page. Without the variable, you sign in to Access *and* type the password.
+8. Save. Open `https://yourdomain.com/dashboard` in a private window — you should get an email-code login plus a two-factor prompt, and only your email works.
 
 Without `TRUST_ACCESS_HEADER=1` there are two layers: Access gates the page and the API, and the dashboard password (`DASHBOARD_SECRET`) gates them again.
 
