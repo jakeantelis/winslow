@@ -4,6 +4,8 @@
 
 **A free, open-source dashboard for your Tesla, leased, financed or owned.** Every trip, what charging really costs, your estimated cost per mile, your battery's health over time, recalls, alerts and more. Hosted on your own Cloudflare account, where only you can see it. Open source: set it up in an afternoon, then make it your own.
 
+*A small side project: I built Winslow for my own car, with my own design and preset settings. You connect your own data, and you can change anything you like.*
+
 <p align="center">
   <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/jakeantelis/winslow"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32"></a>
 </p>
