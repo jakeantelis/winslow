@@ -82,7 +82,10 @@ html = html.replace(/\/api\/icon\.png/g, base + "icon.png");
 must(/'\/api\/bg\/\w+'/, "background paths");
 html = html.replace(/'\/api\/bg\/(\w+)'/g, (_, n) => `'${base}bg/${n}.webp'`);
 html = html.replace("<title>Winslow — EV Tracker</title>", "<title>Winslow live demo</title>\n<meta name=\"robots\" content=\"noindex\">\n<meta name=\"description\" content=\"Try Winslow, the free self-hosted Tesla dashboard, with a sample car and sample data.\">" + ogTags());
-const head = `<script src="${base}sql-wasm.js"></script>\n<script src="${base}engine.js"></script>\n`;
+// A hash of engine.js in its URL, so browsers fetch the new one right after
+// a rebuild instead of running a cached copy for hours.
+const engineTag = createHash("sha256").update(engine).digest("hex").slice(0, 12);
+const head = `<script src="${base}sql-wasm.js"></script>\n<script src="${base}engine.js?v=${engineTag}"></script>\n`;
 html = html.replace(/<head>\n/, (m) => m + head);
 const bar = `
 <style>
