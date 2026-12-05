@@ -6,7 +6,7 @@
   "author": "Antelis Labs LLC",
   "scripts": {
     "build": "python3 build.py",
-    "test": "node --no-warnings tests/test_features.mjs && node tests/test_runtime_auth.mjs && python3 tests/qc_check.py && bash tests/test_update.sh",
+    "test": "node --no-warnings tests/test_features.mjs && node --no-warnings tests/test_demo_seed.mjs && node tests/test_runtime_auth.mjs && python3 tests/qc_check.py && bash tests/test_update.sh",
     "deploy": "wrangler deploy"
   },
   "cloudflare": {

@@ -10,6 +10,7 @@ Winslow is a self-hosted, read-only Tesla tracker. It's one Cloudflare Worker (`
 - `npm test` runs everything:
   - `tests/test_features.mjs`: a SQLite D1 shim and a fake Tesla. It enforces Cloudflare's 50-subrequests-per-request limit.
   - `tests/test_runtime_auth.mjs`: sign-in and auth.
+  - `tests/test_demo_seed.mjs`: the live demo's made-up car loads on every day of the year.
   - `tests/qc_check.py`: docs and code consistency, including no duplicate ids on the page.
   - `tests/test_update.sh`: the Update Winslow script never overwrites a copy's own changes.
 - **Edited `dashboard.html` or `backgrounds/`?** Run `python3 build.py`. It embeds them in `worker.js`, and CI fails if you forget.

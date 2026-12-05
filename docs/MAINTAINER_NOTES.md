@@ -34,7 +34,9 @@ limit. A domain (~$5–10/yr) is the only optional cost. One car per deployment.
   subrequests (D1 queries + fetches; a `batch()` counts once) per
   invocation (ALL PASS required). Any new per-row or per-setting query
   loop will trip it: read settings with `allSettings()`, write with
-  `runBatch()`. The template `tests/test_security.sh` is a placeholder
+  `runBatch()`. `tests/test_demo_seed.mjs` runs the live demo's made-up
+  car generator (`demo/shim.js`) for every day of a year against
+  `schema.sql`, since that data depends on today's date. The template `tests/test_security.sh` is a placeholder
   version generated from the live one by sed-swapping the real domain/VIN.
 - `README.md` — what it is, quick start, features. `EASY_START.md` — the
   10-minute no-code setup guide. `SETUP.md` — the full checklist (incl. step

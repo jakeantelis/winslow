@@ -113,7 +113,6 @@
         if (rnd() < 0.35) { var s = SHOPS[Math.floor(rnd() * 3)], m = between(2.5, 6.5); drive(at(d, 18, 40), HOME, s, m, "errands"); drive(at(d, 19, 25), s, HOME, m, "errands"); }
       } else if (weekday === 6 && d % 21 === 0 && d < -2) {
         var t = TRIPS_AWAY[awayIdx++ % TRIPS_AWAY.length];
-        if (level < 85) charge(at(d - 1, 22, 0), HOME, 90, "home");
         var leg = t.miles * 0.62;
         drive(at(d, 8, 30), HOME, t.sc, leg, "road trip");
         charge(at(d, 10, 5), t.sc, Math.min(85, level + 30), "supercharger");
@@ -126,7 +125,11 @@
         var n = 1 + Math.floor(rnd() * 3);
         for (var i = 0; i < n; i++) { var s2 = SHOPS[Math.floor(rnd() * SHOPS.length)], m2 = between(2, 9); drive(at(d, 10 + i * 3, 15), HOME, s2, m2, rnd() < 0.8 ? "errands" : ""); drive(at(d, 11 + i * 3, 20), s2, HOME, m2, rnd() < 0.8 ? "errands" : ""); }
       }
-      if (level < 62) charge(at(d, 22, 0), HOME, 80, "home");
+      // The night before a road trip, charge to 90% (once, so two sessions
+      // never start at the same minute).
+      var tripTomorrow = weekday === 5 && (d + 1) % 21 === 0 && d + 1 < -2;
+      if (tripTomorrow && level < 85) charge(at(d, 22, 0), HOME, 90, "home");
+      else if (level < 62) charge(at(d, 22, 0), HOME, 80, "home");
       else if (d !== 0) snap(at(d, 23, 30), HOME[0], HOME[1], "online");
     }
     // Right now: parked where the last drive ended, checked a few minutes ago.
