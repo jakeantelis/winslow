@@ -397,6 +397,11 @@ check("hero picture's alt text names no Tesla model", _hero is not None and not 
 check("dashboard credits Open-Meteo for weather (CC BY 4.0)", 'href="https://open-meteo.com/"' in _dash_raw)
 check("dashboard credits OpenStreetMap for the map", "OpenStreetMap contributors" in _dash_raw)
 
+# The menu lists every section; on a phone it's taller than the screen, so the
+# list must scroll or Settings (near the end) can't be reached.
+_dl = re.search(r"\.drawer-links\{([^}]*)\}", _dash_raw)
+check("phone menu list scrolls so every section is reachable", _dl is not None and "overflow-y:auto" in _dl.group(1) and "min-height:0" in _dl.group(1))
+
 print()
 print("FAILURES:", len(fails))
 for f in fails:

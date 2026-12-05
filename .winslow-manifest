@@ -4,7 +4,7 @@ c519482a6c06edc41a4c4b9a159659c1d7a5231f  .github/ISSUE_TEMPLATE/config.yml
 530b768ff326d29d92b8118c3843f0cc65c645f0  .github/ISSUE_TEMPLATE/problem.yml
 0e97a04f9366e1257a81ef1753d5450dd8464fad  .gitignore
 b7d847c1bafce7f5ff47ead051a66da266144825  AGENTS.md
-d6e8e20d554ad3fc04d8d743cb213a11157adc0f  CHANGELOG.md
+1374617abd3e53e9b7d1174bc738009f9362d168  CHANGELOG.md
 fa7f441ca0735ceec6311babe892b88272bfcd4a  LICENSE
 1436a9c10a93e95010ad33a2f15ca68c5149669f  README.md
 0f54a63a585585c0ddd74ac735929f5dec0c257d  backgrounds/aurora.webp
@@ -18,8 +18,8 @@ d2d8db3ab16a06da25e718647bb52f10ede4d06c  backgrounds/cliffs.webp
 fd6146d5a3bdc1462db68996118a2ee692f75e8b  badge.png
 85e758fffcdd4f0fdfcce0054a29688734a9c8ab  badge.svg
 cf8404002f749a36c9d44ca801e5890d7043f4e6  build.py
-0b0fbf59d6324aacb0812cc0d4be9e17129b12f8  dashboard.html
-66c2d5c838d120ceea8d9d8e7147548668de3be2  demo/build.mjs
+3da6a21984a4f0e38cf13df93d0f3d3417fb245d  dashboard.html
+1146f9fe48eb80ddf29b345a376a2b4fe3dd9730  demo/build.mjs
 ac2e924e01a5444d05bf418ea410c9af86992bbe  demo/shim.js
 7a96179a9eb3c5b257489f18c32eb91c8b1b718c  docs/AI-PROMPT.md
 5aa4a8676a32fa0bbff656002e066655764d801e  docs/COMMANDS.md
@@ -48,10 +48,10 @@ cc4b1f8c5bf2501ee073dde073a417c99cede5d6  schema.sql
 ef330ef823ec2a93fc30799fce31538bcd791520  scripts/manifest.py
 a1ede1104f97f2d46002bf8eecedf177738242c1  scripts/update.sh
 551bc1d5e5ae630fe324cf005bc2291ffaf7f9a0  setup.sh
-33ac361db05ded09ec39c3038b9660c4bfa98058  tests/qc_check.py
+b6651b621b16442b72a3042ead862c4eb0e0b323  tests/qc_check.py
 2b915ba1bc7f6dd480652098c46fda86b2158def  tests/test_demo_seed.mjs
 aab0658450db529f7c357749ea26671832f8f92c  tests/test_features.mjs
 194ea0e8afab24bdb9527c97774878a212b07755  tests/test_runtime_auth.mjs
 6685a8761376054c8f248432aba377b849c28e58  tests/test_security.sh
 419bbf2c63a105b0f6d571d1719f28786b10bc02  tests/test_update.sh
-96371629a936f4bf9a16d975cbc425c5578d2e7d  worker.js
+a2551d6578646f83396bfaeff9671cd753f8b1f5  worker.js

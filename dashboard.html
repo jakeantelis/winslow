@@ -110,7 +110,7 @@ body.drawer-open{overflow:hidden}
 .drawer-close{flex:0 0 38px;width:38px;height:38px;min-height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:#1c1f21;color:var(--ink);border-radius:10px;cursor:pointer;font-size:15px;line-height:1;transition:transform .16s var(--ease),background .18s ease;-webkit-tap-highlight-color:transparent}
 .drawer-close:hover{background:#242729}
 .drawer-close:active{transform:scale(.94)}
-.drawer-links{display:flex;flex-direction:column;gap:2px;padding-top:12px}
+.drawer-links{display:flex;flex-direction:column;gap:2px;padding-top:12px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .drawer-links a{position:relative;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:13px 12px 13px 16px;border-radius:10px;transition:background .18s ease,color .18s ease,transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
 .drawer-links a:hover{color:var(--ink2);background:#17191b}
 .drawer-links a:active{transform:scale(.98);background:#1e2123}

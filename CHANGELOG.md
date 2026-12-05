@@ -2,10 +2,11 @@
 
 <!-- Update check: Winslow reads the first "## v" line below as the newest build number.
 Keep it here, inside this comment, and raise it with WINSLOW_VERSION in worker.js.
-## v91
+## v92
 -->
 
 ## 1.2
+- **Settings is reachable from the phone menu.** On a phone, the ☰ menu was taller than the screen and didn't scroll, so Settings, Stats, API and Ask at the bottom were out of reach, also in the home-screen app. The list now scrolls.
 - **Catches the car when it wakes up.** Winslow now looks every 30 minutes by default to see whether the car is awake, instead of every 6 hours. That look never wakes the car, and the full data read still happens at most every 30 minutes while it's awake, so short drives and charges are missed far less often. That's at most about $3 a month of Tesla's $10 free credit, so two cars on one Tesla account still fit. You choose how often in **Settings → Look for the car every** (15 min up to 4 times a day, or only when you tap Refresh). Each choice shows its estimated monthly cost, and a slower choice you saved before is kept. If your Worker's own schedule in `wrangler.toml` runs less often than your choice, Settings says so and how to fix it.
 - **Says when the car is asleep.** If the last check found the car asleep, the top bar reads "ASLEEP · NOV 30" (the date of the last reading) instead of "LIVE" and a time with no date. Data from an earlier day is never called LIVE.
 - **The top bar fits on a phone.** On a phone the status text (such as "LIVE · 11:13 AM") was cut off with "…". The privacy button now reads just **Hide** on phones, and the status wording is shorter, so it fits on screens as narrow as an iPhone mini.
